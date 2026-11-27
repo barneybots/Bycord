@@ -129,6 +129,9 @@ export const strings = {
     "home.quick.tour": { pt: "Ver o tour de novo", en: "Show the tour again" },
     "home.news": { pt: "Novidades", en: "What's new" },
     "home.language": { pt: "Idioma", en: "Language" },
+    "home.community.title": { pt: "Discord da comunidade", en: "Community Discord" },
+    "home.community.text": { pt: "Tire dúvidas, sugira ideias e acompanhe as novidades do Bycord.", en: "Ask questions, share ideas and follow Bycord news." },
+    "home.community.join": { pt: "Entrar", en: "Join" },
     "home.credits": { pt: "Feito sobre o Vencord e o Equicord. Todo o crédito da base vai para eles.", en: "Built on Vencord and Equicord. All credit for the base goes to them." },
 
     // Primeira abertura

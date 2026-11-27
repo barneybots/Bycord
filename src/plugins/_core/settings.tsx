@@ -20,6 +20,7 @@ import { definePluginSettings } from "@api/Settings";
 import BycordHomeTab from "@bycord/home/HomeTab";
 import BycordPluginsTab from "@bycord/hub/PluginsTab";
 import { t as bt } from "@bycord/i18n";
+import { HomeTabIcon } from "@bycord/ui/icons";
 import { BackupRestoreIcon, CloudIcon, MainSettingsIcon, PaintbrushIcon, PatchHelperIcon, PlaceholderIcon, PluginsIcon, UpdaterIcon, VesktopSettingsIcon } from "@components/Icons";
 import { BackupAndRestoreTab, CloudTab, PatchHelperTab, ThemesTab, UpdaterTab, VencordTab } from "@components/settings/tabs";
 import { Devs } from "@utils/constants";
@@ -177,7 +178,7 @@ export default definePlugin({
                 title: bt("tab.home"),
                 panelTitle: "Bycord",
                 Component: BycordHomeTab,
-                Icon: MainSettingsIcon
+                Icon: HomeTabIcon
             }),
             buildEntry({
                 key: "vencord_main",

@@ -15,9 +15,10 @@ import { useHealth } from "@bycord/hub/useHealth";
 import { t, useLang } from "@bycord/i18n";
 import { openOnboarding } from "@bycord/onboarding/Onboarding";
 import { bycordSettings } from "@bycord/settings";
-import { BIcon, IconName } from "@bycord/ui/icons";
+import { BIcon, CommunityIcon, IconName } from "@bycord/ui/icons";
 import { SettingsTab, wrapTab } from "@components/settings/tabs/BaseTab";
 import { gitHash, gitRemote } from "@shared/vencordUserAgent";
+import { openInviteModal } from "@utils/discord";
 import { classes } from "@utils/misc";
 import { relaunch } from "@utils/native";
 import { checkForUpdates, isOutdated } from "@utils/updater";
@@ -26,6 +27,13 @@ import { SettingsRouter, useEffect, UserStore, useState } from "@webpack/common"
 import Plugins from "~plugins";
 
 export const BYTO_IMAGE = "https://raw.githubusercontent.com/barneybots/Bycord/main/docs/marca/bycord-mascote-transparente.png";
+
+const COMMUNITY_INVITE = "eqp";
+
+/** Abre o convite dentro do Discord; se não der, abre no navegador. */
+function joinCommunity() {
+    openInviteModal(COMMUNITY_INVITE).catch(() => VencordNative.native.openExternal(`https://discord.gg/${COMMUNITY_INVITE}`));
+}
 
 type UpdateState = "checking" | "available" | "none" | "error" | "disabled";
 
@@ -132,6 +140,18 @@ function HomeTab() {
                     {update === "available" && (
                         <button className="by-button by-button-primary" onClick={() => open("vencord_updater")}>{t("home.update.go")}</button>
                     )}
+                </section>
+
+                <section className="by-home-community">
+                    <span className="by-home-community-icon"><CommunityIcon size={26} /></span>
+                    <div>
+                        <strong>{t("home.community.title")}</strong>
+                        <span>{t("home.community.text")}</span>
+                        <code>discord.gg/{COMMUNITY_INVITE}</code>
+                    </div>
+                    <button className="by-button by-button-primary" onClick={joinCommunity}>
+                        {t("home.community.join")} <BIcon name="arrowRight" size={16} />
+                    </button>
                 </section>
 
                 <div className="by-home-columns">
