@@ -1,0 +1,2805 @@
+{
+    "AccountPanelServerProfile": {
+        "description": "Clique com o botão direito no painel da sua conta, no canto inferior esquerdo, para ver seu perfil no servidor atual",
+        "settings": {
+            "prioritizeServerProfile": "Priorizar o perfil do servidor ao clicar com o botão esquerdo no painel da sua conta"
+        }
+    },
+    "AddAttachments": {
+        "description": "Permite adicionar novos anexos ao editar mensagens"
+    },
+    "AdvancedPermissions": {
+        "description": "Mostra o cartão de permissões avançadas por padrão.",
+        "settings": {
+            "simplifiedCard": "O que fazer com o cartão de permissões simplificado do Discord",
+            "collapsedByDefault": "Iniciar o cartão de permissões simplificado recolhido."
+        }
+    },
+    "AltKrispSwitch": {
+        "description": "Faz o popout de Supressão de Ruído alternar entre Nenhuma e Krisp, em vez de Krisp e Padrão"
+    },
+    "AlwaysAnimate": {
+        "description": "Anima tudo o que pode ser animado"
+    },
+    "AlwaysExpandProfiles": {
+        "description": "Sempre expande os popouts de perfil para o modal completo"
+    },
+    "AlwaysExpandRoles": {
+        "description": "Sempre expande a lista de cargos nos popouts de perfil"
+    },
+    "AlwaysTrust": {
+        "description": "Remove o chato popup de domínio não confiável e de arquivo suspeito",
+        "settings": {
+            "domain": "Remover o popup de domínio não confiável ao abrir links",
+            "file": "Remover o popup de 'Download Potencialmente Perigoso' ao abrir links"
+        }
+    },
+    "Animalese": {
+        "description": "Toca o animalese de Animal Crossing a cada mensagem enviada (eles falam demais)",
+        "settings": {
+            "volume": "Volume do som do animalese",
+            "speed": "Velocidade do som do animalese",
+            "pitch": "Multiplicador de tom",
+            "messageLengthLimit": "Tamanho máximo da mensagem a processar",
+            "processOwnMessages": "Ative para falar as suas próprias mensagens também",
+            "soundQuality": "Qualidade do som a usar"
+        }
+    },
+    "AnonymiseFileNames": {
+        "description": "Anonimiza os nomes dos arquivos enviados",
+        "settings": {
+            "anonymiseByDefault": "Anonimizar nomes de arquivo por padrão",
+            "method": "Método de anonimização",
+            "randomisedLength": "Quantidade de caracteres aleatórios",
+            "consistent": "Nome de arquivo consistente"
+        }
+    },
+    "AtSomeone": {
+        "description": "Menciona alguém aleatoriamente"
+    },
+    "AudioPlayerAPI": {
+        "description": "API para tocar arquivos de áudio internos do Discord ou links de áudio externos."
+    },
+    "AutoDNDWhilePlaying": {
+        "description": "Atualiza automaticamente seu status online (online, ausente, não perturbe) ao abrir jogos",
+        "settings": {
+            "statusToSet": "Status a definir enquanto você joga"
+        }
+    },
+    "AutoJumpToMessage": {
+        "description": "Abre automaticamente o canal das novas mensagens.",
+        "settings": {
+            "onlyWhenUnfocused": "Pular automaticamente para as mensagens só quando a janela do Discord estiver sem foco."
+        }
+    },
+    "AutoZipper": {
+        "description": "Compacta automaticamente em zip os tipos de arquivo e pastas especificados antes de enviar ao Discord",
+        "settings": {
+            "extensions": "Lista de extensões de arquivo para compactar automaticamente, separadas por vírgula (ex.: .psd,.blend,.exe,.dmg)"
+        }
+    },
+    "BadgeAPI": {
+        "description": "API para adicionar insígnias aos usuários"
+    },
+    "BannersEverywhere": {
+        "description": "Exibe banners na lista de membros",
+        "settings": {
+            "animate": "Animar banners",
+            "preferNameplate": "Preferir a nameplate ao banner"
+        }
+    },
+    "BetterActivities": {
+        "description": "Mostra ícones de atividade na lista de membros e permite exibir todas as atividades",
+        "settings": {
+            "memberList": "Mostrar ícones de atividade na lista de membros",
+            "iconSize": "Tamanho dos ícones de atividade",
+            "specialFirst": "Mostrar atividades especiais primeiro (atualmente Spotify e Twitch)",
+            "renderGifs": "Permitir renderizar GIFs",
+            "removeGameActivityStatus": "Remover ícone e status de atividade de jogo",
+            "userPopout": "Mostrar todas as atividades no popout/barra lateral do perfil",
+            "hideTooltip": "Oculta atividades em vários lugares",
+            "allActivitiesStyle": "Estilo para exibir todas as atividades"
+        }
+    },
+    "BetterAudioPlayer": {
+        "description": "Adiciona um visualizador de espectrograma e osciloscópio aos players de áudio dos anexos.",
+        "settings": {
+            "oscilloscope": "Ativar o visualizador de osciloscópio.",
+            "spectrograph": "Ativar o visualizador de espectrograma.",
+            "oscilloscopeSolidColor": "Usar uma cor sólida no osciloscópio.",
+            "oscilloscopeColor": "Cor do osciloscópio (R, G, B ou #hex).",
+            "spectrographSolidColor": "Usar uma cor sólida no espectrograma.",
+            "spectrographColor": "Cor do espectrograma (R, G, B ou #hex)."
+        }
+    },
+    "BetterBackreading": {
+        "description": "Melhora a leitura de mensagens antigas com carregamento antecipado e menos efeito elástico.",
+        "settings": {
+            "imageScrollMargin": "Com quanta antecedência carregar imagens, em pixels (300-3000).",
+            "messageLoadBuffer": "Com quanta antecedência buscar mais mensagens, em pixels (500-3000).",
+            "useDiscordMessageCount": "Deixar o Discord escolher quantas mensagens buscar com base na sua janela e nas configurações do chat.",
+            "messageCount": "Quantas mensagens buscar por requisição de histórico quando a contagem dinâmica está desativada (30-100).",
+            "channelOpenScrollMode": "Em que ponto do histórico abrir os canais. Se você sair a até 5 mensagens da mais recente, \"Posição salva\" é considerada não definida e o próximo recurso é usado. Se sua última mensagem lida for mais antiga que a idade máxima abaixo, o canal é considerado abandonado e \"Mais antiga não lida\" é considerada não definida.",
+            "maximumLastReadAge": "Idade máxima da sua última mensagem lida, em minutos, para usar a opção \"Mais antiga não lida\". Use 0 para ilimitado.",
+            "showJumpToPresentSooner": "Mostra o botão Ir para o presente quando você estiver 5 ou mais mensagens acima da mais recente.",
+            "addChatbarButton": "Adiciona um botão na barra do chat para alternar rapidamente a posição de abertura do canal."
+        }
+    },
+    "BetterBanReasons": {
+        "description": "Crie motivos personalizados para usar no modal de banimento do Discord e/ou mostre um campo de texto por padrão em vez das opções.",
+        "settings": {
+            "reasons": "Seus motivos personalizados",
+            "isTextInputDefault": "Mostra um campo de texto em vez de um menu de seleção por padrão. (Equivale a clicar na opção \"Outro\")"
+        }
+    },
+    "BetterBlockedUsers": {
+        "description": "Permite pesquisar na lista de usuários bloqueados, tornar os nomes selecionáveis nas configurações, pula o aviso de perfil bloqueado e agrupa mensagens bloqueadas / ignoradas."
+    },
+    "BetterCommands": {
+        "description": "Melhora o sistema de comandos com diversos ajustes.",
+        "settings": {
+            "autoFillArguments": "Preencher automaticamente o comando com todos os argumentos, e não só os obrigatórios."
+        }
+    },
+    "BetterFolders": {
+        "description": "Mostra as pastas de servidores em uma barra lateral dedicada e adiciona melhorias relacionadas a pastas",
+        "settings": {
+            "sidebar": "Exibir servidores da pasta em uma barra lateral dedicada",
+            "sidebarAnim": "Animar a abertura da barra lateral da pasta",
+            "closeAllFolders": "Fechar todas as pastas ao selecionar um servidor que não está em pasta",
+            "closeAllHomeButton": "Fechar todas as pastas ao clicar no botão de início",
+            "closeOthers": "Fechar as outras pastas ao abrir uma pasta",
+            "closeServerFolder": "Fechar a pasta ao selecionar um servidor dentro dela",
+            "forceOpen": "Forçar a abertura de uma pasta ao trocar para um servidor dela",
+            "keepIcons": "Continuar mostrando os ícones dos servidores na pasta da barra principal quando ela estiver aberta na barra lateral do BetterFolders",
+            "showFolderIcon": "Mostrar o ícone da pasta acima dos servidores da pasta na barra lateral do BetterFolders"
+        }
+    },
+    "BetterForwards": {
+        "description": "Utilidades para encaminhar mensagens, incluindo bypass de NSFW e melhorias na interface.",
+        "settings": {
+            "resendOnFail": "Tenta reenviar uma mensagem encaminhada se o encaminhamento falhar. Pode causar pings acidentais ou spam de texto. Contorna restrições de NSFW.",
+            "forwardPreface": "Com o que a mensagem encaminhada deve começar",
+            "dontFollowForwards": "Depois de encaminhar uma única mensagem, não pular para ela. Segure Shift para ignorar esse comportamento.",
+            "selfForward": "Mostrar o canal atual na lista de encaminhamento."
+        }
+    },
+    "BetterGifAltText": {
+        "description": "Muda o texto alternativo dos GIFs de apenas 'GIF' para as tags / nome do arquivo do gif"
+    },
+    "BetterGifPicker": {
+        "description": "Faz o seletor de GIFs abrir a categoria de favoritos por padrão"
+    },
+    "BetterImageEditor": {
+        "description": "Mantém uma estante das suas imagens no editor de avatar e banner e lembra como você cortou cada uma.",
+        "settings": {
+            "librarySize": "Quantas imagens manter em cada estante.",
+            "rememberCrop": "Restaurar o zoom e a posição que você usou por último em uma imagem.",
+            "forgetFraming": "Esquecer todos os cortes lembrados e abrir cada imagem como o Discord faria.",
+            "saveCropped": "Guardar uma cópia de cada imagem depois de cortá-la.",
+            "askBeforeSavingCropped": "Perguntar antes, em vez de guardar a cópia cortada automaticamente.",
+            "transfer": "Levar suas imagens, e o enquadramento de cada uma, para outro dispositivo.",
+            "clearLibrary": "Apagar todas as imagens que você salvou."
+        }
+    },
+    "BetterInvites": {
+        "description": "Veja a data de expiração dos convites, o perfil de quem convidou e prévias dos servidores antes de entrar, clicando no nome"
+    },
+    "BetterMutualServers": {
+        "description": "Mostra cargos e datas de entrada na lista de Servidores em Comum."
+    },
+    "BetterPlusReacts": {
+        "description": "A quantidade de + antes de :emoji: indica qual mensagem receberá a reação"
+    },
+    "BetterPollDetails": {
+        "description": "Mostra porcentagens e contagem de votos da enquete antes de votar ou expirar, sem desativar a possibilidade de votar"
+    },
+    "BetterRoleContext": {
+        "description": "Adiciona opções de copiar a cor do cargo / editar cargo / ver ícone do cargo ao clicar com o botão direito nos cargos no perfil do usuário ou na lista de membros",
+        "settings": {
+            "roleIconFileFormat": "Formato de arquivo ao ver ícones de cargo"
+        }
+    },
+    "BetterRoleDot": {
+        "description": "Copia a cor do cargo ao clicar no RoleDot (configuração de acessibilidade). Também permite usar o RoleDot e os nomes coloridos ao mesmo tempo",
+        "settings": {
+            "bothStyles": "Mostrar o ponto do cargo e os nomes coloridos juntos",
+            "copyRoleColorInProfilePopout": "Permitir clicar no ponto do cargo no popout de perfil para copiar a cor do cargo"
+        }
+    },
+    "BetterSearch": {
+        "description": "Permite usar opções de pesquisa de mensagens do canal que normalmente não estão disponíveis"
+    },
+    "BetterSessions": {
+        "description": "Melhora o menu de sessões (dispositivos). Permite ver horários exatos, dar um nome personalizado a cada sessão e receber notificações sobre novas sessões.",
+        "settings": {
+            "backgroundCheck": "Verificar novas sessões em segundo plano e exibir notificações quando forem detectadas",
+            "checkInterval": "Com que frequência verificar novas sessões em segundo plano (se ativado), em minutos"
+        }
+    },
+    "BetterSettings": {
+        "description": "Melhora a experiência de abrir o menu de configurações",
+        "settings": {
+            "disableFade": "Desativar a animação de transição suave",
+            "organizeMenu": "Organiza o menu de contexto da engrenagem de configurações em categorias",
+            "eagerLoad": "Remove o atraso de carregamento ao abrir o menu pela primeira vez"
+        }
+    },
+    "BetterUploadButton": {
+        "description": "Envie com um único clique e abra o menu com o botão direito"
+    },
+    "BetterYouTubeEmbeds": {
+        "description": "Bloqueia anúncios e contorna bloqueios da UMG",
+        "settings": {
+            "fixBlockedEmbeds": "Restaurar vídeos bloqueados de serem exibidos no Discord, por exemplo pela UMG",
+            "blockAds": "Bloqueia anúncios em embeds do YouTube e no WatchTogether. O vídeo pode demorar alguns segundos para carregar, por causa das medidas anti-bloqueio de anúncios do YouTube"
+        }
+    },
+    "BiggerStreamPreview": {
+        "description": "Este plugin permite ampliar as prévias de transmissão"
+    },
+    "BlockKeywords": {
+        "description": "Bloqueia mensagens que contêm palavras-chave definidas por você, como se o usuário que as enviou estivesse bloqueado.",
+        "settings": {
+            "blockedWords": "Lista de palavras a bloquear, separadas por vírgula",
+            "useRegex": "Usar cada valor como expressão regular ao verificar o conteúdo da mensagem (avançado)",
+            "regexHelper": "Teste suas expressões regulares com um texto de exemplo",
+            "caseSensitive": "Diferenciar maiúsculas de minúsculas na busca",
+            "ignoreBlockedMessages": "Ignora completamente a barra de novas mensagens (recentes)"
+        }
+    },
+    "BlockKrisp": {
+        "description": "Impede o Krisp de carregar"
+    },
+    "BlurNSFW": {
+        "description": "Desfoca anexos em canais NSFW até passar o mouse",
+        "settings": {
+            "blurAmount": "Intensidade do desfoque (em pixels)",
+            "ignoredChannels": "Lista de IDs de canais em que os anexos não serão desfocados, separados por espaço ou vírgula"
+        }
+    },
+    "BypassPinPrompt": {
+        "description": "Pula o aviso de fixação ao usar as funções de fixar"
+    },
+    "BypassStatus": {
+        "description": "Continue recebendo notificações de fontes específicas no modo não perturbe. Clique com o botão direito em usuários/canais/servidores para fazê-los ignorar o modo não perturbe.",
+        "settings": {
+            "guilds": "Servidores permitidos (notifica quando você é mencionado em qualquer lugar do servidor)",
+            "channels": "Canais permitidos (notifica quando você é mencionado nesse canal)",
+            "users": "Usuários permitidos (notifica para todas as mensagens enviadas em DMs)",
+            "allowOutsideOfDms": "Permitir que os usuários selecionados também ignorem o status fora das DMs (funciona como uma exceção de canal/servidor, mas para todas as mensagens enviadas pelos usuários selecionados)",
+            "notificationSound": "Tocar o som de notificação",
+            "respectSilentPings": "Respeitar menções silenciosas (@silent / suprimir notificações)",
+            "statusToUse": "Status a usar para a lista de permitidos"
+        }
+    },
+    "CallTimer": {
+        "description": "Adiciona um cronômetro aos canais de voz",
+        "settings": {
+            "format": "O formato do cronômetro. Pode ser qualquer formato válido do moment.js"
+        }
+    },
+    "CancelFriendRequest": {
+        "description": "Adiciona uma forma de cancelar pedidos de amizade enviados a partir dos perfis."
+    },
+    "ChannelBadges": {
+        "description": "Adiciona insígnias aos canais de acordo com o tipo",
+        "settings": {
+            "oneBadgePerChannel": "Mostrar apenas uma insígnia por canal",
+            "showTextBadge": "Mostrar insígnia de Texto",
+            "showVoiceBadge": "Mostrar insígnia de Voz",
+            "showCategoryBadge": "Mostrar insígnia de Categoria",
+            "showDirectoryBadge": "Mostrar insígnia de Diretório",
+            "showAnnouncementThreadBadge": "Mostrar insígnia de Tópico de Anúncio",
+            "showPublicThreadBadge": "Mostrar insígnia de Tópico Público",
+            "showPrivateThreadBadge": "Mostrar insígnia de Tópico Privado",
+            "showStageBadge": "Mostrar insígnia de Stage",
+            "showAnnouncementBadge": "Mostrar insígnia de Anúncio",
+            "showForumBadge": "Mostrar insígnia de Forum",
+            "showMediaBadge": "Mostrar insígnia de Mídia",
+            "showNSFWBadge": "Mostrar insígnia de NSFW",
+            "showLockedBadge": "Mostrar insígnia de Bloqueado",
+            "showRulesBadge": "Mostrar insígnia de Regras",
+            "showUnknownBadge": "Mostrar insígnia de Desconhecido",
+            "textBadgeLabel": "Rótulo da insígnia de Texto",
+            "voiceBadgeLabel": "Rótulo da insígnia de Voz",
+            "categoryBadgeLabel": "Rótulo da insígnia de Categoria",
+            "announcementBadgeLabel": "Rótulo da insígnia de Anúncio",
+            "announcementThreadBadgeLabel": "Rótulo da insígnia de Tópico de Anúncio",
+            "publicThreadBadgeLabel": "Rótulo da insígnia de Tópico Público",
+            "privateThreadBadgeLabel": "Rótulo da insígnia de Tópico Privado",
+            "stageBadgeLabel": "Rótulo da insígnia de Stage",
+            "directoryBadgeLabel": "Rótulo da insígnia de Diretório",
+            "forumBadgeLabel": "Rótulo da insígnia de Forum",
+            "mediaBadgeLabel": "Rótulo da insígnia de Mídia",
+            "nsfwBadgeLabel": "Rótulo da insígnia de NSFW",
+            "lockedBadgeLabel": "Rótulo da insígnia de Bloqueado",
+            "rulesBadgeLabel": "Rótulo da insígnia de Regras",
+            "unknownBadgeLabel": "Rótulo da insígnia de Desconhecido",
+            "textBadgeColor": "Cor da insígnia de Texto",
+            "voiceBadgeColor": "Cor da insígnia de Voz",
+            "categoryBadgeColor": "Cor da insígnia de Categoria",
+            "announcementBadgeColor": "Cor da insígnia de Anúncio",
+            "announcementThreadBadgeColor": "Cor da insígnia de Tópico de Anúncio",
+            "publicThreadBadgeColor": "Cor da insígnia de Tópico Público",
+            "privateThreadBadgeColor": "Cor da insígnia de Tópico Privado",
+            "stageBadgeColor": "Cor da insígnia de Stage",
+            "directoryBadgeColor": "Cor da insígnia de Diretório",
+            "forumBadgeColor": "Cor da insígnia de Forum",
+            "mediaBadgeColor": "Cor da insígnia de Mídia",
+            "nsfwBadgeColor": "Cor da insígnia de NSFW",
+            "lockedBadgeColor": "Cor da insígnia de Bloqueado",
+            "rulesBadgeColor": "Cor da insígnia de Regras",
+            "unknownBadgeColor": "Cor da insígnia de Desconhecido"
+        }
+    },
+    "ChannelTabs": {
+        "description": "Agrupe os canais que você mais visita em abas, como em um navegador",
+        "settings": {
+            "onStartup": "Ao iniciar",
+            "bookmarks": "Favoritos salvos por conta",
+            "showStatusIndicators": "Mostrar indicadores de status nas DMs",
+            "bookmarkNotificationDot": "Mostrar ponto de notificação nos favoritos",
+            "persistUnreadCountFallback": "Manter os indicadores de não lidas de reserva entre recarregamentos, em abas e favoritos",
+            "widerTabsAndBookmarks": "Aumentar o comprimento das abas e favoritos para monitores maiores",
+            "tabWidthScale": "Escala da largura das abas (porcentagem) - ajustável arrastando as bordas da aba",
+            "tabHeightScale": "Escala da altura das abas (porcentagem).",
+            "renderAllTabs": "Manter todas as abas em cache na memória para trocar mais rápido (guarda posição de rolagem e estado)",
+            "switchToExistingTab": "Trocar para a aba se ela já existir para o canal que você está abrindo",
+            "createNewTabIfNotExists": "Criar uma nova aba se não existir uma para o canal que você está abrindo",
+            "enableRapidNavigation": "Ativar navegação rápida - navegar rapidamente entre canais substitui a aba atual em vez de criar novas",
+            "rapidNavigationThreshold": "Janela de tempo (em segundos) da navegação rápida. Dentro desse tempo, novos canais substituem a aba atual em vez de criar novas.",
+            "tabBarPosition": "Onde mostrar a barra de abas.",
+            "enableNumberKeySwitching": "Ativar as teclas numéricas (1-9) para trocar de aba",
+            "numberKeySwitchCount": "Quantidade de abas acessíveis pelas teclas numéricas (1-9)",
+            "enableCloseTabShortcut": "Ativar o atalho de teclado para fechar aba",
+            "enableNewTabShortcut": "Ativar o atalho de teclado para nova aba",
+            "enableTabCycleShortcut": "Ativar o atalho de teclado para alternar entre abas",
+            "closeTabKeybind": "Atalho de teclado para fechar a aba atual",
+            "newTabKeybind": "Atalho de teclado para abrir uma nova aba",
+            "cycleTabForwardKeybind": "Atalho de teclado para ir para a próxima aba",
+            "cycleTabBackwardKeybind": "Atalho de teclado para ir para a aba anterior",
+            "showTabNumbers": "Mostrar insígnias numeradas nas abas para indicar os atalhos de teclado",
+            "tabNumberPosition": "Onde exibir a insígnia numerada nas abas",
+            "animationHover": "Ativar efeitos de elevação e escala ao passar o mouse",
+            "animationSelection": "Ativar animações de seleção (brilho na borda, elevação)",
+            "animationDragDrop": "Ativar efeitos fantasma ao arrastar e soltar",
+            "animationEnterExit": "Ativar animações de deslize ao criar/fechar abas",
+            "animationIconPop": "Ativar animação de aumento do ícone ao selecionar",
+            "animationCloseRotation": "Ativar animação de rotação nos botões de fechar",
+            "animationPlusPulse": "Ativar animação de pulso no botão de mais",
+            "animationMentionGlow": "Ativar brilho vermelho pulsante para menções",
+            "animationCompactExpand": "Ativar expansão suave das abas compactas",
+            "animationSelectedBorder": "Ativar estilo de borda e brilho nas abas selecionadas",
+            "animationSelectedBackground": "Ativar mudança da cor de fundo nas abas selecionadas",
+            "animationTabShadows": "Ativar efeitos de sombra nas abas",
+            "animationTabPositioning": "Ativar transições suaves quando as abas mudam de posição",
+            "animationResizeHandle": "Ativar animação de desvanecimento na alça de redimensionamento",
+            "animationQuestsActive": "Ativar animações de gradiente na aba de Quests quando há quests em andamento",
+            "compactAutoExpandSelected": "Expandir automaticamente as abas compactas ao selecioná-las para mostrar o nome completo do canal",
+            "compactAutoExpandOnHover": "Expandir automaticamente as abas compactas ao passar o mouse para mostrar o nome completo do canal",
+            "openInNewTabAutoSwitch": "Trocar automaticamente para as novas abas abertas pelo menu de contexto 'Abrir em nova aba'",
+            "bookmarksIndependentFromTabs": "Os favoritos navegam de forma independente, sem afetar a barra de abas ativas",
+            "showResizeHandle": "Mostrar a alça de redimensionamento ao passar o mouse sobre as abas para ajustar a largura",
+            "openNewTabsInCompactMode": "Abrir todas as abas novas no modo compacto por padrão",
+            "newTabButtonBehavior": "O botão de nova aba (+) acompanha as abas em vez de ficar fixo à direita",
+            "oneTabPerServer": "Limitar a uma aba por servidor, de modo que abrir um novo canal nesse servidor use a aba existente.",
+            "maxOpenTabs": "Número máximo de abas abertas (0 = ilimitado)"
+        }
+    },
+    "CharacterCounter": {
+        "description": "Adiciona um contador de caracteres à caixa de texto do chat",
+        "settings": {
+            "colorEffects": "Ativar a cor amarela/vermelha conforme você se aproxima do limite de caracteres"
+        }
+    },
+    "ChatInputButtonAPI": {
+        "description": "API para adicionar botões à caixa de texto do chat"
+    },
+    "CleanChannelName": {
+        "description": "Remove emojis e decorações dos nomes de canais. Volta ao original enquanto você edita o canal.",
+        "settings": {
+            "ignoredChannels": "Lista de IDs de canais a deixar intactos, separados por vírgula."
+        }
+    },
+    "CleanerChannelGroups": {
+        "description": "Oculta todos os canais em categorias recolhidas, mesmo que tenham mensagens não lidas."
+    },
+    "ClearURLs": {
+        "description": "Remove automaticamente elementos de rastreamento das URLs que você envia"
+    },
+    "ClickableRoles": {
+        "description": "Clique nos cargos nos perfis de usuário e na lista de membros para ver quais membros os têm."
+    },
+    "ClientSideBlock": {
+        "description": "Permite ocultar localmente quase todo o conteúdo de qualquer usuário",
+        "settings": {
+            "hideVc": "Ocultar canais de voz que contenham usuários bloqueados.",
+            "usersToBlock": "IDs de usuários separados por vírgula e espaço",
+            "hideBlockedUsers": "Ocultar os usuários bloqueados em todos os lugares também",
+            "hideBlockedMessages": "Ocultar totalmente as mensagens de usuários bloqueados (igual ao antigo plugin noblockedmessages)",
+            "hideEmptyRoles": "Ocultar os cabeçalhos de cargo se todos os membros deles estiverem bloqueados",
+            "blockedReplyDisplay": "O que exibir no lugar da mensagem quando alguém responde a uma pessoa que você ocultou",
+            "guildBlackList": "IDs de servidores em que a funcionalidade fica desativada",
+            "guildWhiteList": "IDs de servidores em que a funcionalidade fica ativada"
+        }
+    },
+    "ClientTheme": {
+        "description": "Recriação do antigo experimento de tema do cliente. Adicione uma cor ao tema do seu cliente Discord"
+    },
+    "ClipUpload": {
+        "description": "Adiciona um botão para enviar um arquivo de vídeo local como clipe do Discord."
+    },
+    "ClipsEnhancements": {
+        "description": "Adiciona mais opções de FPS e duração de clipes, duração personalizada, marcação de RPC e mais",
+        "settings": {
+            "richPresenceTagging": "Quando os clipes devem ser marcados com a Rich Presence atual?"
+        }
+    },
+    "CollapsibleUI": {
+        "description": "Superfícies nativas recolhíveis para canais, membros, botões do chat e área do usuário.",
+        "settings": {
+            "detachUserArea": "Destacar a área do usuário para que possa ser movida livremente quando não estiver recolhida.",
+            "detachedUserAreaX": "Manter a posição x da área do usuário destacada.",
+            "detachedUserAreaY": "Manter a posição y da área do usuário destacada.",
+            "guildBarCollapsed": "Manter a barra de servidores recolhida.",
+            "channelListCollapsed": "Manter a lista de canais recolhida.",
+            "membersListCollapsed": "Manter a lista de membros recolhida.",
+            "chatButtonsCollapsed": "Manter a linha de botões da mensagem recolhida.",
+            "titleBarCollapsed": "Manter a barra de título recolhida.",
+            "headerBarCollapsed": "Manter a barra de cabeçalho recolhida.",
+            "userAreaCollapsed": "Manter a área do usuário recolhida."
+        }
+    },
+    "ColorSighted": {
+        "description": "Remove os ícones para daltônicos dos status, como o Discord de 2015-2017"
+    },
+    "CommandPalette": {
+        "description": "Paleta de comandos estilo Raycast para executar ações em qualquer lugar do Discord",
+        "settings": {
+            "closeAfterExecute": "Fechar a paleta depois de executar um comando."
+        }
+    },
+    "CommandsAPI": {
+        "description": "API necessária para tudo que usa comandos"
+    },
+    "ConcatenatedComponentExtractor": {
+        "description": "Extrai componentes que foram concatenados pelo bundler"
+    },
+    "ConcatenatedModules": {
+        "description": "Extrai módulos que foram concatenados pelo bundler"
+    },
+    "ConsoleJanitor": {
+        "description": "Desativa mensagens/erros chatos do console",
+        "settings": {
+            "disableLoggers": "Desativa os loggers do Discord",
+            "disableSpotifyLogger": "Desativar o logger do Spotify, que vaza informações da conta e o token de acesso",
+            "whitelistedLoggers": "Lista de loggers separados por ponto e vírgula (;) para permitir mesmo que os outros estejam ocultos"
+        }
+    },
+    "ConsoleShortcuts": {
+        "description": "Adiciona apelidos mais curtos para várias coisas na janela. Execute `shortcutList` para ver a lista."
+    },
+    "ContentWarning": {
+        "description": "Permite especificar palavras-gatilho que serão desfocadas por padrão. Passar o mouse/clicar no conteúdo desfocado o revela.",
+        "settings": {
+            "onClick": "Mostrar o conteúdo gatilho só ao clicar, em vez de ao passar o mouse"
+        }
+    },
+    "ContextMenuAPI": {
+        "description": "API para adicionar/remover itens dos menus de contexto."
+    },
+    "CopyEmojiMarkdown": {
+        "description": "Permite copiar emojis como texto formatado (<:blobcatcozy:1026533070955872337>)",
+        "settings": {
+            "copyUnicode": "Copiar o caractere unicode puro em vez de :nome: para emojis padrão (👽)"
+        }
+    },
+    "CopyFileContents": {
+        "description": "Adiciona um botão aos anexos de arquivo de texto para copiar o conteúdo deles"
+    },
+    "CopyProfileColors": {
+        "description": "Um plugin para copiar as cores de gradiente do perfil das pessoas para a área de transferência."
+    },
+    "CopyStatusUrls": {
+        "description": "Copia a URL do status do usuário ao clicar nela com o botão direito"
+    },
+    "CopyUserMention": {
+        "description": "Adiciona um botão para copiar a menção do usuário no menu de contexto do usuário, funciona melhor com ValidUser."
+    },
+    "CopyUserURLs": {
+        "description": "Adiciona uma opção 'Copiar URL do usuário' ao menu de contexto do usuário."
+    },
+    "CrashHandler": {
+        "description": "Plugin utilitário para lidar com travamentos e possivelmente se recuperar deles sem reiniciar",
+        "settings": {
+            "attemptToPreventCrashes": "Tentar evitar travamentos do Discord.",
+            "attemptToNavigateToHome": "Tentar voltar para o início ao evitar travamentos do Discord."
+        }
+    },
+    "CursorBuddy": {
+        "description": "Adiciona um sprite que segue o seu cursor.",
+        "settings": {
+            "buddy": "Escolha um companheiro de cursor",
+            "speed": "Velocidade do seu companheiro",
+            "fps": "Taxa de quadros do seu companheiro",
+            "furColor": "Cor hex do pelo do Oneko",
+            "outlineColor": "Cor hex do contorno do Oneko",
+            "size": "Tamanho do cavalo gordão",
+            "fade": "Se o cavalo deve ficar transparente quando o cursor estiver perto",
+            "freeroam": "Se o cavalo deve passear livremente quando estiver parado",
+            "shake": "Se o cavalo deve sacudir a janela enquanto anda"
+        }
+    },
+    "CustomCommands": {
+        "description": "Permite criar comandos de barra personalizados / tags"
+    },
+    "CustomFolderIcons": {
+        "description": "Personalize os ícones das pastas com qualquer png",
+        "settings": {
+            "solidIcon": "Usar um fundo sólido atrás da imagem",
+            "folderIcons": "Configurações dos ícones de pasta"
+        }
+    },
+    "CustomIdle": {
+        "description": "Permite definir o tempo até o Discord ficar ausente (ou desativar o modo ausente automático)",
+        "settings": {
+            "idleTimeout": "Minutos até o Discord ficar ausente (0 para desativar o modo ausente automático)",
+            "remainInIdle": "Quando você voltar ao Discord, continuar ausente até confirmar que quer ficar online"
+        }
+    },
+    "CustomRPC": {
+        "description": "Adicione uma Rich Presence (status de jogo) totalmente personalizável ao seu perfil do Discord",
+        "settings": {
+            "enablePresence": "Mostrar a presença"
+        }
+    },
+    "CustomSounds": {
+        "description": "Personalize os sons do Discord.",
+        "settings": {
+            "soundpack": "Pacote de sons a usar no lugar do definido no Discord."
+        }
+    },
+    "CustomStatusTimeouts": {
+        "description": "Adiciona predefinições de duração configuráveis ao menu de status (presença).",
+        "settings": {
+            "showForeverOnTop": "Mostrar a opção Para sempre no topo da lista em vez de no final.",
+            "extraSeconds": "Segundos extras a adicionar, separados por vírgula (ex.: 5, 10, 30)",
+            "extraMinutes": "Minutos extras a adicionar, separados por vírgula (ex.: 5, 10, 30)",
+            "extraHours": "Horas extras a adicionar, separadas por vírgula (ex.: 2, 4, 6, 12)",
+            "extraDays": "Dias extras a adicionar, separados por vírgula (ex.: 1, 2)"
+        }
+    },
+    "CustomTimestamps": {
+        "description": "Horários personalizados nas mensagens e tooltips",
+        "settings": {
+            "formats": "Personalizar os formatos de horário"
+        }
+    },
+    "CustomUserColors": {
+        "description": "Permite adicionar uma cor personalizada a qualquer usuário, em qualquer lugar! Recomendo muito usar com typingTweaks e roleColorEverywhere",
+        "settings": {
+            "dmList": "Usuários com cores definidas terão o nome colorido na lista de DMs",
+            "colorInServers": "Mudar as cores dos nomes dentro dos servidores"
+        }
+    },
+    "Dearrow": {
+        "description": "Deixa os títulos e miniaturas de embeds do YouTube menos sensacionalistas, com tecnologia do Dearrow",
+        "settings": {
+            "hideButton": "Oculta o botão do Dearrow nos embeds do YouTube",
+            "replaceElements": "Escolha quais elementos do embed serão substituídos",
+            "dearrowByDefault": "Aplicar o Dearrow nos vídeos automaticamente"
+        }
+    },
+    "Declutter": {
+        "description": "Limpa o Discord removendo elementos de interface não essenciais, como efeitos de perfil, abas da loja, boosts e mais.",
+        "settings": {
+            "removeAvatarDecoration": "Remover decorações de avatar. Fica desativado se o Decor estiver ativado.",
+            "removeNameplate": "Remover nameplates.",
+            "removeProfileEffect": "Remover os efeitos de animação do perfil ao abrir.",
+            "removeProfileFrame": "Remover molduras de perfil.",
+            "removeClanTag": "Remover tags de clã.",
+            "removeDisplayNameStyles": "Remover nomes de exibição animados/estilizados na lista de membros.",
+            "alwaysShowUsername": "Sempre mostrar o nome de usuário em vez do status.",
+            "removeShopAboveDms": "Remover a loja acima da lista de DMs.",
+            "removeQuestsAboveDms": "Remover as quests acima da lista de DMs.",
+            "removeLibraryAboveDms": "Remover a biblioteca acima da lista de DMs.",
+            "removeFamilyCenterAboveDms": "Remover o centro da família acima da lista de DMs.",
+            "removeServerBoostInfo": "Remover as informações de boost do servidor acima da lista de canais.",
+            "removeBillingSettings": "Remover as configurações de cobrança.",
+            "removeGiftButton": "Remover o botão de presente.",
+            "removeUnavailableEmojiPicker": "Remover categorias indisponíveis do seletor de emojis.",
+            "removeAudioMenus": "Remover os menus ao lado dos botões de silenciar e ensurdecer.",
+            "removeButtonTooltips": "Remover tooltips dos botões.",
+            "removeAccountPopoutBadges": "Remover insígnias do popout da conta.",
+            "removeAccountPopoutOrbs": "Remover orbs do popout da conta.",
+            "removeInvisibleWarning": "Remover o aviso de status invisível do popout da conta."
+        }
+    },
+    "DecodeBase64": {
+        "description": "Decodifica o conteúdo base64 de qualquer mensagem e copia o conteúdo decodificado.",
+        "settings": {
+            "clickMethod": "Mudar o botão para decodificar o conteúdo base64 de qualquer mensagem."
+        }
+    },
+    "Decor": {
+        "description": "Crie e use suas próprias decorações de avatar personalizadas, ou escolha sua favorita entre as predefinidas.",
+        "settings": {
+            "agreedToGuidelines": "Concordou com as diretrizes"
+        }
+    },
+    "DevCompanion": {
+        "description": "Plugin Dev Companion",
+        "settings": {
+            "notifyOnAutoConnect": "Notificar quando o Dev Companion se conectar automaticamente."
+        }
+    },
+    "DirectFileDownload": {
+        "description": "Baixa os arquivos diretamente do Discord em vez de abri-los no navegador"
+    },
+    "DisableCallIdle": {
+        "description": "Desativa a expulsão automática de uma chamada de voz em DM após 3 minutos e a mudança para um canal de voz AFK."
+    },
+    "DisableCameras": {
+        "description": "Desativa as câmeras em uma chamada por padrão"
+    },
+    "DisableDeepLinks": {
+        "description": "Desativa o recurso idiota de deep linking do Discord, que tenta forçar você a usar o app para Desktop"
+    },
+    "DontRoundMyTimestamps": {
+        "description": "Sempre arredonda horários relativos para baixo, então 7,6y vira 7y em vez de 8y"
+    },
+    "DownloadAllAttachments": {
+        "description": "Adiciona um botão de popover para baixar todos os anexos de uma mensagem de uma vez.",
+        "settings": {
+            "downloadAllFileTypes": "Baixar também anexos que não são mídia. Só ative se você confia no que as pessoas te enviam."
+        }
+    },
+    "DraftNavigator": {
+        "description": "Pesquise rascunhos não enviados, veja uma prévia do texto e pule para o canal."
+    },
+    "DragFavoriteEmotes": {
+        "description": "Adiciona a possibilidade de mudar a ordem dos seus emotes favoritos"
+    },
+    "Dragify": {
+        "description": "Arraste usuários, canais ou servidores para o chat para inserir menções ou convites.",
+        "settings": {
+            "userOutput": "Saída ao soltar um usuário.",
+            "channelOutput": "Saída ao soltar um canal.",
+            "inviteExpireAfter": "Expiração do convite.",
+            "inviteMaxUses": "Máximo de usos do convite.",
+            "inviteTemporaryMembership": "Conceder participação temporária.",
+            "reuseExistingInvites": "Reutilizar convite existente em vez de criar um novo.",
+            "allowChatBodyDrop": "Permitir soltar no corpo principal do chat para inserir texto."
+        }
+    },
+    "DuplicateCategory": {
+        "description": "Adiciona uma opção para duplicar uma categoria com as mesmas permissões."
+    },
+    "DynamicImageModalAPI": {
+        "description": "Permite omitir a largura ou a altura ao abrir o modal de uma imagem"
+    },
+    "EditUsers": {
+        "description": "Personalize como os usuários aparecem no seu cliente do Discord."
+    },
+    "ElementHighlighter": {
+        "description": "Destaque e inspecione elementos com facilidade.",
+        "settings": {
+            "keybind": "Ativar/desativar destacador",
+            "showClasses": "Mostrar os nomes das classes CSS do elemento na dica",
+            "showId": "Mostrar o atributo ID do elemento na dica",
+            "showFont": "Mostrar a família e o tamanho da fonte computados",
+            "showPadding": "Mostrar os valores de padding do elemento",
+            "showMargin": "Mostrar os valores de margin do elemento",
+            "showBorderRadius": "Mostrar os valores de border-radius do elemento",
+            "showPosition": "Mostrar o tipo de position CSS e o z-index do elemento",
+            "showDisplay": "Mostrar o tipo de display do elemento junto com as propriedades de flex ou grid"
+        }
+    },
+    "EquiTweaks": {
+        "description": "Uma coleção de pequenos ajustes e correções para o Discord.",
+        "settings": {
+            "noMirroredCamera": "Impede que a câmera apareça espelhada na sua tela",
+            "removeActivitySection": "Remove a seção de atividade acima da lista de membros",
+            "showYourOwnActivityButtons": "O Discord esconde os botões da sua própria atividade, sabe-se lá por quê",
+            "refreshSlashCommands": "Atualiza os comandos de barra para mostrar comandos recém-adicionados sem reiniciar o cliente.",
+            "forceRoleIcon": "Força os ícones de cargo a aparecerem ao lado das mensagens no modo compacto",
+            "accountStandingButton": "Mostrar um botão de situação da conta na barra de cabeçalho",
+            "restoreFileDownloadButton": "Traz de volta o botão de baixar no canto superior direito dos arquivos",
+            "noBulletPoints": "Impede você de digitar marcadores em markdown (que feio)",
+            "noModalAnimation": "Remove a animação de 300ms ao abrir ou fechar modais",
+            "disableAdoptTagPrompt": "Desativar o aviso para adotar tags",
+            "disableHolidayNotifications": "Sempre usar os sons de notificação padrão do Discord",
+            "jsonGateway": "Força JSON ao reconectar o gateway",
+            "hideVoiceIndicatorForMutedChannels": "Ocultar o indicador de voz na lista de servidores quando apenas os canais ativos estiverem silenciados",
+            "noOnboarding": "Pula a integração do servidor enganando o sistema",
+            "removeChannelSuggestions": "Remove a categoria de canais sugeridos da barra lateral do servidor",
+            "showAllBadges": "Mostra todas as insígnias do perfil em vez de esconder o resto atrás de +n",
+            "gifPickerTyping": "Mostra você como digitando enquanto o seletor de GIFs está aberto",
+            "enableAutoCorrect": "Adiciona uma opção no menu de contexto da caixa de chat para ativar a autocorreção e as substituições de texto nativas",
+            "autoCorrect": "Usar autocorreção e substituições de texto nativas nos editores de mensagem"
+        }
+    },
+    "Equissant": {
+        "description": "Croissant a cada quantidade de cliques especificada :trolley:",
+        "settings": {
+            "amount": "quantidade de cliques para acionar o croissant"
+        }
+    },
+    "ExitSounds": {
+        "description": "Toca sons da soundboard quando você desconecta da chamada de voz.",
+        "settings": {
+            "soundGuildId": "Selecione o servidor que contém o som.",
+            "soundId": "Digite o ID do som que você quer tocar."
+        }
+    },
+    "Experiments": {
+        "description": "Ative o acesso aos Experiments e a outros recursos exclusivos para desenvolvedores no Discord!"
+    },
+    "ExportMessages": {
+        "description": "Permite exportar qualquer mensagem para um arquivo",
+        "settings": {
+            "openFileAfterExport": "Abrir o arquivo exportado no programa padrão após a exportação",
+            "exportContacts": "Exporta a lista de amigos para a área de transferência. Adiciona um novo botão na barra de menu da aba de amigos."
+        }
+    },
+    "ExpressionManager": {
+        "description": "Clone emotes e figurinhas. Adiciona opções no menu de contexto para cloná-los, editá-los ou excluí-los rapidamente. Também adiciona opções de copiar e salvar para figurinhas",
+        "settings": {
+            "editAndDelete": "Adicionar as opções \"Editar\" e \"Excluir\" ao menu de contexto do seletor de expressões",
+            "stickerCopyAndOpen": "Adicionar as opções \"Copiar link da figurinha\" e \"Abrir link da figurinha\" ao menu de contexto das figurinhas",
+            "recents": "Adicionar a opção \"Remover dos recentes\" ao menu de contexto das expressões usadas com frequência"
+        }
+    },
+    "F8Break": {
+        "description": "Pausa o cliente quando você pressiona F8 com as DevTools (+ breakpoints) abertas."
+    },
+    "FakeNitro": {
+        "description": "Permite enviar emojis/figurinhas falsos, usar temas do Nitro e transmitir em qualidade Nitro",
+        "settings": {
+            "enableEmojiBypass": "Permite enviar emojis falsos (também contorna a falta de permissão para usar emojis personalizados)",
+            "emojiSize": "Tamanho dos emojis ao enviar",
+            "transformEmojis": "Se emojis falsos devem ser transformados em reais",
+            "enableStickerBypass": "Permite enviar figurinhas falsas (também contorna a falta de permissão para usar figurinhas)",
+            "stickerSize": "Tamanho das figurinhas ao enviar",
+            "transformStickers": "Se figurinhas falsas devem ser transformadas em reais",
+            "transformCompoundSentence": "Se figurinhas e emojis falsos devem ser transformados em frases compostas (frases com mais conteúdo além do link do emoji ou da figurinha falsa)",
+            "enableStreamQualityBypass": "Permitir transmitir em qualidade Nitro",
+            "useHyperLinks": "Se deve usar hiperlinks ao enviar emojis e figurinhas falsos",
+            "hyperLinkText": "Qual texto o hiperlink deve usar. {{NAME}} será substituído pelo nome do emoji/figurinha.",
+            "disableEmbedPermissionCheck": "Se deve desativar a verificação de permissão de embed ao enviar emojis e figurinhas falsos"
+        }
+    },
+    "FakeProfileThemes": {
+        "description": "Permite temas de perfil escondendo as cores na sua bio com a codificação invisível 3y3",
+        "settings": {
+            "nitroFirst": "Fonte de cor padrão se ambas estiverem presentes"
+        }
+    },
+    "FastDeleteChannels": {
+        "description": "Adiciona um ícone de lixeira para excluir canais",
+        "settings": {
+            "keyBind": "A tecla que ativa/desativa a lixeira quando pressionada.",
+            "reqCtrl": "Exigir que Ctrl esteja pressionado.",
+            "reqShift": "Exigir que Shift esteja pressionado.",
+            "reqAlt": "Exigir que Alt esteja pressionado."
+        }
+    },
+    "FavoriteAnything": {
+        "description": "Favorite qualquer imagem, vídeo ou arquivo anexado",
+        "settings": {
+            "localThumbnails": "Gerar miniaturas de arquivos localmente em vez de usar um serviço externo (placeholder.nin0.dev). Não é compatível com mobile. Ativar ou desativar esta opção não afeta os favoritos existentes."
+        }
+    },
+    "FavoriteEmojiFirst": {
+        "description": "Coloca seus emojis favoritos primeiro no autocompletar de emojis."
+    },
+    "FileUpload": {
+        "description": "Envie arquivos para serviços de hospedagem como Zipline, Nest, S3 e WebDAV",
+        "settings": {
+            "serviceType": "Serviço de envio selecionado",
+            "serviceUrl": "URL do serviço Zipline",
+            "ziplineToken": "Token de autenticação do Zipline",
+            "ziplineStripExtension": "Remover a extensão do arquivo",
+            "ziplineOriginalName": "Manter o nome original do arquivo",
+            "folderId": "ID da pasta do Zipline (opcional)",
+            "ezHostKey": "Chave de API do E-Z Host",
+            "nestToken": "Token de API do Nest",
+            "encryptingHostKey": "Chave de API do Encrypting.host",
+            "encryptingHostUrlStyle": "Estilo de URL do Encrypting.host",
+            "encryptingHostDomains": "Lista JSON de domínios do Encrypting.host",
+            "encryptingHostTitle": "Título do embed do Encrypting.host (opcional)",
+            "encryptingHostColor": "Cor do embed do Encrypting.host (opcional)",
+            "encryptingHostFakelink": "Link falso do Encrypting.host (opcional)",
+            "s3Endpoint": "URL do endpoint compatível com S3",
+            "s3Bucket": "Nome do bucket S3",
+            "s3Region": "Região do S3 (use auto para R2)",
+            "s3AccessKeyId": "ID da chave de acesso do S3",
+            "s3SecretAccessKey": "Chave de acesso secreta do S3",
+            "s3SessionToken": "Token de sessão do S3 (opcional)",
+            "s3PublicUrl": "URL base pública (opcional)",
+            "s3Prefix": "Prefixo da chave de objeto do S3 (opcional)",
+            "s3ForcePathStyle": "Usar URLs do S3 no estilo path",
+            "litterboxExpiry": "Tempo de retenção do Litterbox",
+            "catboxUserhash": "Userhash do Catbox para vincular à conta",
+            "sharexConfig": "JSON de uploader personalizado do ShareX",
+            "disableFallbacks": "Desativar serviços de envio alternativos",
+            "autoSend": "Inserir a URL enviada na caixa de chat",
+            "autoFormat": "Envolver a URL inserida em colchetes angulares",
+            "bypassDiscordUpload": "Ignorar os envios do Discord e usar o FileUpload.",
+            "bypassDiscordUploadOnlyOverLimit": "Usar o FileUpload apenas se o(s) arquivo(s) passar(em) do limite de tamanho.",
+            "customDiscordFileSizeLimitMB": "Limite manual de tamanho de arquivo do Discord em MB. 0 significa detecção automática.",
+            "gofileToken": "Token de API do GoFile (opcional)",
+            "fallbackOrder": "Ordem dos serviços de envio alternativos",
+            "pixelVaultKey": "Chave de envio do PixelVault",
+            "pixelDrainKey": "Chave de API do PixelDrain (opcional)",
+            "uploadTimeoutMs": "Tempo limite do envio em milissegundos",
+            "stripQueryParams": "Remover parâmetros de consulta das URLs enviadas",
+            "embedProxyEnabled": "Passar os links de vídeo enviados por um serviço auxiliar de embed.",
+            "embedProxyService": "Serviço auxiliar de embed para envolver os links de vídeo enviados.",
+            "corsProxyUrl": "URL de proxy CORS usada para envios pelo navegador (opcional)",
+            "apngToGif": "Converter envios APNG para GIF",
+            "preserveOriginalFilename": "Preservar o nome original do arquivo ao enviar.",
+            "autoCopy": "Copiar automaticamente a URL do envio",
+            "autoUploadPastedFiles": "Enviar automaticamente para o host de imagens os arquivos da área de transferência ao colar na caixa de chat.",
+            "webdavUrl": "URL do servidor WebDAV",
+            "webdavUsername": "Nome de usuário do WebDAV",
+            "webdavPassword": "Senha ou token de app do WebDAV",
+            "webdavDirectory": "Subdiretório no servidor WebDAV (opcional)",
+            "webdavServerType": "Tipo de servidor WebDAV",
+            "webdavShareType": "Formato do link de compartilhamento do WebDAV",
+            "uploadAllowedFileTypes": "Lista de extensões de arquivo permitidas, separadas por vírgula (ex.: png,jpg,gif,mp4). Deixe vazio para permitir todos os arquivos.",
+            "settingsComponent": "Configurações"
+        }
+    },
+    "FindReply": {
+        "description": "Pula para a resposta mais antiga a uma mensagem em um canal (ajuda a acompanhar conversas antigas com mais facilidade).",
+        "settings": {
+            "includePings": "Também procura mensagens que mencionam o autor diretamente",
+            "includeAuthor": "Também procura mensagens que respondem ao autor em geral, não só àquela mensagem específica",
+            "hideButtonIfNoReply": "Oculta o botão se não houver respostas à mensagem"
+        }
+    },
+    "FixCodeblockGap": {
+        "description": "Remove o espaço entre blocos de código e o texto abaixo deles"
+    },
+    "FixDiscordCss": {
+        "description": "Corrige o lag de CSS do Discord"
+    },
+    "FixFileExtensions": {
+        "description": "Corrige extensões de arquivo renomeando-as para um formato compatível, quando possível"
+    },
+    "FixImagesQuality": {
+        "description": "Melhora a qualidade das imagens carregando-as na resolução original",
+        "settings": {
+            "originalImagesInChat": "Também carregar a imagem original no chat. AVISO: leia as ressalvas acima"
+        }
+    },
+    "FixSpotifyEmbeds": {
+        "description": "Corrige os embeds do Spotify que ficam absurdamente altos, permitindo personalizar o volume",
+        "settings": {
+            "volume": "O volume (%) dos embeds do Spotify. Qualquer coisa acima de 10% é muuuito alta"
+        }
+    },
+    "FollowVoiceUser": {
+        "description": "Siga um amigo no chat de voz.",
+        "settings": {
+            "onlyWhenInVoice": "Seguir o usuário apenas quando você estiver em um canal de voz",
+            "leaveWhenUserLeaves": "Sair do canal de voz quando o usuário sair. (Isso pode fazer você entrar em um loop infinito de sair/entrar às vezes)"
+        }
+    },
+    "FontLoader": {
+        "description": "Carrega qualquer fonte do Google Fonts",
+        "settings": {
+            "selectedFont": "Fonte selecionada atualmente",
+            "fontSearch": "Pesquisar e selecionar fontes do Google Fonts",
+            "applyOnCodeBlocks": "Aplicar a fonte aos blocos de código"
+        }
+    },
+    "ForceOwnerCrown": {
+        "description": "Força a coroa de dono ao lado dos nomes de usuário, mesmo que o servidor seja grande."
+    },
+    "FrequentQuickSwitcher": {
+        "description": "Reescreve e filtra os resultados do seletor rápido para mostrar seus canais mais frequentes"
+    },
+    "FriendCodes": {
+        "description": "Gere códigos de amizade para adicionar amigos facilmente"
+    },
+    "FriendInvites": {
+        "description": "Crie e gerencie links de convite de amizade por comandos de barra (/create friend invite, /view friend invites, /revoke friend invites)."
+    },
+    "FriendTags": {
+        "description": "Permite filtrar por tags personalizadas no seletor rápido começando a busca com &",
+        "settings": {
+            "tagConfiguration": "O componente de configuração de tags"
+        }
+    },
+    "FriendshipRanks": {
+        "description": "Adiciona insígnias mostrando há quanto tempo você é amigo de um usuário",
+        "settings": {
+            "showFriendsInChat": "Mostrar um ícone de amigo nas mensagens de amigos."
+        }
+    },
+    "FullSearchContext": {
+        "description": "Faz o menu de contexto de mensagens nos resultados da busca ter todas as opções que você esperaria"
+    },
+    "FullVCPFP": {
+        "description": "Faz os avatares ocuparem o bloco inteiro na chamada de voz"
+    },
+    "GameActivityToggle": {
+        "description": "Adiciona um botão ao lado dos botões de microfone e ensurdecer para ativar/desativar a atividade de jogo. Clique com o botão direito nele para ativar/desativar a atividade do Spotify.",
+        "settings": {
+            "oldIcon": "Usar o estilo de ícone antigo, de antes da repaginação dos ícones do Discord",
+            "location": "Onde mostrar o botão de ativar/desativar atividade de jogo"
+        }
+    },
+    "Ghosted": {
+        "description": "Um fantasminha fofo aparece se você não responder às DMs deles",
+        "settings": {
+            "showIndicator": "Mostrar o contador de fantasmas no topo da lista de servidores",
+            "showDmIcons": "Mostrar ícones de fantasma ao lado de cada DM",
+            "ignoreGroupDms": "Excluir todas as DMs em grupo do ghosting",
+            "exemptedChannels": "Lista de IDs de canais separados por vírgula para isentar do ghosting (clique com o botão direito em um canal de DM para copiar o ID)",
+            "ignoreBots": "Ignorar DMs de bots",
+            "maxInactiveTimeMs": "Aplicar ghosting apenas em DMs ativas dentro deste período"
+        }
+    },
+    "GifCollections": {
+        "description": "Permite criar coleções de GIFs.",
+        "settings": {
+            "itemPrefix": "O prefixo dos itens de GIF.",
+            "collectionPrefix": "O prefixo das coleções.",
+            "onlyShowCollections": "Mostrar apenas coleções no seletor de GIFs.",
+            "stopWarnings": "Pular as confirmações de exclusão.",
+            "showCopyImageLink": "Mostrar a opção de copiar link da imagem nos menus de contexto.",
+            "preventDuplicates": "Impedir adicionar o mesmo GIF várias vezes a uma coleção.",
+            "defaultEmptyCollectionImage": "A imagem mostrada quando uma coleção não tem imagens.",
+            "collectionsSortType": "O tipo de ordenação das coleções.",
+            "collectionsSortOrder": "A ordem de ordenação das coleções.",
+            "collectionsSort": "Escolha como ordenar as coleções.",
+            "importGifs": "Importar coleções.",
+            "exportGifs": "Exportar coleções.",
+            "resetCollections": "Redefinir coleções."
+        }
+    },
+    "GifMaker": {
+        "description": "Crie GIFs e adicione legendas a partir de qualquer mídia no chat ou no seletor de GIFs.",
+        "settings": {
+            "maxWidth": "Largura máxima do ajuste automático.",
+            "maxHeight": "Altura máxima do ajuste automático."
+        }
+    },
+    "GifPaste": {
+        "description": "Faz escolher um GIF no seletor inserir um link na caixa de chat em vez de enviá-lo instantaneamente"
+    },
+    "GifProviderSwitcher": {
+        "description": "Permite usar a busca de GIFs do Tenor ou do Giphy em vez do Klipy",
+        "settings": {
+            "provider": "O provedor a usar. Você também pode mudar isso direto no seletor de GIFs"
+        }
+    },
+    "GitHubRepos": {
+        "description": "Mostra os repositórios públicos do GitHub de um usuário no perfil dele",
+        "settings": {
+            "showStars": "Mostrar estrelas do repositório",
+            "showLanguage": "Mostrar linguagem do repositório"
+        }
+    },
+    "GlobalBadges": {
+        "description": "Adiciona insígnias globais de outros mods de cliente",
+        "settings": {
+            "apiUrl": "API a usar",
+            "showCustom": "Mostrar insígnias personalizadas",
+            "showNekocord": "Mostrar insígnias do Nekocord",
+            "showReviewDB": "Mostrar insígnias do ReviewDB",
+            "showAero": "Mostrar insígnias do Aero",
+            "showAliucord": "Mostrar insígnias do Aliucord",
+            "showRaincord": "Mostrar insígnias do Raincord",
+            "showVelocity": "Mostrar insígnias do Velocity",
+            "showEnmity": "Mostrar insígnias do Enmity",
+            "showPaicord": "Mostrar insígnias do Paicord",
+            "showBunny": "Mostrar insígnias do Bunny",
+            "showGooseMod": "Mostrar insígnias do GooseMod",
+            "showReplugged": "Mostrar insígnias do Replugged",
+            "showBetterDiscord": "Mostrar insígnias do BetterDiscord",
+            "showVendroidEnhanced": "Mostrar insígnias do Vendroid Enhanced",
+            "showRevenge": "Mostrar insígnias do Revenge",
+            "showReCord": "Mostrar insígnias do ReCord"
+        }
+    },
+    "GoogleThat": {
+        "description": "Adiciona um comando para enviar um link de pesquisa na internet",
+        "settings": {
+            "hyperlink": "Se o link enviado deve ser um hiperlink com a pesquisa como texto",
+            "embed": "Se o link enviado deve gerar um embed",
+            "defaultEngine": "O mecanismo de busca a usar",
+            "customEngineURL": "A URL do mecanismo que você quer usar"
+        }
+    },
+    "GreetStickerPicker": {
+        "description": "Permite usar qualquer figurinha de boas-vindas em vez de apenas a aleatória, clicando com o botão direito no botão 'Acene para dar oi!'",
+        "settings": {
+            "greetMode": "Escolha o modo de boas-vindas"
+        }
+    },
+    "GuildPickerDumper": {
+        "description": "Menu de contexto para extrair e baixar os emojis e figurinhas de um servidor."
+    },
+    "HeaderBarAPI": {
+        "description": "API para adicionar botões à barra de cabeçalho e à barra de ferramentas do canal."
+    },
+    "HideChatButtons": {
+        "description": "Permite ocultar os botões do chat",
+        "settings": {
+            "color": "Deixar vermelho ao abrir",
+            "open": "aberto por padrão"
+        }
+    },
+    "HideMedia": {
+        "description": "Oculte anexos e embeds de mensagens individuais por um botão ao passar o mouse"
+    },
+    "HideMessages": {
+        "description": "Oculta mensagens e DMs temporariamente até você reiniciar.",
+        "settings": {
+            "hidePopoverButton": "Ocultar o botão de ocultar no popover da mensagem."
+        }
+    },
+    "HomeTyping": {
+        "description": "Troca o botão de início por um indicador de digitação se alguém nas suas DMs estiver digitando"
+    },
+    "HopOn": {
+        "description": "Hop on! Abre uma URL configurável quando uma mensagem no canal atual corresponde a um regex personalizado.",
+        "settings": {
+            "regex": "Regex que aciona a ação",
+            "url": "URL a abrir"
+        }
+    },
+    "Husk": {
+        "description": "Adiciona o botão Husk (veja as configurações para mudar o emoji usado)",
+        "settings": {
+            "findInServer": "Tentar achar um emoji com o mesmo nome no servidor antes de usar o ID das configurações (útil se você não tem Nitro)",
+            "emojiName": "Nome do emoji (padrão (do servidor do Vencord): husk)",
+            "emojiID": "ID do emoji (padrão (do servidor do Vencord): 1026532993923293184)"
+        }
+    },
+    "IRememberYou": {
+        "description": "Salva localmente todo mundo com quem você já conversou (incluindo servidores), caso você perca algo"
+    },
+    "IconViewer": {
+        "description": "Adiciona uma nova aba nas configurações para visualizar todos os ícones."
+    },
+    "IdleAutoRestart": {
+        "description": "Reinicia o cliente automaticamente após ficar inativo por um tempo configurável, mas evita reiniciar enquanto você está em uma chamada de voz.",
+        "settings": {
+            "isEnabled": "Ativar a reinicialização automática por inatividade",
+            "idleMinutes": "Minutos de inatividade antes de reiniciar (quando não estiver em chamada de voz)"
+        }
+    },
+    "IgnoreActivities": {
+        "description": "Ignora atividades de aparecerem SOMENTE no seu status. Você pode configurar quais são ignoradas especificamente nas abas Jogos Registrados e Atividades, ou usar as configurações gerais abaixo",
+        "settings": {
+            "listMode": "Muda o modo da lista de filtro",
+            "ignorePlaying": "Ignorar todas as atividades de jogo (geralmente são atividades de jogos e RPC)",
+            "ignoreStreaming": "Ignorar todas as atividades de transmissão",
+            "ignoreListening": "Ignorar todas as atividades de escuta (geralmente são atividades do Spotify)",
+            "ignoreWatching": "Ignorar todas as atividades de assistir",
+            "ignoreCompeting": "Ignorar todas as atividades de competição (normalmente são atividades especiais de jogos)"
+        }
+    },
+    "IgnoreCalls": {
+        "description": "Permite ignorar chamadas de usuários ou grupos de DM específicos.",
+        "settings": {
+            "permanentlyIgnoredUsers": "IDs de usuários (vírgula + espaço) que devem ser ignorados permanentemente"
+        }
+    },
+    "ImageFilename": {
+        "description": "Mostra o nome do arquivo de imagens e GIFs como dica ao passar o mouse sobre eles",
+        "settings": {
+            "showFullUrl": "Mostrar a URL completa da imagem em vez de só o nome do arquivo. Sempre ativado para GIFs, porque eles geralmente não têm um nome de arquivo útil"
+        }
+    },
+    "ImageLink": {
+        "description": "Nunca oculta links de imagem nas mensagens, mesmo que seja o único conteúdo"
+    },
+    "ImageZoom": {
+        "description": "Permite dar zoom em imagens e GIFs. Use a roda do mouse para dar zoom e Shift + roda do mouse para aumentar o raio / tamanho da lente",
+        "settings": {
+            "saveZoomValues": "Se deve salvar os valores de zoom e tamanho da lente",
+            "invertScroll": "Inverter rolagem",
+            "nearestNeighbour": "Usar interpolação por vizinho mais próximo ao redimensionar imagens",
+            "square": "Deixar a lente quadrada",
+            "zoom": "Zoom da lente",
+            "size": "Raio / tamanho da lente",
+            "zoomSpeed": "Quão rápido o zoom / tamanho da lente muda"
+        }
+    },
+    "ImplicitRelationships": {
+        "description": "Mostra seus relacionamentos implícitos na aba Amigos.",
+        "settings": {
+            "sortByAffinity": "Se deve ordenar os relacionamentos implícitos pela afinidade com você."
+        }
+    },
+    "InRole": {
+        "description": "Saiba quem tem um cargo pelo menu de contexto do cargo ou pelo comando /inrole (leia as informações do plugin!)"
+    },
+    "Ingtoninator": {
+        "description": "Adiciona o sufixo 'ington' a uma palavra aleatória da sua mensagem",
+        "settings": {
+            "showIcon": "Mostrar um botão para ativar/desativar o plugin Ingtoninator",
+            "isEnabled": "Ativar ou desativar o Ingtoninator"
+        }
+    },
+    "InstantScreenshare": {
+        "description": "Compartilha a tela instantaneamente ao entrar em um canal de voz, com suporte a fontes de desktop, janelas e dispositivos de entrada de vídeo (câmeras, placas de captura)",
+        "settings": {
+            "includeVideoDevices": "Incluir dispositivos de entrada de vídeo (câmeras, placas de captura) na lista de fontes",
+            "autoMute": "Silenciar o microfone automaticamente ao entrar em um canal de voz",
+            "autoDeafen": "Ensurdecer automaticamente ao entrar em um canal de voz (também silencia você)",
+            "instantScreenshare": "Ativa o recurso de compartilhamento de tela automático",
+            "keybindScreenshare": "Compartilhar a tela por atalho nas configurações de atalhos do Discord",
+            "focusDiscord": "Iniciar o compartilhamento de tela por atalho apenas quando o Discord estiver em foco",
+            "toolboxManagement": "Ativar/desativar o Instant Screenshare"
+        }
+    },
+    "InvisibleChat": {
+        "description": "Criptografe suas mensagens de forma nada suspeita!",
+        "settings": {
+            "savedPasswords": "Senhas salvas (separadas por , )"
+        }
+    },
+    "InviteDefaults": {
+        "description": "Permite editar os valores padrão ao criar convites de servidor.",
+        "settings": {
+            "inviteDuration": "Duração do convite",
+            "maxUses": "Quantidade de usos do convite",
+            "temporaryMembership": "Participação temporária"
+        }
+    },
+    "IrcColors": {
+        "description": "Deixa as cores dos nomes de usuário no chat únicas, como nos clientes de IRC",
+        "settings": {
+            "lightness": "Luminosidade, em %. Mude se as cores estiverem muito claras ou muito escuras",
+            "saturation": "Saturação, em %. Mude se as cores estiverem muito vibrantes ou apagadas",
+            "seed": "Mudar isso embaralha a cor do nome de todo mundo para uma nova cor",
+            "memberListColors": "Substituir as cores de cargo na lista de membros",
+            "applyColorOnlyToUsersWithoutColor": "Aplicar cores apenas a usuários que não têm uma cor predefinida",
+            "applyColorOnlyInDms": "Aplicar cores apenas em mensagens diretas; não aplicar cores em servidores."
+        }
+    },
+    "JumpTo": {
+        "description": "Adiciona opções no menu de contexto para pular para o início ou o fim de um canal/DM."
+    },
+    "JumpToTop": {
+        "description": "Adiciona um botão para pular para a primeira mensagem de um canal"
+    },
+    "KeepCurrentChannel": {
+        "description": "Tenta navegar de volta para o canal em que você estava antes de trocar de conta ou carregar o Discord."
+    },
+    "KeyboardSounds": {
+        "description": "Adiciona efeitos sonoros do OperaGX ou do osu! ao digitar no teclado.",
+        "settings": {
+            "volume": "Volume dos sons do teclado.",
+            "soundPack": "Pacote de sons a usar."
+        }
+    },
+    "KeywordNotify": {
+        "description": "Envia uma notificação se uma mensagem corresponder a certas palavras-chave ou regexes",
+        "settings": {
+            "ignoreBots": "Ignorar mensagens de bots",
+            "amountToKeep": "Quantidade de mensagens a manter no registro",
+            "keywords": "Gerenciar palavras-chave"
+        }
+    },
+    "LastActive": {
+        "description": "Um plugin para pular para a última mensagem ativa sua ou de outro usuário em um canal/servidor."
+    },
+    "LimitlessScreenshare": {
+        "description": "Adiciona um controle deslizante para a resolução e o FPS do compartilhamento de tela.",
+        "settings": {
+            "maxFPS": "FPS máximo do controle deslizante",
+            "maxResolution": "Resolução máxima do controle deslizante",
+            "roundResolution": "Arredondar a resolução para os 10p mais próximos"
+        }
+    },
+    "LoadingQuotes": {
+        "description": "Substitui as frases de carregamento do Discord",
+        "settings": {
+            "replaceEvents": "Este plugin também deve valer durante eventos com frases temáticas especiais? (ex.: Halloween)",
+            "enablePluginPresetQuotes": "Ativar as frases predefinidas por este plugin",
+            "enableDiscordPresetQuotes": "Ativar as frases predefinidas do Discord (incluindo as de eventos, durante eventos)",
+            "additionalQuotes": "Frases personalizadas adicionais que podem aparecer, separadas pelo delimitador abaixo",
+            "additionalQuotesDelimiter": "Delimitador das frases adicionais"
+        }
+    },
+    "LoginWithQR": {
+        "description": "Permite entrar em outro dispositivo escaneando um QR code de login, igualzinho no celular!",
+        "settings": {
+            "scanQr": "Escanear um QR code"
+        }
+    },
+    "MarkdownTables": {
+        "description": "Renderiza tabelas markdown no estilo do GitHub nas mensagens do Discord.",
+        "settings": {
+            "hideToggle": "Ocultar o botão Tabela/Bruto e sempre mostrar as tabelas renderizadas."
+        }
+    },
+    "MediaPlaybackSpeed": {
+        "description": "Permite mudar a velocidade de reprodução (padrão) dos embeds de mídia",
+        "settings": {
+            "defaultVoiceMessageSpeed": "Mensagens de voz",
+            "defaultVideoSpeed": "Vídeos",
+            "defaultAudioSpeed": "Áudios"
+        }
+    },
+    "MemberCount": {
+        "description": "Mostra o número de membros online, o total de membros e os usuários em canais de voz no servidor — na lista de membros e na dica.",
+        "settings": {
+            "toolTip": "Mostrar a contagem de membros na dica do servidor",
+            "memberList": "Mostrar a contagem de membros na lista de membros",
+            "voiceActivity": "Mostrar a atividade de voz junto com a contagem de membros na lista de membros"
+        }
+    },
+    "MemberListDecoratorsAPI": {
+        "description": "API para adicionar decoradores à lista de membros (em servidores e DMs)"
+    },
+    "MentionAvatars": {
+        "description": "Mostra avatares de usuários e ícones de cargos dentro das menções",
+        "settings": {
+            "showAtSymbol": "Se o símbolo @ deve ser exibido nas menções de usuários"
+        }
+    },
+    "MessageAccessoriesAPI": {
+        "description": "API para adicionar acessórios às mensagens."
+    },
+    "MessageBurst": {
+        "description": "Une as mensagens enviadas dentro de um período de tempo à sua mensagem anterior, se ninguém mais enviar uma mensagem antes de você.",
+        "settings": {
+            "timePeriod": "A duração das rajadas (em segundos).",
+            "shouldMergeWithAttachment": "A mensagem deve ser unida se a última mensagem tiver um anexo?",
+            "useSpace": "Se deve adicionar um espaço entre as mensagens ao uni-las, em vez de quebras de linha."
+        }
+    },
+    "MessageClickActions": {
+        "description": "Segure Backspace e clique para excluir, clique duplo para editar/responder",
+        "settings": {
+            "enableDeleteOnClick": "Ativar excluir ao clicar enquanto segura Backspace",
+            "enableDoubleClickToEdit": "Ativar clique duplo para editar",
+            "enableDoubleClickToReply": "Ativar clique duplo para responder",
+            "requireModifier": "Fazer as ações de clique duplo apenas quando Shift/Ctrl estiver pressionado"
+        }
+    },
+    "MessageColors": {
+        "description": "Exibe códigos de cor como #FF0042 dentro das mensagens",
+        "settings": {
+            "renderType": "Como renderizar as cores",
+            "enableShortHexCodes": "Ativar códigos hex de 3 caracteres como #39f",
+            "blockView": "Onde exibir o bloco colorido"
+        }
+    },
+    "MessageDecorationsAPI": {
+        "description": "API para adicionar decorações às mensagens"
+    },
+    "MessageEventsAPI": {
+        "description": "API necessária para qualquer coisa que use eventos de mensagem."
+    },
+    "MessageFetchTimer": {
+        "description": "Mostra quanto tempo levou para buscar as mensagens do canal atual",
+        "settings": {
+            "showIcon": "Mostrar o ícone de tempo de busca na barra de mensagem",
+            "showMs": "Mostrar milissegundos na medição",
+            "iconColor": "Cor do ícone (valor de cor CSS)"
+        }
+    },
+    "MessageLatency": {
+        "description": "Exibe um indicador para mensagens que levaram ≥n segundos para serem enviadas",
+        "settings": {
+            "latency": "Limite em segundos para o indicador de latência",
+            "detectDiscordKotlin": "Detectar clientes antigos do Discord para Android",
+            "showMillis": "Mostrar milissegundos",
+            "ignoreSelf": "Não adicionar o indicador às suas próprias mensagens"
+        }
+    },
+    "MessageLinkEmbeds": {
+        "description": "Adiciona uma prévia às mensagens que linkam outra mensagem",
+        "settings": {
+            "messageBackgroundColor": "Cor de fundo das mensagens nos embeds ricos",
+            "automodEmbeds": "Usar embeds de automod em vez de embeds ricos (menores, mas com menos informações)",
+            "listMode": "Se a lista de IDs deve ser usada como lista de bloqueio ou de permissão",
+            "idList": "IDs de servidores/canais/usuários para bloquear ou permitir (separe com vírgula)"
+        }
+    },
+    "MessageLinkTooltip": {
+        "description": "Adiciona uma dica com a prévia da mensagem ao passar o mouse sobre links de mensagens, respostas e mensagens encaminhadas.",
+        "settings": {
+            "onLink": "Mostrar a dica ao passar o mouse sobre links de mensagens",
+            "onReply": "Mostrar a dica ao passar o mouse sobre respostas de mensagens",
+            "onForward": "Mostrar a dica ao passar o mouse sobre mensagens encaminhadas",
+            "display": "Estilo de exibição"
+        }
+    },
+    "MessageLogger": {
+        "description": "Registra temporariamente mensagens excluídas e editadas.",
+        "settings": {
+            "deleteStyle": "O estilo das mensagens excluídas",
+            "logDeletes": "Se deve registrar mensagens excluídas",
+            "collapseDeleted": "Se deve recolher mensagens excluídas, como nas mensagens bloqueadas",
+            "logEdits": "Se deve registrar mensagens editadas",
+            "logDeletedAttachments": "Se deve registrar anexos excluídos",
+            "inlineEdits": "Se deve exibir o histórico de edições como parte do conteúdo da mensagem",
+            "ignoreBots": "Se deve ignorar mensagens de bots",
+            "ignoreSelf": "Se deve ignorar mensagens suas",
+            "ignoreUsers": "Lista de IDs de usuários a ignorar, separados por vírgula",
+            "ignoreChannels": "Lista de IDs de canais a ignorar, separados por vírgula",
+            "ignoreGuilds": "Lista de IDs de servidores a ignorar, separados por vírgula"
+        }
+    },
+    "MessageLoggerEnhanced": {
+        "description": "Melhora o MessageLogger com histórico de mensagens editadas, detecção de ghost ping e mais",
+        "settings": {
+            "saveMessages": "Se deve salvar as mensagens excluídas e editadas.",
+            "saveImages": "Salvar anexos excluídos.",
+            "sortNewest": "Ordenar os registros do mais novo para o mais antigo.",
+            "cacheMessagesFromServers": "Normalmente o message logger só registra IDs da lista de permissão e DMs; ativar isso fará ele registrar mensagens de todos os servidores também. Isso pode fazer o cache passar do limite, resultando em algumas mensagens perdidas. Se você está em muitos servidores, isso pode aumentar bastante a chance de mensagens serem registradas, o que pode gerar um registro enorme e incluir mensagens irrelevantes.",
+            "ignoreBots": "Se deve ignorar mensagens de bots",
+            "ignoreWebhooks": "Se deve ignorar mensagens de webhooks",
+            "ignoreSelf": "Se deve ignorar mensagens suas",
+            "ignoreMutedGuilds": "Mensagens em servidores silenciados não serão registradas. Usuários/canais da lista de permissão em servidores silenciados ainda serão registrados.",
+            "ignoreMutedCategories": "Mensagens em canais de categorias silenciadas não serão registradas. Usuários/canais da lista de permissão em servidores silenciados ainda serão registrados.",
+            "ignoreMutedChannels": "Mensagens em canais silenciados não serão registradas. Usuários/canais da lista de permissão em servidores silenciados ainda serão registrados.",
+            "alwaysLogDirectMessages": "Sempre registrar DMs",
+            "alwaysLogCurrentChannel": "Sempre registrar o canal selecionado no momento. Canais/usuários da lista de bloqueio ainda serão ignorados.",
+            "permanentlyRemoveLogByDefault": "O botão de remover registro do MessageLogger base do Vencord excluirá os registros permanentemente",
+            "hideMessageFromMessageLoggers": "Quando ativado, um botão será adicionado ao menu de contexto das mensagens para você excluí-las sem que sejam registradas por outros loggers. Pode não ser seguro, use por sua conta e risco.",
+            "ShowLogsButton": "Ativar/desativar para mostrar ou não a caixa de ferramentas",
+            "ShowWhereMessageIsFrom": "Mostrar o nome do canal/autor e o nome do servidor da mensagem",
+            "messagesToDisplayAtOnceInLogs": "Número de mensagens a exibir de uma vez nos registros e número de mensagens a carregar ao carregar mais mensagens nos registros.",
+            "hideMessageFromMessageLoggersDeletedMessage": "O conteúdo que substitui a mensagem ao usar o recurso de ocultar mensagem dos message loggers.",
+            "messageLimit": "Número máximo de mensagens a salvar. Mensagens mais antigas são excluídas quando o limite é atingido. 0 significa sem limite",
+            "attachmentSizeLimitInMegabytes": "Tamanho máximo de um anexo, em megabytes, para salvar. Anexos maiores que isso não serão salvos.",
+            "attachmentFileExtensions": "Lista de extensões de arquivo a salvar, separadas por vírgula. Anexos com extensões que não estão nesta lista não serão salvos.",
+            "cacheLimit": "Número máximo de mensagens a guardar no cache. Mensagens mais antigas são excluídas quando o limite é atingido. Isso ajuda a reduzir o uso de memória e melhorar o desempenho. 0 significa sem limite",
+            "timeBasedCleanupMinutes": "Remove automaticamente as mensagens de servidores mais antigas que esta quantidade de minutos. Use 0 para desativar a limpeza por tempo.",
+            "preserveCurrentChannel": "Quando ativado, as mensagens do canal selecionado no momento não são afetadas pela limpeza por tempo.",
+            "whitelistedIds": "IDs de servidores, canais ou usuários para sempre mostrar no registro de mensagens.",
+            "blacklistedIds": "IDs de servidores, canais ou usuários para nunca mostrar no registro de mensagens.",
+            "imageCacheDir": "Selecione a pasta das imagens salvas",
+            "logsDir": "Selecione a pasta dos registros",
+            "importLogs": "Importar registros de um arquivo",
+            "exportLogs": "Exportar registros do IndexedDB",
+            "clearLogsOnRestart": "Limpar os registros quando o Discord reiniciar.",
+            "openLogs": "Abrir registros",
+            "openImageCacheFolder": "Abre a pasta do cache de imagens",
+            "clearLogs": "Limpar registros"
+        }
+    },
+    "MessageNotifier": {
+        "description": "Receba avisos quando usuários escolhidos enviarem uma mensagem",
+        "settings": {
+            "users": "Lista de IDs de usuários, separados por vírgula, para receber avisos de mensagens"
+        }
+    },
+    "MessagePeek": {
+        "description": "Mostra a prévia da última mensagem e o horário na lista de mensagens diretas.",
+        "settings": {
+            "hideMuted": "Ocultar prévias de mensagens e horários de DMs e grupos silenciados."
+        }
+    },
+    "MessagePopoverAPI": {
+        "description": "API para adicionar botões aos popovers de mensagens."
+    },
+    "MessageTranslate": {
+        "description": "Traduz mensagens automaticamente para o seu idioma, com cache, opções por canal e mais.",
+        "settings": {
+            "targetLanguage": "Código do idioma de destino das traduções (ex.: en, es, fr, de, ja).",
+            "excludedLanguages": "Códigos de idiomas a excluir da tradução (ex.: en, es, fr, de, ja).",
+            "confidenceRequirement": "Confiança mínima (de 0 a 1) necessária para mostrar uma tradução.",
+            "autoTranslate": "Traduzir mensagens automaticamente conforme elas aparecem.",
+            "skipOwnMessages": "Não traduzir suas próprias mensagens.",
+            "skipBotMessages": "Não traduzir mensagens de bots.",
+            "ignoredGuilds": "Lista de IDs de servidores, separados por vírgula, em que não traduzir.",
+            "ignoredChannels": "Lista de IDs de canais, separados por vírgula, em que não traduzir.",
+            "ignoredUsers": "Lista de IDs de usuários, separados por vírgula, para não traduzir.",
+            "showIndicator": "Adicionar um pequeno indicador (traduzido) às mensagens traduzidas.",
+            "showOriginal": "Mostrar o texto original e o traduzido."
+        }
+    },
+    "MessageUpdaterAPI": {
+        "description": "API para atualizar e renderizar novamente mensagens."
+    },
+    "MicLoopbackTester": {
+        "description": "Adiciona um ícone de teste de loopback do microfone ao painel do usuário"
+    },
+    "MiddleClickTweaks": {
+        "description": "Vários ajustes do clique do meio, como na colagem e na abertura de links.",
+        "settings": {
+            "openScope": "Impede que o clique do meio abra estes tipos de conteúdo.",
+            "pasteScope": "Impede que o clique do meio cole nestas situações.",
+            "pasteThreshold": "Milissegundos até a colagem voltar a funcionar depois de um clique do meio."
+        }
+    },
+    "MoreCommands": {
+        "description": "Adiciona vários comandos divertidos e úteis",
+        "settings": {
+            "addFreakyEnding": "Adicionar 👅 ou ❤️ no final",
+            "uwuEveryMessage": "Transformar todas as mensagens em uwu",
+            "uwuEverything": "Transforma *todo* o texto em uwu - péssima ideia"
+        }
+    },
+    "MoreQuickReactions": {
+        "description": "Aumenta o número de reações disponíveis no menu de Reação Rápida ao passar o mouse",
+        "settings": {
+            "reactionCount": "Número de reações (0-42)"
+        }
+    },
+    "MoreStickers": {
+        "description": "Adiciona pacotes de figurinhas de outras redes sociais. (ex.: LINE)",
+        "settings": {
+            "promptToUpload": "Insere a figurinha na barra de chat em vez de enviar na hora",
+            "packs": "Pacotes"
+        }
+    },
+    "MoreUserTags": {
+        "description": "Adiciona tags para webhooks e cargos de moderação (dono, admin, etc.)",
+        "settings": {
+            "dontShowForBots": "Não mostrar tags extras para bots (exceto webhooks)",
+            "dontShowBotTag": "Mostrar tags extras só para bots / Ocultar o texto [APP]",
+            "showWebhookTagFully": "Mostrar a tag de Webhook em canais seguidos, como os de anúncios",
+            "noAppsAllowed": "Substitui app por bot",
+            "tagSettings": "fill me"
+        }
+    },
+    "Moyai": {
+        "description": "Toca um efeito sonoro de 🗿 sempre que um emoji de moyai for enviado, reagido ou usado como efeito de voz no seu canal atual.",
+        "settings": {
+            "volume": "Volume dos 🗿🗿🗿",
+            "quality": "Qualidade dos 🗿🗿🗿",
+            "triggerWhenUnfocused": "Tocar o 🗿 mesmo quando a janela estiver fora de foco",
+            "ignoreBots": "Ignorar bots",
+            "ignoreBlocked": "Ignorar usuários bloqueados"
+        }
+    },
+    "MusicControls": {
+        "description": "Controles de música e letras para vários serviços",
+        "settings": {
+            "hoverControls": "Mostrar controles ao passar o mouse",
+            "showMusicNoteOnNoLyrics": "Mostrar um ícone de nota musical quando não houver letra",
+            "lyricsPosition": "Posição da letra",
+            "translateTo": "Traduzir letras para - Mudar isso apaga as traduções existentes",
+            "lyricsConversion": "Traduzir ou romanizar letras automaticamente",
+            "showFailedToasts": "Ocultar avisos quando a letra falhar ao carregar",
+            "purgeLyricsCache": "Limpar o cache de letras",
+            "showSpotifyControls": "Mostrar controles do Spotify",
+            "showSpotifyLyrics": "Mostrar letras do Spotify",
+            "useSpotifyUris": "Abrir URIs do Spotify em vez de URLs do Spotify. Só funciona se você tiver o Spotify instalado e pode não funcionar em todas as plataformas",
+            "previousButtonRestartsTrack": "Reiniciar a faixa atual ao apertar o botão de anterior se o tempo tocado for maior que 3s",
+            "showTidalControls": "Mostrar player do Tidal",
+            "showTidalLyrics": "Mostrar controles do Tidal",
+            "websocketURL": "O padrão é ws://localhost:24123"
+        }
+    },
+    "MusicRichPresence": {
+        "description": "Rich Presence para Last.FM/Listenbrainz",
+        "settings": {
+            "scrobblerBackend": "O backend de scrobbler a ser usado.",
+            "instanceBaseURL": "A URL base da sua instância do ListenBrainz.",
+            "instanceAPIBaseUrl": "A URL base da sua API do ListenBrainz.",
+            "apiKey": "Chave de API do Last.fm. Não é obrigatória, mas é altamente recomendada para evitar limite de requisições com a nossa chave compartilhada",
+            "username": "Nome de usuário",
+            "shareUsername": "Mostrar link para o perfil do scrobbler",
+            "clickableLinks": "Tornar nomes de faixa, artista e álbum links clicáveis",
+            "hideWithSpotify": "Ocultar a presença se o Spotify estiver aberto",
+            "hideWithActivity": "Ocultar a presença se você tiver qualquer outra presença",
+            "statusName": "Texto de status personalizado. Você pode usar as seguintes variáveis: {artist} | {album} | {title}",
+            "statusDisplayType": "Mostrar o nome da faixa / artista na lista de membros",
+            "nameFormat": "Mostrar o nome da música e do artista no nome do status",
+            "useListeningStatus": "Mostrar o status \"Ouvindo\" em vez de \"Jogando\"",
+            "missingArt": "Quando faltar o álbum ou a capa do álbum",
+            "showLogo": "Mostrar o logo do serviço de scrobbler junto à capa do álbum",
+            "showAlbumCover": "Mostrar a capa do álbum. Desativar mostra um placeholder. Útil se a arte da sua música for inapropriada"
+        }
+    },
+    "MutedServersActivityBadge": {
+        "description": "Mantém o badge de atividade dos servidores visível mesmo quando o servidor está silenciado."
+    },
+    "MutualGroupDMs": {
+        "description": "Mostra DMs em grupo em comum nos perfis"
+    },
+    "NeverPausePreviews": {
+        "description": "Impede que as prévias em chamada/PiP (compartilhamento de tela, transmissões, etc.) pausem mesmo se o cliente perder o foco"
+    },
+    "NewGuildSettings": {
+        "description": "Silencia automaticamente novos servidores e muda várias outras configurações ao entrar",
+        "settings": {
+            "guild": "Silenciar o servidor automaticamente",
+            "messages": "Configurações de notificação do servidor",
+            "everyone": "Suprimir @everyone e @here",
+            "role": "Suprimir todas as menções de cargo",
+            "highlights": "Suprimir destaques automaticamente",
+            "events": "Silenciar novos eventos automaticamente",
+            "showAllChannels": "Mostrar todos os canais automaticamente"
+        }
+    },
+    "NicknameIconsAPI": {
+        "description": "API para adicionar ícones ao apelido, nos perfis"
+    },
+    "NoBlockedMessages": {
+        "description": "Oculta completamente do chat todas as mensagens bloqueadas/ignoradas",
+        "settings": {
+            "ignoreMessages": "Ignora completamente as mensagens recebidas de usuários bloqueados e ignorados (se ativado)",
+            "applyToIgnoredUsers": "Aplicar também a usuários 'ignorados'"
+        }
+    },
+    "NoDevtoolsWarning": {
+        "description": "Desativa o banner 'PERA AÍ' no console. Como efeito colateral, também impede o Discord de esconder seu token, o que evita deslogs aleatórios."
+    },
+    "NoF1": {
+        "description": "Desativa o atalho de ajuda do F1."
+    },
+    "NoMaskedUrlPaste": {
+        "description": "Colar um link com texto selecionado não vai colar como URL mascarada"
+    },
+    "NoMiddleClickPaste": {
+        "description": "Desativa a colagem com clique do meio do Linux - somente Linux"
+    },
+    "NoMosaic": {
+        "description": "Remove o mosaico de imagens do Discord",
+        "settings": {
+            "inlineVideo": "Reproduzir vídeos sem o modal de carrossel"
+        }
+    },
+    "NoNitroUpsell": {
+        "description": "Remove todas as propagandas de Nitro do Discord enganando o cliente para achar que você tem Nitro."
+    },
+    "NoOnboardingDelay": {
+        "description": "Pula o atraso lento e chato da integração"
+    },
+    "NoPendingCount": {
+        "description": "Remove a contagem de pings de pedidos de amizade, pedidos de mensagem e ofertas de Nitro recebidos.",
+        "settings": {
+            "hideFriendRequestsCount": "Ocultar a contagem de pedidos de amizade recebidos",
+            "hideMessageRequestsCount": "Ocultar a contagem de pedidos de mensagem",
+            "hidePremiumOffersCount": "Ocultar a contagem de ofertas de Nitro"
+        }
+    },
+    "NoProfileThemes": {
+        "description": "Remove completamente os temas de perfil do Nitro de todo mundo, menos o seu"
+    },
+    "NoPushToTalk": {
+        "description": "Ignora a exigência de aperte para falar na atividade de voz em canais que a impõem."
+    },
+    "NoRPC": {
+        "description": "Desativa o servidor RPC do Discord."
+    },
+    "NoReplyMention": {
+        "description": "Desativa os pings de resposta por padrão",
+        "settings": {
+            "userList": "Lista de IDs de usuários para permitir ou isentar pings (separados por vírgulas ou espaços)",
+            "roleList": "Lista de IDs de cargos para permitir ou isentar pings (separados por vírgulas ou espaços)",
+            "shouldPingListed": "Comportamento",
+            "inverseShiftReply": "Inverte o comportamento de responder com Shift do Discord (ative para que responder com Shift mencione o usuário)"
+        }
+    },
+    "NoRoleHeaders": {
+        "description": "Somos todos iguais!! Remove os cabeçalhos de cargo da lista de membros."
+    },
+    "NoServerEmojis": {
+        "description": "Não mostra emojis de servidor no menu de autocompletar.",
+        "settings": {
+            "shownEmojis": "Os tipos de emojis a mostrar no menu de autocompletar."
+        }
+    },
+    "NoSystemBadge": {
+        "description": "Desativa o badge de contagem de não lidas na barra de tarefas e na bandeja do sistema."
+    },
+    "NoTrack": {
+        "description": "Desativa o rastreamento do Discord (analytics/'science'), métricas e o relatório de falhas do Sentry",
+        "settings": {
+            "disableAnalytics": "Bloquear o rastreamento de analytics do Discord",
+            "allowBadgeTracking": "Ainda enviar os eventos necessários para os badges acompanharem seu progresso (ex.: horas jogadas, horas transmitidas)"
+        }
+    },
+    "NoTypingAnimation": {
+        "description": "Desativa a animação dos pontinhos de digitação, que pesa na CPU"
+    },
+    "NoUnblockToJump": {
+        "description": "Permite pular para mensagens de usuários bloqueados ou ignorados e prováveis spammers sem desbloqueá-los"
+    },
+    "NormalizeMessageLinks": {
+        "description": "Remove canary/ptb dos links de mensagem"
+    },
+    "NoticesAPI": {
+        "description": "Corrige avisos sendo dispensados automaticamente"
+    },
+    "NotificationTitle": {
+        "description": "Deixa as notificações da área de trabalho mais informativas"
+    },
+    "NotificationVolume": {
+        "description": "Poupe seus ouvidos e defina um volume separado para notificações e sons do app",
+        "settings": {
+            "notificationVolume": "Volume das notificações"
+        }
+    },
+    "OnePingPerDM": {
+        "description": "Se um usuário enviar várias mensagens não lidas na DM, você só recebe um aviso sonoro. Leia as mensagens para redefinir o limite",
+        "settings": {
+            "channelToAffect": "Selecione o tipo de DM que o plugin vai afetar",
+            "allowMentions": "Receber avisos sonoros de menções",
+            "allowEveryone": "Receber avisos sonoros de @everyone e @here em DMs em grupo"
+        }
+    },
+    "OpenInApp": {
+        "description": "Abre links nos respectivos apps em vez do navegador"
+    },
+    "OrbolayBridge": {
+        "description": "Plugin de ponte para conectar o Orbolay ao Discord",
+        "settings": {
+            "port": "Porta para conectar"
+        }
+    },
+    "OverrideForumDefaults": {
+        "description": "Permite substituir o layout/ordem padrão dos Forums. Você ainda pode mudar por canal",
+        "settings": {
+            "defaultLayout": "Qual layout usar como padrão",
+            "defaultSortOrder": "Qual ordem usar como padrão"
+        }
+    },
+    "PartyMode": {
+        "description": "Permite usar o modo festa porque a festa nunca acaba ✨",
+        "settings": {
+            "superIntensePartyMode": "Intensidade da festa"
+        }
+    },
+    "PauseInvitesForever": {
+        "description": "Traz de volta a opção de pausar convites por tempo indeterminado que o Discord removeu sem noção."
+    },
+    "PermissionFreeWill": {
+        "description": "Desativa as restrições do cliente para o gerenciamento de permissões de canal.",
+        "settings": {
+            "lockout": "Ignorar a prevenção de bloqueio de permissões (\"Pretty sure you don't want to do this\")",
+            "onboarding": "Ignorar os requisitos de integração (\"Making this change will make your server incompatible [...]\")"
+        }
+    },
+    "PermissionsViewer": {
+        "description": "Veja as permissões que um usuário ou canal tem e os cargos de um servidor",
+        "settings": {
+            "permissionsSortOrder": "O método de ordenação usado para definir qual cargo concede ao usuário uma determinada permissão"
+        }
+    },
+    "PictureInPicture": {
+        "description": "Adiciona picture in picture aos vídeos (ao lado do botão de baixar)",
+        "settings": {
+            "loop": "Se o vídeo em PiP deve repetir ou não"
+        }
+    },
+    "PinDMs": {
+        "description": "Permite fixar canais privados no topo da sua lista de DMs. Para fixar/desafixar ou reordenar os fixados, clique com o botão direito nas DMs",
+        "settings": {
+            "pinOrder": "Em que ordem as DMs fixadas devem aparecer?",
+            "canCollapseDmSection": "Permitir recolher a seção de DMs sem categoria",
+            "dmSectionCollapsed": "Recolher a seção de DMs"
+        }
+    },
+    "PinIcon": {
+        "description": "Adiciona um ícone de fixado às mensagens fixadas"
+    },
+    "PingNotifications": {
+        "description": "Notificações personalizáveis com formatação de menções melhorada",
+        "settings": {
+            "friends": "Notificar quando amigos enviarem mensagens em servidores",
+            "mentions": "Notificar quando alguém mencionar você diretamente com @",
+            "dms": "Notificar mensagens diretas (DMs)",
+            "showInActive": "Mostrar notificações mesmo do canal que está ativo no momento",
+            "ignoreMuted": "Pular notificações de servidores, canais ou usuários silenciados"
+        }
+    },
+    "PlainFolderIcon": {
+        "description": "Não mostra os ícones pequenos dos servidores nas pastas"
+    },
+    "PlatformIndicators": {
+        "description": "Adiciona indicadores de plataforma (Desktop, Mobile, Web...) aos usuários",
+        "settings": {
+            "colorMobileIndicator": "Se o indicador de mobile deve combinar com a cor do status do usuário."
+        }
+    },
+    "PolishWording": {
+        "description": "Ajusta suas mensagens para ficarem mais bonitas e com gramática melhor. Veja as configurações",
+        "settings": {
+            "quickDisable": "Desativação rápida. Desliga a modificação das mensagens sem precisar recarregar o cliente.",
+            "blockedWords": "Palavras que não serão colocadas em maiúscula (separadas por vírgula).",
+            "fixApostrophes": "Garantir que as contrações tenham apóstrofos.",
+            "expandContractions": "Expandir contrações.",
+            "fixCapitalization": "Colocar frases em maiúscula.",
+            "fixPunctuation": "Pontuar frases.",
+            "fixPunctuationFrequency": "Porcentagem de frequência do ponto final (isso irrita muito algumas pessoas)."
+        }
+    },
+    "PreviewMessage": {
+        "description": "Permite ver uma prévia da sua mensagem antes de enviar."
+    },
+    "ProfileCollectionsAPI": {
+        "description": "API para adicionar coleções ao painel de perfil do usuário, como a coleção de jogos do Discord."
+    },
+    "ProfileSectionsAPI": {
+        "description": "API para adicionar seções perto da área 'Membro desde' dos painéis de perfil de usuário."
+    },
+    "ProfileSets": {
+        "description": "Permite salvar e carregar diferentes predefinições de perfil.",
+        "settings": {
+            "avatarSize": "Tamanho do avatar na lista de predefinições."
+        }
+    },
+    "Questify": {
+        "description": "Melhora recursos específicos das Quests, desativa incômodos ou remove as Quests por completo.",
+        "settings": {
+            "migrationVersion": "A versão atual de migração das configurações.",
+            "acknowledgedNotices": "Avisos únicos que o usuário já reconheceu.",
+            "settingsSearch": "Pesquisar nas configurações do Questify.",
+            "questFeatures": "Selecione quais recursos de Quest desativar.",
+            "disableQuestsEverything": "Desativar todos os recursos de Quest.",
+            "disableRelocationNotices": "Desativar os avisos de mudança de lugar das Quests na página Descobrir.",
+            "disableSponsoredBanner": "Desativar o banner patrocinado na página de Quests.",
+            "disableAccountPanelPromo": "Desativar o popup de Quest em destaque acima do painel da sua conta.",
+            "disableAccountPanelQuestProgress": "Desativar o progresso de Quests ativas e concluídas acima do painel da sua conta.",
+            "disableOrbsAndQuestsBadges": "Desativar o badge de Quest nos perfis de usuário.",
+            "disableFriendsListPromo": "Desativar a promoção de Quests para jogos que amigos estão jogando.",
+            "disableMembersListPromo": "Desativar o ícone de jogando agora nos itens da lista de membros.",
+            "allowChangingDangerousSettings": "Permitir alterar configurações perigosas.",
+            "resumeInterruptedQuests": "Retomar a conclusão automática das Quests após recarregar ou reiniciar.",
+            "makeMobileVideoQuestsDesktopCompatible": "Tornar as Quests de vídeo exclusivas do mobile compatíveis com o desktop.",
+            "hideNonAutoCompletableQuests": "Ocultar Quests incompletas sem uma tarefa de conclusão automática compatível e ativada.",
+            "autoEnrollQuests": "Participar automaticamente das Quests disponíveis elegíveis em buscas bem-sucedidas enquanto o Discord estiver aberto.",
+            "autoCompleteQuests": "Participar e concluir automaticamente as Quests disponíveis elegíveis com tipos de tarefa compatíveis e ativados em buscas bem-sucedidas enquanto o Discord estiver aberto.",
+            "autoCompleteQuestsSimultaneously": "Concluir as Quests ao mesmo tempo em vez de uma por vez.",
+            "completeVideoQuestsQuicker": "Usar a margem de progresso e o tempo de inscrição decorrido do Discord na conclusão automática de Quests de vídeo.",
+            "preventVideoQuestsPausing": "Impedir que o vídeo pause quando o modal da Quest perder o foco.",
+            "autoCompleteQuestTypes": "Quais tipos de Quest concluir automaticamente em segundo plano.",
+            "questButton": "Personalizar o botão de Quest na lista de servidores.",
+            "questButtonDisplay": "Qual tipo de exibição usar para o botão de Quest na lista de servidores.",
+            "questButtonIncludedTypes": "Quais tipos de recompensa e de Quest incluir ao mostrar a contagem de Quests no botão de Quest.",
+            "questButtonIndicator": "Qual tipo de exibição usar para o indicador de não resgatado no botão de Quest da lista de servidores.",
+            "questButtonBadgeCount": "O número atual de Quests relevantes não resgatadas.",
+            "questButtonBadgeColor": "A cor do badge do botão de Quest na lista de servidores.",
+            "questButtonLeftClickAction": "A ação ao clicar com o botão esquerdo no botão de Quest da lista de servidores.",
+            "questButtonMiddleClickAction": "A ação ao clicar com o botão do meio no botão de Quest da lista de servidores.",
+            "questButtonRightClickAction": "A ação ao clicar com o botão direito no botão de Quest da lista de servidores.",
+            "questNotifications": "Configurar as notificações de Quest concluída e de nova Quest detectada.",
+            "notifyOnQuestComplete": "Mostrar uma notificação quando uma Quest for concluída.",
+            "notifyOnNewQuests": "Mostrar uma notificação quando novas Quests forem detectadas.",
+            "notifyOnNewExcludedQuests": "Mostrar uma notificação quando novas Quests excluídas forem detectadas.",
+            "questCompletedAlertSound": "O som a tocar quando uma Quest for concluída.",
+            "questCompletedAlertVolume": "O volume do som de alerta de Quest concluída.",
+            "questFetchInterval": "O intervalo em segundos para buscar Quests do Discord.",
+            "newQuestAlertSound": "O som a tocar quando novas Quests forem detectadas.",
+            "newQuestAlertVolume": "O volume do som de alerta de nova Quest.",
+            "newExcludedQuestAlertSound": "O som a tocar quando novas Quests excluídas forem detectadas.",
+            "newExcludedQuestAlertVolume": "O volume do som de alerta de nova Quest excluída.",
+            "questTiles": "Personalizar a aparência dos blocos de Quest na página de Quests.",
+            "questTileUnclaimedColor": "A cor dos blocos de Quest não resgatadas na página de Quests.",
+            "questTileClaimedColor": "A cor dos blocos de Quest resgatadas na página de Quests.",
+            "questTileIgnoredColor": "A cor dos blocos de Quest ignoradas na página de Quests.",
+            "questTileExpiredColor": "A cor dos blocos de Quest expiradas na página de Quests.",
+            "questTileGradient": "Estilo do gradiente usado nos blocos de Quest.",
+            "questTilePreload": "Tentar pré-carregar os recursos dos blocos de Quest.",
+            "reorderQuests": "Ordenar as Quests pelo status.",
+            "questOrder": "Ordem dos grupos de status de Quest.",
+            "hiddenQuestStatuses": "Grupos de status de Quest a ocultar.",
+            "unclaimedSubsort": "Método de subordenação das Quests não resgatadas.",
+            "claimedSubsort": "Método de subordenação das Quests resgatadas.",
+            "ignoredSubsort": "Método de subordenação das Quests ignoradas.",
+            "expiredSubsort": "Método de subordenação das Quests expiradas.",
+            "isOnQuestsPage": "Se o usuário está na página de Quests no momento.",
+            "rememberQuestPageSort": "Lembrar a última ordenação usada na página de Quests.",
+            "rememberQuestPageFilters": "Lembrar os últimos filtros usados na página de Quests.",
+            "lastQuestPageSort": "Lembrar a última ordenação usada na página de Quests.",
+            "lastQuestPageFilters": "Lembrar os últimos filtros usados na página de Quests.",
+            "ignoredQuestIDs": "Uma lista de IDs de Quests que são ignoradas.",
+            "resumeQuestIDs": "Uma lista de IDs de Quests que estão sendo concluídas ou estão na fila para conclusão automática em segundo plano."
+        }
+    },
+    "QuickMention": {
+        "description": "Adiciona um botão de menção rápida à barra de ações da mensagem"
+    },
+    "QuickReply": {
+        "description": "Responda (ctrl + cima/baixo) e edite (ctrl + shift + cima/baixo) mensagens por atalhos de teclado",
+        "settings": {
+            "shouldMention": "Mencionar na resposta por padrão",
+            "ignoreBlockedAndIgnored": "Ignorar mensagens de usuários bloqueados/ignorados ao navegar"
+        }
+    },
+    "Quoter": {
+        "description": "Adiciona a possibilidade de criar uma imagem de citação inspiradora a partir de uma mensagem.",
+        "settings": {
+            "quoteFont": "Fonte do texto da citação (autor/nome de usuário sempre usam M PLUS Rounded 1c)",
+            "watermark": "Texto de marca d'água personalizado (máx. 32 caracteres)",
+            "grayscale": "Ativar escala de cinza por padrão",
+            "showWatermark": "Mostrar marca d'água por padrão",
+            "saveAsGif": "Salvar como GIF por padrão"
+        }
+    },
+    "RPCEditor": {
+        "description": "Edite o tipo e o conteúdo de qualquer Rich Presence"
+    },
+    "RandomVoice": {
+        "description": "Adiciona um botão perto do mudo para entrar em um canal de voz aleatório.",
+        "settings": {
+            "keybindEnabled": "Mostrar os controles de atalho do canal de voz aleatório",
+            "UserAmountOperation": "Selecione uma operação para a quantidade de usuários",
+            "UserAmount": "Selecione a quantidade de usuários",
+            "spacesLeftOperation": "Selecione uma operação para a quantidade máxima de usuários",
+            "spacesLeft": "Selecione a quantidade máxima de usuários",
+            "vcLimitOperation": "Selecione uma operação para o canal de voz.",
+            "vcLimit": "Selecione um limite do canal de voz",
+            "Servers": "Servidores incluídos",
+            "autoNavigate": "Navega automaticamente para o canal de voz.",
+            "autoCamera": "Liga a câmera automaticamente",
+            "autoStream": "Liga a transmissão automaticamente",
+            "selfMute": "Silencia seu microfone automaticamente ao entrar no canal de voz.",
+            "selfDeafen": "Ensurdece você automaticamente ao entrar no canal de voz.",
+            "leaveEmpty": "Procura uma chamada aleatória quando o chat de voz estiver vazio.",
+            "prioritizeFriends": "Prefere canais com seus amigos quando possível.",
+            "avoidStages": "Evita entrar em canais de voz de Stage.",
+            "avoidAfk": "Evita entrar em canais de voz AFK.",
+            "video": "Procura usuários com o vídeo ligado",
+            "stream": "Procura usuários que estão transmitindo",
+            "mute": "Procura usuários que estão silenciados",
+            "deafen": "Procura usuários que estão ensurdecidos",
+            "includeStates": "Opção para incluir estados",
+            "avoidStates": "Opção para evitar estados"
+        }
+    },
+    "ReactErrorDecoder": {
+        "description": "Substitui \"Minified React Error\" pelo erro de verdade."
+    },
+    "ReactionTimestamps": {
+        "description": "Mostra o horário de cada reação no popout de reações."
+    },
+    "ReadAllNotificationsButton": {
+        "description": "Leia todas as notificações dos servidores com um único clique!"
+    },
+    "RecentDMSwitcher": {
+        "description": "Ctrl+Tab entre as DMs usadas mais recentemente (Ctrl+Shift+Tab para voltar)",
+        "settings": {
+            "visualStyle": "Estilo do indicador visual ao alternar",
+            "overlayMode": "Conteúdo do overlay",
+            "amountOfUsers": "Número de usuários a mostrar no overlay",
+            "overlayRowLength": "Número de DMs recentes a mostrar na linha",
+            "overlayShowAvatars": "Mostrar avatares no overlay",
+            "toastDurationMs": "Atraso para ocultar o aviso (ms)",
+            "clearRdms": "Utilitário de teste: Limpar a lista RDMS"
+        }
+    },
+    "RelationshipNotifier": {
+        "description": "Avisa quando um amigo, grupo ou servidor remover você.",
+        "settings": {
+            "notices": "Mostrar também um aviso no topo da tela quando você for removido (use se não quiser perder nenhuma notificação).",
+            "offlineRemovals": "Avisar ao abrir o Discord se você foi removido enquanto estava offline.",
+            "friends": "Notificar quando um amigo remover você",
+            "friendRequestCancels": "Notificar quando um pedido de amizade for cancelado",
+            "servers": "Notificar quando você for removido de um servidor",
+            "groups": "Notificar quando você for removido de um grupo"
+        }
+    },
+    "RemixRevived": {
+        "description": "Revive o Remix e o traz para o Desktop"
+    },
+    "RepeatMessages": {
+        "description": "Permite repetir mensagens rapidamente. Se você segurar Shift ao clicar na opção Repetir, ele responde à mensagem."
+    },
+    "ReplaceGoogleSearch": {
+        "description": "Substitui a pesquisa do Google por outro(s) mecanismo(s)",
+        "settings": {
+            "customEngineName": "Nome do mecanismo de busca personalizado",
+            "customEngineURL": "A URL do seu mecanismo",
+            "replacementEngine": "Substituir por um mecanismo de busca específico em vez de adicionar um menu"
+        }
+    },
+    "ReplyPingControl": {
+        "description": "Controle se você sempre ou nunca recebe ping nas respostas às mensagens, com lista de permitidos e de bloqueados",
+        "settings": {
+            "alwaysPingOnReply": "Sempre receber ping quando alguém responder às suas mensagens",
+            "replyPingWhitelist": "Lista separada por vírgulas de IDs de usuários dos quais você sempre recebe pings de resposta",
+            "replyPingBlacklist": "Lista separada por vírgulas de IDs de usuários dos quais você nunca recebe pings de resposta"
+        }
+    },
+    "ReplyTimestamp": {
+        "description": "Mostra o horário nas prévias de mensagens respondidas"
+    },
+    "RevealAllSpoilers": {
+        "description": "Revele todos os spoilers de uma mensagem com Ctrl+clique em um spoiler, ou no chat inteiro com Ctrl+Shift+clique"
+    },
+    "ReverseImageSearch": {
+        "description": "Adiciona ImageSearch aos menus de contexto de imagens"
+    },
+    "ReviewDB": {
+        "description": "Avalie outros usuários (adiciona uma nova configuração aos perfis)",
+        "settings": {
+            "notifyReviews": "Avisar sobre novas avaliações ao iniciar",
+            "showWarning": "Mostrar um aviso para ser respeitoso no topo da lista de avaliações",
+            "hideTimestamps": "Ocultar horários nas avaliações",
+            "hideBlockedUsers": "Ocultar avaliações de usuários bloqueados"
+        }
+    },
+    "RichMagnetLinks": {
+        "description": "Renderiza links magnet como links de mensagem"
+    },
+    "RichPresence": {
+        "description": "Central unificada de rich presence para AudioBookShelf, osu!, stats.fm, Jellyfin, Plex, Navidrome e Gensokyo Radio.",
+        "settings": {
+            "enabled": "Ativar os serviços de rich presence.",
+            "serviceSettings": "Configuração dos serviços.",
+            "abs_enabled": "Ativar a presença do AudioBookShelf.",
+            "tosu_enabled": "Ativar a presença do osu! (tosu).",
+            "sfm_enabled": "Ativar a presença do stats.fm.",
+            "jf_enabled": "Ativar a presença do Jellyfin.",
+            "gr_enabled": "Ativar a presença do Gensokyo Radio.",
+            "nd_enabled": "Ativar a presença do Navidrome.",
+            "px_enabled": "Ativar a presença do Plex.",
+            "abs_serverUrl": "URL do servidor do AudioBookShelf.",
+            "abs_username": "Nome de usuário do AudioBookShelf.",
+            "abs_password": "Senha do AudioBookShelf.",
+            "sfm_username": "Nome de usuário do Stats.fm.",
+            "sfm_shareUsername": "Mostrar link para o perfil do stats.fm.",
+            "sfm_shareSong": "Mostrar link da música no stats.fm.",
+            "sfm_hideWithSpotify": "Ocultar a presença do stats.fm se o Spotify estiver aberto.",
+            "sfm_hideWithExternalRPC": "Ocultar a presença do stats.fm se um RPC externo estiver rodando.",
+            "sfm_statusName": "Texto de status personalizado.",
+            "sfm_nameFormat": "Formato do nome.",
+            "sfm_useListeningStatus": "Mostrar o status de ouvindo.",
+            "sfm_missingArt": "Alternativa quando faltar a capa.",
+            "sfm_showLogo": "Mostrar o logo do Stats.fm ao lado da capa do álbum.",
+            "sfm_alwaysHideArt": "Desativar o download da capa do álbum.",
+            "tosu_serverUrl": "URL do domínio do tosu.",
+            "tosu_privacyMode": "Modo de privacidade",
+            "jf_serverUrl": "URL do servidor do Jellyfin.",
+            "jf_apiKey": "Chave de API do Jellyfin.",
+            "jf_userId": "ID de usuário do Jellyfin.",
+            "jf_nameDisplay": "Formato de exibição do nome.",
+            "jf_customName": "Modelo de nome personalizado.",
+            "jf_coverType": "Tipo de capa para séries de TV.",
+            "jf_episodeFormat": "Formato do número do episódio.",
+            "jf_showEpisodeName": "Mostrar o nome do episódio depois da info de temporada/episódio.",
+            "jf_overrideType": "Substituir o tipo de rich presence.",
+            "jf_showPausedState": "Mostrar a presença quando a mídia estiver pausada.",
+            "jf_privacyMode": "Ocultar detalhes da mídia.",
+            "px_serverUrl": "URL do servidor do Plex.",
+            "px_token": "Token do Plex.",
+            "px_username": "Nome de usuário do Plex para mostrar as sessões.",
+            "px_showEpisodeName": "Mostrar o nome do episódio depois da info de temporada/episódio.",
+            "px_showCover": "Mostrar a capa. Seu token do Plex é enviado ao Discord na URL da imagem.",
+            "px_showPausedState": "Mostrar a presença quando a mídia estiver pausada.",
+            "px_privacyMode": "Ocultar detalhes da mídia.",
+            "gr_refreshInterval": "Intervalo de atualização em segundos.",
+            "nd_serverUrl": "URL do servidor do Navidrome (ex.: https://navidrome.example.com)",
+            "nd_username": "Nome de usuário do Navidrome",
+            "nd_password": "Senha do Navidrome",
+            "nd_clientId": "Client ID de aplicação do Discord (opcional)",
+            "nd_showSmallImage": "Mostrar o logo do Navidrome no canto inferior direito da capa do álbum.",
+            "nd_showAlbum": "Mostrar o nome do álbum na presença.",
+            "nd_albumArtMode": "Como buscar a capa do álbum.",
+            "nd_lastfmApiKey": "Chave de API do Last.fm (opcional)",
+            "nd_refreshInterval": "Intervalo de atualização em segundos.",
+            "nd_activityType": "Qual tipo de atividade",
+            "nd_nameString": "Texto de formato do nome da atividade",
+            "nd_detailsString": "Texto de formato dos detalhes da atividade",
+            "nd_stateString": "Texto de formato do estado da atividade",
+            "nd_largeTextString": "Texto de formato do texto grande da atividade",
+            "nd_statusDisplayType": "Mostrar o nome da faixa / artista na lista de membros",
+            "nd_hideOnPause": "Ocultar o Rich Presence quando a música estiver pausada"
+        }
+    },
+    "RoleColorEverywhere": {
+        "description": "Adiciona a cor do cargo mais alto em qualquer lugar possível",
+        "settings": {
+            "chatMentions": "Mostrar cores de cargo nas menções do chat (inclusive na caixa de mensagem)",
+            "memberList": "Mostrar cores de cargo nos cabeçalhos de cargo da lista de membros",
+            "voiceUsers": "Mostrar cores de cargo na lista de usuários do chat de voz",
+            "reactorsList": "Mostrar cores de cargo na lista de quem reagiu",
+            "pollResults": "Mostrar cores de cargo nos resultados da enquete",
+            "colorChatMessages": "Colorir as mensagens do chat com base na cor do cargo do autor",
+            "messageSaturation": "Intensidade da coloração das mensagens."
+        }
+    },
+    "ScheduledMessages": {
+        "description": "Agende mensagens para serem enviadas em um horário específico ou após um atraso.",
+        "settings": {
+            "maxMessagesPerMinute": "Máximo de mensagens agendadas por canal que podem disparar no mesmo minuto.",
+            "checkIntervalSeconds": "Com que frequência verificar mensagens para enviar (segundos).",
+            "showNotifications": "Mostrar avisos quando mensagens forem enviadas.",
+            "showPhantomMessages": "Mostrar mensagens agendadas como mensagens fantasma no chat."
+        }
+    },
+    "SearchFix": {
+        "description": "Corrige o erro chato \"We dropped the magnifying glass!\"."
+    },
+    "SecretRingToneEnabler": {
+        "description": "Sempre toca a versão secreta do toque de chamada do Discord (exceto durante eventos especiais de toque)",
+        "settings": {
+            "onlySnow": "Tocar apenas o tema Snow Halation"
+        }
+    },
+    "SedEnhanced": {
+        "description": "Amplia o suporte básico a `sed` do Discord.",
+        "settings": {
+            "regexByDefault": "Inverte a flag `r`: usar a flag `r` ativa o modo sem regex, e omiti-la usa o modo regex."
+        }
+    },
+    "SekaiStickers": {
+        "description": "Sekai Stickers feito dentro do Discord, originalmente de github.com/TheOriginalAyaka",
+        "settings": {
+            "AutoCloseModal": "Fechar o modal automaticamente ao terminar"
+        }
+    },
+    "SendTimestamps": {
+        "description": "Envie timestamps facilmente pelo botão da caixa de chat e atalhos de texto. Leia a descrição estendida!",
+        "settings": {
+            "replaceMessageContents": "Substituir timestamps no conteúdo da mensagem"
+        }
+    },
+    "ServerInfo": {
+        "description": "Permite ver informações sobre um servidor"
+    },
+    "ServerListAPI": {
+        "description": "API necessária para plugins que modificam a lista de servidores"
+    },
+    "ServerListIndicators": {
+        "description": "Adiciona a contagem de amigos online ou de servidores na lista de servidores",
+        "settings": {
+            "mode": "Modo"
+        }
+    },
+    "ServerSearch": {
+        "description": "Navegue melhor pelos seus servidores com um botão de busca rápida"
+    },
+    "Settings": {
+        "description": "Adiciona a interface de Configurações e informações de depuração",
+        "settings": {
+            "settingsLocation": "Onde colocar a seção de configurações do Bycord",
+            "includeVencordInfoWhenCopying": "Copiar também as informações do Bycord (Bycord, Electron, Chromium) ao clicar nas informações de versão no canto inferior esquerdo da página de Configurações"
+        }
+    },
+    "ShikiCodeblocks": {
+        "description": "Traz blocos de código no estilo vscode para o Discord, com tecnologia Shiki",
+        "settings": {
+            "theme": "Temas padrão",
+            "customTheme": "Um link para um tema personalizado do vscode",
+            "tryDiscordHighlighter": "Usar o destacador e o tema padrão do Discord, mais leves.",
+            "useDevIcon": "Como mostrar os ícones de linguagem nos blocos de código",
+            "bgOpacity": "Opacidade do fundo"
+        }
+    },
+    "ShowAllMessageButtons": {
+        "description": "Sempre mostra todos os botões de mensagem, esteja você segurando Shift ou não."
+    },
+    "ShowBadgesInChat": {
+        "description": "Mostra os badges do autor da mensagem ao lado do nome no chat.",
+        "settings": {
+            "showEquicordDonor": "Ative para mostrar os badges de Doador do Equicord no chat.",
+            "EquicordDonorPosition": "A posição dos badges de Doador do Equicord.",
+            "showEquicordContributor": "Ative para mostrar os badges de Contribuidor do Equicord no chat.",
+            "EquicordContributorPosition": "A posição do badge de Contribuidor do Equicord.",
+            "showVencordDonor": "Ative para mostrar os badges de doador do Vencord no chat.",
+            "VencordDonorPosition": "A posição dos badges de Doador do Vencord.",
+            "showVencordContributor": "Ative para mostrar os badges de contribuidor do Vencord no chat.",
+            "VencordContributorPosition": "A posição do badge de Contribuidor do Vencord.",
+            "showDiscordProfile": "Ative para mostrar os badges de perfil do Discord no chat.",
+            "DiscordProfilePosition": "A posição dos badges de perfil do Discord.",
+            "showDiscordNitro": "Ative para mostrar os badges de Nitro do Discord no chat.",
+            "DiscordNitroPosition": "A posição do badge de Nitro do Discord.",
+            "badgeSettings": "Configure o layout e a visibilidade dos badges"
+        }
+    },
+    "ShowConnections": {
+        "description": "Mostra as contas conectadas nos popouts de usuário e na barra lateral da DM",
+        "settings": {
+            "iconSize": "Tamanho do ícone (px)",
+            "iconSpacing": "Margem do ícone"
+        }
+    },
+    "ShowHiddenChannels": {
+        "description": "Mostra canais ocultos. O Discord limitou muito essa função. Mais informações nas configurações do plugin.",
+        "settings": {
+            "showMode": "O modo usado para exibir os canais ocultos."
+        }
+    },
+    "ShowHiddenThings": {
+        "description": "Exibe várias coisas ocultas e exclusivas de moderadores, independentemente das permissões."
+    },
+    "ShowMeYourName": {
+        "description": "Exibe nomes de usuário ao lado dos apelidos, ou nenhum apelido",
+        "settings": {
+            "mode": "Como exibir nomes de usuário e apelidos",
+            "friendNicknames": "Como priorizar apelidos de amigos sobre apelidos de servidor",
+            "displayNames": "Usar nomes de exibição no lugar dos nomes de usuário",
+            "inReplies": "Aplicar a função também às prévias de resposta"
+        }
+    },
+    "ShowMessageEmbeds": {
+        "description": "Adiciona uma opção no menu de contexto para mostrar embeds de links que não têm um"
+    },
+    "ShowResourceChannels": {
+        "description": "Mostra os canais escondidos atrás dos recursos do servidor na lista de canais"
+    },
+    "ShowRolesInChat": {
+        "description": "Mostra o cargo mais alto do usuário ao lado do nome nas mensagens do chat. Oculte/mostre cargos específicos no menu de contexto (clique direito).",
+        "settings": {
+            "showBots": "Mostrar o cargo mais alto em bots.",
+            "useRoleColor": "Usar a cor do cargo no ícone."
+        }
+    },
+    "ShowSongName": {
+        "description": "Mostra o nome da música em vez do artista na atividade do Spotify"
+    },
+    "ShowTimeoutDuration": {
+        "description": "Mostra quanto tempo falta para o castigo de um usuário acabar, na dica do ícone de castigo ou ao lado dele",
+        "settings": {
+            "displayStyle": "Como exibir a duração do castigo"
+        }
+    },
+    "SidebarChat": {
+        "description": "Abra um canal ou DM como barra lateral ou em uma janela separada.",
+        "settings": {
+            "persistSidebar": "Manter o chat da barra lateral aberto ao reiniciar o Discord",
+            "persistPopoutWindows": "Restaurar os chats em janela separada abertos após reiniciar o Discord.",
+            "persistedPopoutWindowIds": "IDs dos canais dos chats em janela separada salvos.",
+            "popoutAlwaysOnTop": "Manter as janelas de chat separadas acima de todas as outras."
+        }
+    },
+    "Signature": {
+        "description": "Assinatura/texto final automático",
+        "settings": {
+            "name": "A assinatura que será adicionada ao final das suas mensagens",
+            "textHeader": "Qual cabeçalho colocar antes do texto",
+            "showIcon": "Mostrar um ícone na barra de chat para ativar/desativar o plugin",
+            "contextMenu": "Adicionar opção para ativar/desativar a função no menu de contexto da caixa de texto",
+            "isEnabled": "Ativar/desativar função"
+        }
+    },
+    "SilenceUsers": {
+        "description": "Silencia pings de @menção e contadores nos ícones de servidor vindos de usuários específicos. Mensagens normais e DMs não são afetadas.",
+        "settings": {
+            "mutedUserIds": "IDs de usuários do Discord separados por vírgula para silenciar pings e contadores de servidor."
+        }
+    },
+    "SilentMessageToggle": {
+        "description": "Adiciona um botão na barra de chat para ativar/desativar o envio de mensagem silenciosa.",
+        "settings": {
+            "persistState": "Manter o estado do botão de mensagem silenciosa ao trocar de canal",
+            "autoDisable": "Desativar automaticamente o botão de mensagem silenciosa depois de enviar uma"
+        }
+    },
+    "SilentTyping": {
+        "description": "Esconde que você está digitando",
+        "settings": {
+            "showIcon": "Mostrar um ícone para ativar/desativar o plugin",
+            "contextMenu": "Adicionar opção para ativar/desativar a função no menu de contexto da caixa de texto",
+            "isEnabled": "Ativar/desativar função",
+            "showTypingIn": "Lista de IDs de canais, separados por vírgula, onde mostrar sempre que você está digitando"
+        }
+    },
+    "Snowfall": {
+        "description": "Faça nevar no Discord",
+        "settings": {
+            "typeOfSnow": "Muda o tipo de neve exibida (afeta o desempenho).",
+            "maxSize": "Tamanho máximo do floco de neve",
+            "speed": "Velocidade da neve (maior = cai mais rápido)",
+            "flakesPerSecond": "Flocos por segundo (maior = neve mais densa)"
+        }
+    },
+    "SongLink": {
+        "description": "Adiciona botões de serviços de streaming abaixo de links de músicas",
+        "settings": {
+            "servicesSettings": "configurações dos serviços",
+            "userCountry": "País usado na busca (código de país de duas letras)",
+            "includeMetadata": "Incluir o título da faixa e o nome do artista como cabeçalho."
+        }
+    },
+    "SongSpotlight": {
+        "description": "Exiba músicas no seu perfil",
+        "settings": {
+            "collapseSongList": "Recolhe a lista de músicas nos perfis de usuário em um botão que abre um menu separado",
+            "profileSongsLimit": "Quantas músicas aparecem ao clicar em um usuário pela primeira vez",
+            "previewVolume": "Volume das prévias de músicas ao tocar"
+        }
+    },
+    "SortFriendRequests": {
+        "description": "Ordena os pedidos de amizade pela data de recebimento",
+        "settings": {
+            "showDates": "Mostrar datas nos pedidos de amizade"
+        }
+    },
+    "SplitLargeMessages": {
+        "description": "Divide mensagens grandes demais em partes do tamanho aceito pelo Discord antes de enviar.",
+        "settings": {
+            "sendDelay": "Atraso mínimo entre cada parte, em segundos.",
+            "splitMode": "Preferir este ponto de corte ao dividir uma mensagem.",
+            "splitInSlowmode": "Permitir dividir no modo lento quando o atraso estiver dentro do máximo configurado.",
+            "slowmodeMax": "Duração máxima do modo lento permitida ao dividir mensagens."
+        }
+    },
+    "SpotifyControls": {
+        "description": "Adiciona um player do Spotify acima do painel da conta",
+        "settings": {
+            "hoverControls": "Mostrar controles ao passar o mouse",
+            "useSpotifyUris": "Abrir URIs do Spotify em vez de URLs do Spotify. Só funciona se você tiver o Spotify instalado e pode não funcionar em todas as plataformas",
+            "previousButtonRestartsTrack": "Reiniciar a faixa atual ao apertar o botão de anterior se ela já tiver tocado mais de 3s"
+        }
+    },
+    "SpotifyCrack": {
+        "description": "Ouvir junto de graça, sem pausa automática no chat de voz, e permite que a atividade continue tocando quando você está ausente",
+        "settings": {
+            "noSpotifyAutoPause": "Desativar a pausa automática do Spotify",
+            "keepSpotifyActivityOnIdle": "Manter a atividade do Spotify tocando quando você está ausente"
+        }
+    },
+    "SpotifyShareCommands": {
+        "description": "Compartilhe sua faixa, álbum ou artista atual do Spotify por comando de barra (/track, /album, /artist)"
+    },
+    "StartupTimings": {
+        "description": "Adiciona Startup Timings ao menu de Configurações"
+    },
+    "StatusPresets": {
+        "description": "Permite salvar seus status e defini-los depois",
+        "settings": {
+            "StatusPresets": "Status Presets"
+        }
+    },
+    "StatusWhileActive": {
+        "description": "Atualiza automaticamente seu status online quando você está em um canal de voz.",
+        "settings": {
+            "statusToSet": "Status a definir enquanto estiver em um canal de voz."
+        }
+    },
+    "SteamStatusSync": {
+        "description": "Sincronize seu status com o Steam! (Online, Ausente, Invisível ou Offline.)",
+        "settings": {
+            "onlineStatus": "Status do Steam quando estiver Online",
+            "idleStatus": "Status do Steam quando estiver Ausente",
+            "dndStatus": "Status do Steam quando estiver em Não Perturbe",
+            "invisibleStatus": "Status do Steam quando estiver Invisível",
+            "goInvisibleIfActivityIsHidden": "Sempre ficar invisível se a atividade de jogo estiver oculta no Discord"
+        }
+    },
+    "StickerBlocker": {
+        "description": "Permite bloquear a exibição de figurinhas.",
+        "settings": {
+            "showGif": "Mostrar um GIF de gato estiloso",
+            "showMessage": "Mostrar uma mensagem detalhando qual ID foi bloqueado",
+            "showButton": "Mostrar um botão para desbloquear o GIF",
+            "blockedStickers": "A lista de IDs de figurinhas bloqueadas (não edite a menos que saiba o que está fazendo)"
+        }
+    },
+    "StickerPaste": {
+        "description": "Faz com que escolher uma figurinha no seletor a insira na caixa de texto em vez de enviar na hora"
+    },
+    "StopAutoUnread": {
+        "description": "Impede o Discord de mudar automaticamente a configuração de notificação de um canal para \"Todas as mensagens\""
+    },
+    "Streaks": {
+        "description": "Mostra uma sequência ao lado de um usuário quando vocês trocam DMs em dias seguidos.",
+        "settings": {
+            "account": "Entrar ou sair da API do Streaks.",
+            "showOnSelf": "Mostrar a sequência nas suas próprias mensagens em DMs",
+            "showOutsideDMs": "Mostrar sequências em mensagens fora de DMs",
+            "eliteColor": "Cor da sequência Elite (100+ dias)",
+            "diamondColor": "Cor da sequência Diamante (60+ dias)",
+            "platinumColor": "Cor da sequência Platina (45+ dias)",
+            "goldColor": "Cor da sequência Ouro (30+ dias)",
+            "silverColor": "Cor da sequência Prata (14+ dias)",
+            "bronzeColor": "Cor da sequência Bronze (7+ dias)",
+            "defaultColor": "Cor da sequência padrão (1+ dias)"
+        }
+    },
+    "StreamerModeOnStream": {
+        "description": "Ativa automaticamente o modo streamer quando você começa a transmitir no Discord"
+    },
+    "StreamingCodecDisabler": {
+        "description": "Desative os codecs de vídeo que quiser para transmissões e câmeras.",
+        "settings": {
+            "disableAv1Codec": "Faz o Discord não considerar usar AV1 em transmissões e câmeras.",
+            "disableH265Codec": "Faz o Discord não considerar usar H265 em transmissões e câmeras.",
+            "disableH264Codec": "Faz o Discord não considerar usar H264 em transmissões e câmeras.",
+            "disableVP8Codec": "Faz o Discord não considerar usar VP8 em transmissões e câmeras.",
+            "disableVP9Codec": "Faz o Discord não considerar usar VP9 em transmissões e câmeras."
+        }
+    },
+    "SuperReactionTweaks": {
+        "description": "Personalize o limite de Super Reações tocando ao mesmo tempo e reaja com super por padrão",
+        "settings": {
+            "superReactByDefault": "O seletor de reações usará Super Reações por padrão",
+            "unlimitedSuperReactionPlaying": "Remover o limite de Super Reações tocando ao mesmo tempo",
+            "superReactionPlayingLimit": "Máximo de Super Reações tocando ao mesmo tempo. 0 para desativar a reprodução de Super Reações"
+        }
+    },
+    "SupportHelper": {
+        "description": "Ajuda a gente a te dar suporte"
+    },
+    "SurfaceClassesAPI": {
+        "description": "API para adicionar atributos de dados semânticos próprios do plugin e props limitadas a áreas estáveis do layout do Discord."
+    },
+    "TalkInReverse": {
+        "description": "Inverte o conteúdo da mensagem antes de enviar."
+    },
+    "TextReplace": {
+        "description": "Substitua texto nas suas mensagens. Você encontra regras prontas no canal #textreplace-rules do servidor do Vencord",
+        "settings": {
+            "stringRules": "Regras para substituir texto por correspondência de string.",
+            "regexRules": "Regras para substituir texto usando expressões regulares."
+        }
+    },
+    "ThemeAttributes": {
+        "description": "Adiciona atributos de dados a vários elementos para fins de tema"
+    },
+    "ThemeLibrary": {
+        "description": "Uma biblioteca de temas para o Vencord.",
+        "settings": {
+            "hideWarningCard": "Ocultar o card de aviso exibido no topo da aba da biblioteca de temas",
+            "buttons": "Botões do ThemeLibrary"
+        }
+    },
+    "TidalEmbeds": {
+        "description": "Incorpora músicas do TIDAL para poderem ser tocadas no Discord."
+    },
+    "Timezones": {
+        "description": "Mostra a hora local dos usuários nos perfis e nos cabeçalhos das mensagens",
+        "settings": {
+            "showOwnTimezone": "Mostrar seu próprio fuso horário nos perfis e nos cabeçalhos das mensagens",
+            "twentyFourHourFormat": "Mostrar a hora no formato 24h",
+            "showTimezoneInfo": "Mostrar informações do fuso horário ao lado da hora",
+            "showMessageHeaderTime": "Mostrar a hora nos cabeçalhos das mensagens",
+            "recipientTimezoneInDms": "Em DMs, mostrar o fuso horário do destinatário nas suas mensagens",
+            "showProfileTime": "Mostrar a hora nos perfis",
+            "useDatabase": "Ativar banco de dados para obter os fusos horários dos usuários",
+            "preferDatabaseOverLocal": "Preferir o banco de dados ao armazenamento local para fusos horários",
+            "showLocalTimezone": "Mostrar \"Fuso horário local\" em vez de só \"local\"",
+            "databaseUrl": "URL do banco de dados para armazenar fusos horários",
+            "setDatabaseTimezone": "Definir seu fuso horário no banco de dados",
+            "resetDatabaseTimezone": "Redefinir seu fuso horário no banco de dados",
+            "askedTimezone": "Se o usuário já foi perguntado para definir seu fuso horário"
+        }
+    },
+    "Title": {
+        "description": "Substitui o prefixo do título da janela",
+        "settings": {
+            "title": "Prefixo do título da janela"
+        }
+    },
+    "ToastNotifications": {
+        "description": "Mostra uma notificação em pop-up, configurável para DMs, grupos, amigos ou canais de servidor.",
+        "settings": {
+            "position": "A posição da notificação em pop-up.",
+            "timeout": "Tempo em segundos que as notificações ficam visíveis.",
+            "opacity": "A opacidade visível da notificação.",
+            "maxNotifications": "Número máximo de notificações exibidas ao mesmo tempo.",
+            "disableInStreamerMode": "Não mostrar notificações quando o modo streamer estiver ativado.",
+            "respectDoNotDisturb": "Não mostrar notificações quando seu status for Não Perturbe.",
+            "directMessages": "Mostrar notificações de mensagens diretas.",
+            "groupMessages": "Mostrar notificações de mensagens em grupo.",
+            "friendServerNotifications": "Mostrar notificações quando amigos enviam mensagens em servidores que você compartilha com eles.",
+            "ignoreUsers": "Uma lista de IDs de usuários (separados por vírgula) para não exibir notificações.",
+            "notifyFor": "Uma lista de IDs de canais (separados por vírgula) dos quais sempre receber notificações.",
+            "exampleButton": "Mostrar uma notificação de exemplo."
+        }
+    },
+    "ToggleVideoBind": {
+        "description": "Adiciona um atalho personalizável para ativar/desativar a webcam.",
+        "settings": {
+            "keyBind": "A tecla que ativa/desativa a webcam quando pressionada.",
+            "reqCtrl": "Exigir que Ctrl esteja pressionado.",
+            "reqShift": "Exigir que Shift esteja pressionado.",
+            "reqAlt": "Exigir que Alt esteja pressionado."
+        }
+    },
+    "ToneIndicators": {
+        "description": "Mostra dicas para indicadores de tom como /srs, /gen etc. nas mensagens enviadas.",
+        "settings": {
+            "prefix": "Caractere(s) de prefixo dos indicadores de tom.",
+            "customIndicators": "Indicadores de tom personalizados (formato: jk=Brincando; srs=Sério)"
+        }
+    },
+    "Translate": {
+        "description": "Traduza mensagens com Google Translate, DeepL ou Kagi.",
+        "settings": {
+            "receivedInput": "Idioma de origem da tradução das mensagens recebidas",
+            "receivedOutput": "Idioma de destino da tradução das mensagens recebidas",
+            "sentInput": "Idioma de origem da tradução das suas mensagens",
+            "sentOutput": "Idioma de destino da tradução das suas mensagens",
+            "deeplApiKey": "Sua chave de API do DeepL (em deepl.com/your-account)",
+            "kagiSession": "Seu token de sessão do Kagi (em kagi.com/settings?p=user_details)",
+            "autoTranslate": "Traduz automaticamente suas mensagens antes de enviar. Você também pode usar Shift+clique ou clique direito no botão de traduzir para ativar/desativar isso",
+            "showAutoTranslateTooltip": "Mostrar uma dica no botão da barra de chat quando uma mensagem for traduzida automaticamente"
+        }
+    },
+    "Translate+": {
+        "description": "O plugin de tradução do Vencord, mas com suporte a idiomas artísticos!",
+        "settings": {
+            "target": "Idioma de destino",
+            "toki": "Ativar Toki Pona",
+            "sitelen": "Ativar Sitelen Pona",
+            "shavian": "Ativar Shavian"
+        }
+    },
+    "TriviaAI": {
+        "description": "Um plugin que ajuda você a responder perguntas de trivia usando IA.",
+        "settings": {
+            "apiKey": "Chave de API.",
+            "model": "Modelo de IA a usar.",
+            "systemPrompt": "Prompt de sistema da IA. Placeholders: {current_user}, {current_time}",
+            "maxTokens": "Número máximo de tokens na resposta.",
+            "endpoint": "Endpoint de IA compatível com OpenAI.",
+            "context": "Número de mensagens anteriores a incluir como contexto.",
+            "passMessageAuthorName": "Adicionar o nome do autor no início do conteúdo da mensagem ao enviá-la para a IA. Isso pode ajudar a IA a distinguir usuários diferentes em uma conversa.",
+            "treatSelfAsAssistant": "Quando ativado, suas próprias mensagens serão tratadas como mensagens do assistente no contexto. Isso faz alguns modelos começarem a gerar fanfic.",
+            "mode": "Como as respostas devem ser tratadas?",
+            "supportImages": "Enviar imagens para a IA como contexto (se houver). Nem todos os modelos suportam isso.",
+            "sendImagesAsBase64": "Enviar imagens para a IA em base64."
+        }
+    },
+    "TypingIndicator": {
+        "description": "Adiciona um indicador quando alguém está digitando em um canal.",
+        "settings": {
+            "includeCurrentChannel": "Mostrar o indicador de digitação para o canal selecionado no momento",
+            "includeMutedChannels": "Mostrar o indicador de digitação para canais silenciados.",
+            "includeIgnoredUsers": "Mostrar o indicador de digitação para usuários ignorados.",
+            "includeBlockedUsers": "Mostrar o indicador de digitação para usuários bloqueados.",
+            "indicatorMode": "Como o indicador deve ser exibido?"
+        }
+    },
+    "TypingTweaks": {
+        "description": "Mostra avatares e cores de cargo no indicador de digitação",
+        "settings": {
+            "showAvatars": "Mostrar avatares no indicador de digitação",
+            "showRoleColors": "Mostrar cores de cargo no indicador de digitação",
+            "alternativeFormatting": "Mostrar uma mensagem mais útil quando vários usuários estão digitando"
+        }
+    },
+    "USRBG": {
+        "description": "Exibe banners de usuário do USRBG, permitindo que qualquer pessoa tenha um banner sem Nitro",
+        "settings": {
+            "nitroFirst": "Banner a usar se houver banner do Nitro e do USRBG",
+            "voiceBackground": "Usar banners do USRBG como fundo do chat de voz"
+        }
+    },
+    "Unindent": {
+        "description": "Remove a indentação inicial de blocos de código"
+    },
+    "UnitConverter": {
+        "description": "Converte unidades métricas para imperiais e vice-versa",
+        "settings": {
+            "myUnits": "as unidades que você usa e para as quais quer converter. o padrão é imperial"
+        }
+    },
+    "UniversalMention": {
+        "description": "Mencione qualquer usuário, independente do acesso ao canal.",
+        "settings": {
+            "globalMention": "Mencionar usuários de qualquer servidor, não só do atual",
+            "onlyDMUsers": "Mostrar apenas usuários com quem você já trocou DMs"
+        }
+    },
+    "UnlimitedAccounts": {
+        "description": "Aumenta a quantidade de contas que você pode adicionar.",
+        "settings": {
+            "maxAccounts": "Número de contas que podem ser adicionadas, ou 0 para sem limite"
+        }
+    },
+    "UnlockedAvatarZoom": {
+        "description": "Permite dar mais zoom na ferramenta de recorte de imagem ao trocar seu avatar",
+        "settings": {
+            "zoomMultiplier": "Multiplicador de zoom"
+        }
+    },
+    "UnreadCountBadge": {
+        "description": "Mostra contadores de mensagens não lidas nos canais da lista de canais",
+        "settings": {
+            "showOnMutedChannels": "Mostrar contador de não lidas em canais silenciados",
+            "notificationCountLimit": "Mostrar +99 em vez da quantidade real"
+        }
+    },
+    "UnsuppressEmbeds": {
+        "description": "Permite reexibir embeds suprimidos em mensagens"
+    },
+    "UrlHighlighter": {
+        "description": "Destaca URLs nas mensagens que combinam com seus padrões.",
+        "settings": {
+            "patterns": "Padrões de URL a destacar usando padrões glob.",
+            "boldUrls": "Deixar as URLs destacadas em negrito.",
+            "highlightEmbeds": "Destacar também URLs no conteúdo de embeds."
+        }
+    },
+    "UserAreaAPI": {
+        "description": "API para adicionar botões ao painel da área do usuário."
+    },
+    "UserMessagesPronouns": {
+        "description": "Adiciona pronomes às mensagens dos usuários no chat",
+        "settings": {
+            "pronounsFormat": "O formato em que os pronomes aparecem no chat",
+            "showSelf": "Ativar ou desativar a exibição dos seus próprios pronomes"
+        }
+    },
+    "UserPFP": {
+        "description": "Permite definir avatares locais, estáticos ou animados, para você e outros usuários",
+        "settings": {
+            "overrideServerAvatars": "Substituir avatares de servidor por avatares personalizados, ou pelo avatar padrão do usuário se não houver um personalizado.",
+            "preferNitro": "Qual avatar usar se houver tanto o avatar animado padrão (Nitro) quanto o do UserPFP",
+            "databaseSource": "URL de onde carregar o banco de dados"
+        }
+    },
+    "UserSettingsAPI": {
+        "description": "Aplica patches nas UserSettings do Discord para expor seu grupo e nome."
+    },
+    "UserVoiceShow": {
+        "description": "Mostra um indicador quando um usuário está em um canal de voz",
+        "settings": {
+            "showInUserProfileModal": "Mostrar o indicador de canal de voz do usuário no perfil, ao lado do nome",
+            "showInMemberList": "Mostrar o indicador de canal de voz do usuário na lista de membros e de DMs",
+            "showInMessages": "Mostrar o indicador de canal de voz do usuário nas mensagens"
+        }
+    },
+    "VCPanelSettings": {
+        "description": "Controle as configurações de voz direto pelo painel de voz",
+        "settings": {
+            "uncollapseSettingsByDefault": "Expandir automaticamente as configurações de voz por padrão",
+            "outputVolume": "Mostrar um controle de volume de saída",
+            "inputVolume": "Mostrar um controle de volume de entrada",
+            "outputDevice": "Mostrar um seletor de dispositivo de saída",
+            "inputDevice": "Mostrar um seletor de dispositivo de entrada",
+            "camera": "Mostrar um seletor de câmera",
+            "showOutputVolumeHeader": "Mostrar título acima do controle de volume de saída",
+            "showInputVolumeHeader": "Mostrar título acima do controle de volume de entrada",
+            "showOutputDeviceHeader": "Mostrar título acima do seletor de dispositivo de saída",
+            "showInputDeviceHeader": "Mostrar título acima do seletor de dispositivo de entrada",
+            "showVideoDeviceHeader": "Mostrar título acima do seletor de câmera"
+        }
+    },
+    "ValidReply": {
+        "description": "Corrige o erro \"Não foi possível carregar a mensagem\" ao passar o mouse sobre a resposta"
+    },
+    "ValidUser": {
+        "description": "Corrige menções a usuários desconhecidos aparecendo como '@unknown-user' (passe o mouse sobre a menção para corrigir)"
+    },
+    "VcNarrator": {
+        "description": "Anuncia por narração quando usuários entram, saem ou mudam de canal de voz",
+        "settings": {
+            "volume": "Volume do narrador",
+            "rate": "Velocidade do narrador",
+            "sayOwnName": "Falar o próprio nome",
+            "latinOnly": "Remover caracteres não latinos dos nomes antes de falá-los",
+            "joinMessage": "Mensagem de entrada",
+            "leaveMessage": "Mensagem de saída",
+            "moveMessage": "Mensagem de mudança de canal",
+            "muteMessage": "Mensagem de silenciar (só você por enquanto)",
+            "unmuteMessage": "Mensagem de reativar o microfone (só você por enquanto)",
+            "deafenMessage": "Mensagem de ensurdecer (só você por enquanto)",
+            "undeafenMessage": "Mensagem de reativar o áudio (só você por enquanto)"
+        }
+    },
+    "VencordToolbox": {
+        "description": "Adiciona um botão na barra de título com ações rápidas do Vencord",
+        "settings": {
+            "showPluginMenu": "Mostrar o menu de plugins na toolbox"
+        }
+    },
+    "VesktopPatches": {
+        "description": "Contém patches para o Vesktop"
+    },
+    "ViewIcons": {
+        "description": "Torna avatares e banners nos perfis clicáveis e adiciona as opções Ver ícone/banner/decoração de avatar nos menus de contexto de usuário, servidor e canal de grupo.",
+        "settings": {
+            "format": "Escolha o formato de imagem para imagens não animadas. Imagens animadas sempre usarão .webp",
+            "imgSize": "O tamanho de imagem a usar"
+        }
+    },
+    "ViewRaw": {
+        "description": "Copie e veja o conteúdo/dados brutos de qualquer mensagem, canal ou servidor",
+        "settings": {
+            "clickMethod": "Muda o botão para ver o conteúdo/dados brutos de qualquer mensagem.",
+            "messageContextMenu": "Mostrar no menu de contexto da mensagem",
+            "sortKeys": "Ordenar alfabeticamente as chaves dos dados brutos.",
+            "stripSensitiveData": "Remover dados sensíveis dos dados brutos, como seu e-mail e número de telefone."
+        }
+    },
+    "VoiceButtons": {
+        "description": "Mande DM, silencie ou ensurdeça qualquer usuário rapidinho direto do painel da chamada de voz.",
+        "settings": {
+            "showChatButton": "Exibir o botão de chat",
+            "showMuteButton": "Exibir o botão de silenciar",
+            "showDeafenButton": "Exibir o botão de ensurdecer",
+            "muteSoundboard": "Alterna o soundboard dele ao clicar no botão de ensurdecer.",
+            "disableVideo": "Alterna o vídeo dele ao clicar no botão de ensurdecer.",
+            "useServer": "Usar silenciar/ensurdecer do servidor em vez do local quando você tiver permissão.",
+            "serverSelf": "Ensurdecer / silenciar você mesmo no servidor ao usar silenciar/ensurdecer.",
+            "showButtonsSelf": "Exibir botões para o seu próprio usuário. Mesma função dos outros botões, mas ao clicar abre o painel de DMs e silencia/ensurdece você mesmo.",
+            "whichNameToShow": "Escolha se a dica mostra o apelido ou o nome de usuário.",
+            "buttonPosition": "Escolha onde colocar os botões de voz na linha do usuário no canal de voz."
+        }
+    },
+    "VoiceChannelLog": {
+        "description": "Registra a atividade nos canais de voz, incluindo entradas, saídas, soundboard, silenciar, câmera, compartilhamento de tela e mais.",
+        "settings": {
+            "logJoinLeave": "Registrar quando usuários entram, saem ou mudam de canal de voz.",
+            "logSoundboard": "Registrar quando usuários tocam sons do soundboard.",
+            "logMuteDeafen": "Registrar quando usuários são silenciados ou ensurdecidos pelo servidor.",
+            "logVideo": "Registrar quando usuários ligam ou desligam a câmera.",
+            "logStream": "Registrar quando usuários começam ou param de compartilhar a tela.",
+            "logActivity": "Registrar quando usuários iniciam atividades incorporadas.",
+            "ignoreBlockedUsers": "Não registrar usuários bloqueados.",
+            "soundboardFileType": "Formato de arquivo para baixar sons do soundboard.",
+            "soundboardVolume": "Volume da prévia dos sons do soundboard (0 para desativar)."
+        }
+    },
+    "VoiceChatDoubleClick": {
+        "description": "Entre em chats de voz com clique duplo em vez de clique simples"
+    },
+    "VoiceChatUtilities": {
+        "description": "Este plugin permite executar várias ações em um canal inteiro (mover, silenciar, desconectar etc.) (originalmente por dutake)",
+        "settings": {
+            "waitAfter": "Quantidade de ações de API a executar antes de esperar (para evitar limite de requisições)",
+            "waitSeconds": "Tempo de espera entre cada ação (em segundos)"
+        }
+    },
+    "VoiceDownload": {
+        "description": "Adiciona um botão de download às mensagens de voz. (Abre uma nova aba do navegador)"
+    },
+    "VoiceJoinMessages": {
+        "description": "Receba mensagens efêmeras locais quando seus amigos entrarem em canais de voz",
+        "settings": {
+            "friendDirectMessages": "Receber notificações nas DMs dos seus amigos quando eles entrarem em um canal de voz",
+            "friendDirectMessagesShowMembers": "Mostrar a lista dos outros membros do canal de voz ao receber uma notificação na DM de um amigo que entrou em um canal de voz",
+            "friendDirectMessagesShowMemberCount": "Mostrar a quantidade de outros membros do canal de voz ao receber uma notificação na DM de um amigo que entrou em um canal de voz",
+            "friendDirectMessagesSelf": "Receber notificações nas DMs dos seus amigos mesmo se você estiver no mesmo canal de voz que eles",
+            "friendDirectMessagesSilent": "As mensagens de entrada nas DMs dos seus amigos serão silenciosas",
+            "allowedFriends": "Lista de IDs de amigos, separados por vírgula ou espaço, dos quais você quer receber mensagens de entrada",
+            "ignoredFriends": "Lista de IDs de amigos, separados por vírgula ou espaço, dos quais você NÃO quer receber mensagens de entrada",
+            "ignoreBlockedUsers": "Não enviar mensagens sobre usuários bloqueados entrando/saindo/mudando de canal de voz"
+        }
+    },
+    "VoiceMessageTranscriber": {
+        "description": "Transcrições de mensagens de voz no próprio dispositivo, com tecnologia Whisper",
+        "settings": {
+            "embed": "Exibir a transcrição direto no anexo da mensagem de voz em vez de em um modal.",
+            "maintainHorizontal": "Manter o tamanho horizontal da caixa de transcrição incorporada e expandir na vertical.",
+            "selectedModel": "Tamanho do modelo.",
+            "useGpu": "Executar o modelo na sua GPU (WebGPU) quando houver suporte. Bem mais rápido e torna os modelos maiores utilizáveis. Volta para a CPU se não estiver disponível.",
+            "quantized": "Usar modelos quantizados ao rodar na CPU (menor tamanho, leve perda de qualidade).",
+            "deleteModalFiles": "Apagar arquivos em cache do armazenamento."
+        }
+    },
+    "VoiceMessages": {
+        "description": "Permite enviar mensagens de voz como no celular. Para isso, clique com o botão direito no botão de enviar e clique em Enviar mensagem de voz",
+        "settings": {
+            "noiseSuppression": "Supressão de ruído",
+            "echoCancellation": "Cancelamento de eco"
+        }
+    },
+    "VoiceMessagesInBackground": {
+        "description": "Mantém mensagens de voz tocando entre chats com um mini player sincronizado."
+    },
+    "VoiceRejoin": {
+        "description": "Volta automaticamente para a chamada de DM/servidor ao reiniciar o Discord.",
+        "settings": {
+            "rejoinDelay": "Defina o atraso antes de voltar ao canal de voz.",
+            "rejoinTimeout": "Não tentar voltar depois que esse número de segundos passar desde a desconexão.",
+            "preventReconnectIfCallEnded": "Não reconectar se a chamada acabou ou se o canal de voz está vazio ou não existe.",
+            "applyOnlyToDms": "Aplicar apenas a DMs."
+        }
+    },
+    "VoiceStats": {
+        "description": "Mostra no perfil quanto tempo você passou em voz com cada usuário"
+    },
+    "VolumeBooster": {
+        "description": "Permite definir o volume de usuários e transmissões acima do máximo padrão",
+        "settings": {
+            "multiplier": "Multiplicador de volume"
+        }
+    },
+    "WaitForSlot": {
+        "description": "Entra automaticamente em um canal de voz lotado quando uma vaga abre.",
+        "settings": {
+            "autoJoin": "Entrar no canal imediatamente em vez de mostrar um aviso.",
+            "notificationSound": "Tocar um som quando uma vaga ficar disponível."
+        }
+    },
+    "WebContextMenus": {
+        "description": "Readiciona menus de contexto que faltam na versão web do Discord: Links e imagens (Copiar/Abrir link/imagem), Área de texto (Copiar, Recortar, Colar, Verificação ortográfica)",
+        "settings": {
+            "addBack": "Readicionar os menus de contexto do Discord para imagens, links e a barra de texto do chat"
+        }
+    },
+    "WebKeybinds": {
+        "description": "Readiciona atalhos que faltam na versão web do Discord. Só funciona totalmente no Vesktop/Legcord, não dentro do navegador",
+        "settings": {
+            "showNavigationButtons": "Mostrar os botões de voltar/avançar na barra de título.",
+            "overrideCommonKeybinds": "Permite que o Discord substitua os atalhos mais comuns de navegação de abas (Ctrl+T, Ctrl+Shift+T, Ctrl+Tab, Ctrl+Shift+Tab, Ctrl+N). Só funciona em alguns navegadores que deixam os atalhos do site terem prioridade sobre os nativos."
+        }
+    },
+    "WebPWA": {
+        "description": "Torna o Discord instalável como app (PWA). Ativa selos de notificação, atalhos globais e a barra de título personalizada do Discord."
+    },
+    "WebRichPresence (arRPC)": {
+        "description": "Plugin de cliente para o arRPC que ativa RPC no Discord Web (experimental)"
+    },
+    "WebScreenShare": {
+        "description": "Adiciona um menu de opções de compartilhamento de tela. Permite mudar resolução, taxa de quadros, dicas de codificação e configurações de áudio do sistema.",
+        "settings": {
+            "contentHint": "Dica de conteúdo"
+        }
+    },
+    "WebScreenShareFixes": {
+        "description": "Remove o limite de bitrate de 2500kbps em clientes chromium e vesktop, ativa áudio estéreo nas transmissões com bitrate maior, aumenta o bitrate inicial das transmissões, usa codificação H264 por hardware, corrige o uso de CPU crescendo sem parar durante o compartilhamento de tela e evita a reprodução de áudio local durante a geração de miniaturas.",
+        "settings": {
+            "betterCodecs": "PODE CAUSAR PROBLEMAS! Prefere codecs melhores como AV1 e VP9 ao transmitir. Deve melhorar a qualidade, mas pode causar problemas como transmissões carregando infinitamente."
+        }
+    },
+    "WebpackTarball": {
+        "description": "Converte os fontes do webpack do Discord em um tarball.",
+        "settings": {
+            "patched": "Incluir módulos com patch"
+        }
+    },
+    "WhitelistedEmojis": {
+        "description": "Adiciona a possibilidade de desativar todos os emojis nas mensagens, exceto os de uma lista permitida.",
+        "settings": {
+            "defaultEmojis": "Ocultar emojis Unicode padrão do autocompletar, a menos que estejam na lista permitida.",
+            "serverEmojis": "Ocultar emojis personalizados de servidor do autocompletar, a menos que estejam na lista permitida.",
+            "disableToasts": "Não mostrar avisos ao adicionar ou remover emojis.",
+            "whiteListedEmojis": "Emojis permitidos",
+            "exportEmojis": "Exportar emojis",
+            "importEmojis": "Importar emojis",
+            "resetEmojis": "Redefinir emojis"
+        }
+    },
+    "WhoReacted": {
+        "description": "Exibe os avatares dos usuários que reagiram a uma mensagem",
+        "settings": {
+            "clickableAvatars": "Enquanto isso estiver ativado, clicar no avatar de quem reagiu abrirá o perfil dele em vez de adicionar a reação"
+        }
+    },
+    "WhosWatching": {
+        "description": "Passe o mouse sobre o ícone de compartilhamento de tela para ver quem está assistindo à sua transmissão",
+        "settings": {
+            "showPanel": "Mostrar espectadores abaixo do painel de compartilhamento de tela"
+        }
+    },
+    "WigglyText": {
+        "description": "Adiciona uma nova formatação markdown que faz o texto balançar.",
+        "settings": {
+            "intensity": "Intensidade da animação em px"
+        }
+    },
+    "WriteUpperCase": {
+        "description": "Muda a primeira letra de cada frase nas caixas de texto para maiúscula",
+        "settings": {
+            "blockedWords": "Textos que não devem ser capitalizados (separe com vírgula)"
+        }
+    },
+    "XSOverlay": {
+        "description": "Encaminha notificações do Discord para o XSOverlay, para ver fácil em VR",
+        "settings": {
+            "webSocketPort": "Porta do websocket",
+            "preferUDP": "Ative se você usa uma versão antiga do XSOverlay que não consegue conectar por websockets. Esta opção é ignorada na web.",
+            "botNotifications": "Permitir notificações de bots",
+            "serverNotifications": "Permitir notificações de servidores",
+            "dmNotifications": "Permitir notificações de mensagens diretas",
+            "groupDmNotifications": "Permitir notificações de DMs em grupo",
+            "callNotifications": "Permitir notificações de chamadas",
+            "pingColor": "Cor de menção de usuário",
+            "channelPingColor": "Cor de menção de canal",
+            "soundPath": "Som de notificação (default/warning/error)",
+            "timeout": "Duração da notificação (seg)",
+            "lengthBasedTimeout": "Estender a duração conforme o tamanho da mensagem",
+            "opacity": "Opacidade da notificação",
+            "volume": "Volume"
+        }
+    },
+    "ZipPreview": {
+        "description": "Pré-visualiza o conteúdo de ZIPs dentro de anexos de arquivo."
+    },
+    "iLoveSpam": {
+        "description": "Não oculta mensagens de 'prováveis spammers'"
+    },
+    "oneko": {
+        "description": "gato segue o mouse (de verdade)"
+    },
+    "petpet": {
+        "description": "Adiciona um comando de barra /petpet para criar GIFs de carinho na cabeça a partir de qualquer imagem"
+    }
+}

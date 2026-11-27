@@ -1,0 +1,169 @@
+/* Galeria de temas do Bycord (usa as variáveis e botões da Central, de hub.css) */
+
+.by-th-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 14px;
+}
+
+.by-th-card {
+    display: flex;
+    flex-direction: column;
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--by-surface);
+    border: 1px solid var(--by-border);
+    transition:
+        border-color 0.2s,
+        transform 0.2s,
+        box-shadow 0.2s;
+}
+
+.by-th-card:hover {
+    transform: translateY(-2px);
+}
+
+.by-th-card-on {
+    border-color: var(--by-accent);
+    box-shadow: 0 0 0 3px rgb(163 230 53 / 12%);
+}
+
+.by-th-preview {
+    display: grid;
+    grid-template-columns: 22px 70px 1fr;
+    gap: 6px;
+    height: 120px;
+    padding: 8px;
+}
+
+.by-th-guilds {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.by-th-guilds span {
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+}
+
+.by-th-sidebar,
+.by-th-chat {
+    border-radius: 8px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.by-th-sidebar span {
+    height: 6px;
+    border-radius: 3px;
+}
+
+.by-th-msg {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.by-th-msg i {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.by-th-msg span {
+    height: 6px;
+    border-radius: 3px;
+}
+
+.by-th-input {
+    margin-top: auto;
+    height: 14px;
+    border-radius: 7px;
+    border: 1px solid;
+    opacity: 0.8;
+}
+
+.by-th-body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 14px 14px;
+}
+
+.by-th-body p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--by-muted);
+    flex: 1;
+}
+
+.by-th-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.by-chip-on {
+    color: var(--by-accent-ink);
+    background: var(--by-accent);
+}
+
+.by-th-note {
+    font-size: 12px;
+    color: var(--by-warning);
+}
+
+.by-th-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--by-border);
+}
+
+.by-th-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.by-th-field small {
+    font-weight: 400;
+    color: var(--by-muted);
+}
+
+.by-th-field input:not([type="color"]) {
+    height: 32px;
+    padding: 0 10px;
+    border-radius: 8px;
+    border: 1px solid var(--by-border);
+    background: var(--input-background-default, var(--background-base-lowest));
+    color: var(--by-strong);
+    font: inherit;
+    font-weight: 400;
+}
+
+.by-th-field-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.by-th-field input[type="color"] {
+    width: 40px;
+    height: 26px;
+    padding: 0;
+    border: 1px solid var(--by-border);
+    border-radius: 6px;
+    background: none;
+    cursor: pointer;
+}

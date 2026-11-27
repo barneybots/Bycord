@@ -18,6 +18,8 @@
 
 import "./styles.css";
 
+import { t, useLang } from "@bycord/i18n";
+import { ThemeGallery } from "@bycord/themes/ThemeGallery";
 import { Card } from "@components/Card";
 import { Flex } from "@components/Flex";
 import { Heading } from "@components/Heading";
@@ -34,11 +36,13 @@ import { OnlineThemesTab } from "./OnlineThemesTab";
 
 const enum ThemeTab {
     LOCAL,
-    ONLINE
+    ONLINE,
+    GALLERY
 }
 
 function ThemesTab() {
-    const [currentTab, setCurrentTab] = useState(ThemeTab.LOCAL);
+    const [currentTab, setCurrentTab] = useState(ThemeTab.GALLERY);
+    useLang();
 
     return (
         <SettingsTab>
@@ -51,19 +55,27 @@ function ThemesTab() {
             >
                 <TabBar.Item
                     className="vc-settings-tab-bar-item"
+                    id={ThemeTab.GALLERY}
+                >
+                    {t("themes.gallery")}
+                </TabBar.Item>
+                <TabBar.Item
+                    className="vc-settings-tab-bar-item"
                     id={ThemeTab.LOCAL}
                 >
-                    Local Themes
+                    {t("themes.local")}
                 </TabBar.Item>
                 <TabBar.Item
                     className="vc-settings-tab-bar-item"
                     id={ThemeTab.ONLINE}
                 >
-                    Online Themes
+                    {t("themes.online")}
                 </TabBar.Item>
             </TabBar>
 
-            <Flex flexDirection="column" gap="1em">
+            {currentTab === ThemeTab.GALLERY && <ThemeGallery />}
+
+            {currentTab !== ThemeTab.GALLERY && <Flex flexDirection="column" gap="1em">
                 <CspErrorCard />
 
                 <Card variant="warning">
@@ -76,7 +88,7 @@ function ThemesTab() {
 
                 {currentTab === ThemeTab.LOCAL && <LocalThemesTab />}
                 {currentTab === ThemeTab.ONLINE && <OnlineThemesTab />}
-            </Flex>
+            </Flex>}
         </SettingsTab>
     );
 }

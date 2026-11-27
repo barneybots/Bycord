@@ -27,6 +27,8 @@ import { addMessageClickListener, addMessagePreEditListener, addMessagePreSendLi
 import { addMessagePopoverButton, removeMessagePopoverButton } from "@api/MessagePopover";
 import { Settings, SettingsStore } from "@api/Settings";
 import { disableStyle, enableStyle } from "@api/Styles";
+import { reportPluginIssue } from "@bycord/health";
+import { safeMode } from "@bycord/safeMode";
 import { traceFunction } from "@debug/Tracer";
 import { Logger } from "@utils/Logger";
 import { onlyOnce } from "@utils/onlyOnce";
@@ -47,6 +49,9 @@ let enabledPluginsSubscribedFlux = false;
 const subscribedFluxEventsPlugins = new Set<string>();
 
 export function isPluginEnabled(p: string) {
+    // Bycord: no modo de segurança só os plugins obrigatórios rodam.
+    if (safeMode.active && !(Plugins[p]?.required || Plugins[p]?.isDependency)) return false;
+
     return (
         Plugins[p]?.required ||
         Plugins[p]?.isDependency ||
@@ -216,6 +221,7 @@ export const startPlugin = traceFunction("startPlugin", function startPlugin(p: 
         try {
             p.start();
         } catch (e) {
+            reportPluginIssue(name, "start", e); // Bycord: avisa a Central de Plugins
             logger.error(`Failed to start ${name}\n`, e);
             return false;
         }

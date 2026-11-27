@@ -5,6 +5,7 @@
  */
 
 import { Settings } from "@api/Settings";
+import { reportPluginIssue } from "@bycord/health";
 import { traceFunctionWithResults } from "@debug/Tracer";
 import { makeLazy } from "@utils/lazy";
 import { Logger } from "@utils/Logger";
@@ -549,6 +550,8 @@ function patchFactory(moduleId: PropertyKey, originalFactory: AnyModuleFactory):
 
                 if (newPatchedCode === patchedCode) {
                     if (!(patch.noWarn || replacement.noWarn)) {
+                        // Bycord: avisa a Central de Plugins (patches "all" podem não mudar alguns módulos, é normal).
+                        if (!patch.all) reportPluginIssue(patch.plugin, "noEffect", String(replacement.match));
                         logger.warn(`Patch by ${patch.plugin} had no effect (Module id is ${String(moduleId)}): ${replacement.match}`);
                         if (IS_DEV) {
                             logger.debug("Function Source:\n", patchedCode);
@@ -584,6 +587,7 @@ function patchFactory(moduleId: PropertyKey, originalFactory: AnyModuleFactory):
                 // FIXME: Maybe fix this properly
                 const shouldSuppressError = patch.plugin === "ContextMenuAPI" && err instanceof SyntaxError && err.message.includes("arguments");
                 if (!shouldSuppressError) {
+                    reportPluginIssue(patch.plugin, "error", err); // Bycord: avisa a Central de Plugins
                     logger.error(`Patch by ${patch.plugin} errored (Module id is ${String(moduleId)}): ${replacement.match}\n`, err);
 
                     if (IS_DEV) {

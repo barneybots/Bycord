@@ -101,5 +101,12 @@ export default {
             invoke<CspRequestResult>(IpcEvents.CSP_REQUEST_ADD_OVERRIDE, url, directives, callerName),
     },
 
+    // Bycord: modo de segurança (src/main/bycordSafeMode.ts)
+    bycord: {
+        getSafeMode: () => sendSync<{ active: boolean; failedBoots: number; }>(IpcEvents.BYCORD_GET_SAFE_MODE),
+        confirmBoot: () => invoke<void>(IpcEvents.BYCORD_CONFIRM_BOOT),
+        exitSafeMode: () => invoke<void>(IpcEvents.BYCORD_EXIT_SAFE_MODE),
+    },
+
     pluginHelpers: PluginHelpers
 };

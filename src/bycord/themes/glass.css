@@ -1,0 +1,91 @@
+/* Bycord Glass: vidro fosco sobre um papel de parede. Papel de parede: --bycord-wallpaper (Temas > Galeria). */
+
+html:is(.theme-dark, .theme-darker, .theme-midnight),
+html :is(.theme-dark, .theme-darker, .theme-midnight) {
+    --by-acc: var(--bycord-accent, #c4b5fd);
+    --by-glass: rgb(14 12 30 / 55%);
+    --by-glass-strong: rgb(14 12 30 / 72%);
+
+    --background-base-lowest: transparent;
+    --background-base-lower: var(--by-glass);
+    --background-base-low: var(--by-glass);
+    --chat-background-default: transparent;
+    --background-surface-high: var(--by-glass-strong);
+    --background-surface-higher: var(--by-glass-strong);
+    --background-surface-highest: rgb(30 27 60 / 85%);
+    --input-background-default: rgb(255 255 255 / 8%);
+    --background-mod-normal: rgb(255 255 255 / 8%);
+    --background-mod-strong: rgb(255 255 255 / 12%);
+    --border-subtle: rgb(255 255 255 / 12%);
+    --text-default: #ede9fe;
+    --text-strong: #ffffff;
+    --text-muted: #b8b1d6;
+    --text-link: var(--by-acc);
+    --brand-500: var(--by-acc);
+
+    --background-primary: transparent;
+    --background-secondary: var(--by-glass);
+    --background-secondary-alt: var(--by-glass);
+    --background-tertiary: transparent;
+    --background-floating: var(--by-glass-strong);
+    --channeltextarea-background: rgb(255 255 255 / 8%);
+    --text-normal: #ede9fe;
+    --header-primary: #ffffff;
+}
+
+/* O papel de parede fica atrás de tudo */
+#app-mount {
+    background:
+        linear-gradient(rgb(10 8 24 / 35%), rgb(10 8 24 / 55%)),
+        var(
+                --bycord-wallpaper,
+                radial-gradient(circle at 20% 10%, #4c1d95, transparent 55%),
+                radial-gradient(circle at 90% 90%, #0e7490, transparent 50%),
+                #0b0a1a
+            )
+            center / cover no-repeat fixed !important;
+}
+
+[class^="app_"],
+[class^="bg_"],
+[class^="layers_"] > [class^="layer_"] {
+    background: transparent !important;
+}
+
+/* Painéis de vidro */
+[class^="base_"] {
+    gap: 10px;
+    padding: 0 10px 10px 0;
+}
+
+[class^="sidebar_"]:not([class*="sidebarList"]),
+[class^="page_"],
+[class^="membersWrap_"] {
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+    backdrop-filter: blur(18px) saturate(1.3);
+    background: var(--by-glass) !important;
+}
+
+[class^="chat_"],
+[class^="members_"],
+[class^="container_"][class*="themed_"] {
+    background: transparent !important;
+}
+
+[class*="channelTextArea_"] {
+    border-radius: 16px;
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-subtle);
+}
+
+[class*="popout"],
+[class*="menu_"][role="menu"],
+[class^="root_"][role="dialog"] {
+    backdrop-filter: blur(24px) saturate(1.4);
+}
+
+::selection {
+    background: color-mix(in srgb, var(--by-acc) 40%, transparent);
+}

@@ -725,7 +725,8 @@ export const DevsById = /* #__PURE__*/ (() =>
     ))
 )() as Record<string, Dev>;
 
-// Autores dos plugins vindos do Equicord (gerado por scripts/syncEquicord.mjs).
+// Bycord: autores dos plugins do Bycord e dos que vieram do Equicord.
+export { BycordDevs } from "./bycordDevs";
 export { EquicordDevs, EquicordDevsById } from "./equicordDevs";
 
 // Bycord: acréscimos do Equicord (gerado por scripts/syncEquicord.mjs)

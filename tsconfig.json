@@ -28,6 +28,7 @@
             "@utils/*": ["./src/utils/*"],
             "@plugins/*": ["./src/plugins/*"],
             "@bycordplugins/*": ["./src/bycordplugins/*"],
+            "@bycord/*": ["./src/bycord/*"],
             "@shared/*": ["./src/shared/*"],
             "@webpack/common": ["./src/webpack/common"],
             "@webpack/common/*": ["./src/webpack/common/*"],

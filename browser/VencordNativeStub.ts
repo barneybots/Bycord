@@ -140,4 +140,11 @@ window.VencordNative = {
 
     pluginHelpers: {} as any,
     csp: {} as any,
+
+    // Bycord: sem modo de segurança no navegador
+    bycord: {
+        getSafeMode: () => ({ active: false, failedBoots: 0 }),
+        confirmBoot: async () => { },
+        exitSafeMode: async () => { },
+    },
 };

@@ -1,0 +1,145 @@
+/* Primeira abertura do Bycord */
+
+.by-tour {
+    padding: 4px 2px 2px;
+    gap: 18px;
+}
+
+.by-tour-dots {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+}
+
+.by-tour-dots span {
+    width: 22px;
+    height: 4px;
+    border-radius: 999px;
+    background: var(--by-border);
+    transition: background 0.3s;
+}
+
+.by-tour-dots .by-tour-dot-on {
+    background: var(--by-accent);
+}
+
+.by-tour-step {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 250px;
+    animation: by-panel-in 0.25s ease-out both;
+}
+
+.by-tour-step p {
+    margin: 0;
+    color: var(--by-muted);
+    line-height: 1.5;
+}
+
+.by-tour-welcome {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.by-tour-welcome img {
+    width: 130px;
+    animation: by-float 4s ease-in-out infinite;
+}
+
+@keyframes by-float {
+    50% {
+        transform: translateY(-8px) rotate(-2deg);
+    }
+}
+
+.by-tour-done {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--by-accent-ink);
+    background: var(--by-accent);
+    box-shadow:
+        0 0 0 8px rgb(163 230 53 / 12%),
+        0 0 40px rgb(163 230 53 / 40%);
+}
+
+.by-tour-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.by-tour-option,
+.by-tour-theme {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--by-surface);
+    border: 1px solid var(--by-border);
+    text-align: left;
+    font-weight: 600;
+    transition:
+        border-color 0.15s,
+        background 0.15s;
+}
+
+.by-tour-option span {
+    flex: 1;
+}
+
+.by-tour-option:hover,
+.by-tour-theme:hover {
+    border-color: var(--border-strong, rgb(255 255 255 / 16%));
+}
+
+.by-tour-option-on {
+    border-color: var(--by-accent) !important;
+    background: rgb(163 230 53 / 8%);
+}
+
+.by-tour-option-on svg {
+    color: var(--by-accent);
+}
+
+.by-tour-themes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.by-tour-theme {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 6px 6px 10px;
+    gap: 8px;
+}
+
+.by-tour-theme span {
+    text-align: center;
+}
+
+.by-tour-theme .by-th-preview {
+    height: 80px;
+    border-radius: 8px;
+}
+
+.by-tour-theme-none {
+    height: 80px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    color: var(--by-muted);
+    border: 1px dashed var(--by-border);
+}
+
+.by-tour-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+}

@@ -17,8 +17,11 @@
 */
 
 import { definePluginSettings } from "@api/Settings";
+import BycordHomeTab from "@bycord/home/HomeTab";
+import BycordPluginsTab from "@bycord/hub/PluginsTab";
+import { t as bt } from "@bycord/i18n";
 import { BackupRestoreIcon, CloudIcon, MainSettingsIcon, PaintbrushIcon, PatchHelperIcon, PlaceholderIcon, PluginsIcon, UpdaterIcon, VesktopSettingsIcon } from "@components/Icons";
-import { BackupAndRestoreTab, CloudTab, PatchHelperTab, PluginsTab, ThemesTab, UpdaterTab, VencordTab } from "@components/settings/tabs";
+import { BackupAndRestoreTab, CloudTab, PatchHelperTab, ThemesTab, UpdaterTab, VencordTab } from "@components/settings/tabs";
 import { Devs } from "@utils/constants";
 import { isTruthy } from "@utils/guards";
 import definePlugin, { IconProps, OptionType } from "@utils/types";
@@ -167,23 +170,31 @@ export default definePlugin({
 
         const { buildEntry } = this;
 
+        // Bycord: Início, Ajustes e a Central de Plugins no lugar da tela de plugins do Vencord.
         const vencordEntries: SettingsLayoutNode[] = [
             buildEntry({
+                key: "bycord_home",
+                title: bt("tab.home"),
+                panelTitle: "Bycord",
+                Component: BycordHomeTab,
+                Icon: MainSettingsIcon
+            }),
+            buildEntry({
                 key: "vencord_main",
-                title: "Bycord",
+                title: bt("tab.settings"),
                 panelTitle: "Bycord Settings",
                 Component: VencordTab,
                 Icon: MainSettingsIcon
             }),
             buildEntry({
                 key: "vencord_plugins",
-                title: "Plugins",
-                Component: PluginsTab,
+                title: bt("tab.plugins"),
+                Component: BycordPluginsTab,
                 Icon: PluginsIcon
             }),
             buildEntry({
                 key: "vencord_themes",
-                title: "Themes",
+                title: bt("tab.themes"),
                 Component: ThemesTab,
                 Icon: PaintbrushIcon
             }),

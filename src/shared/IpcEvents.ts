@@ -55,4 +55,9 @@ export const enum IpcEvents {
     PRELOAD_GET_RENDERER_JS = "VencordPreloadGetRendererJs",
 
     SUPPORTS_WINDOWS_MATERIAL = "VencordSupportsWindowsMaterial",
+
+    // Bycord: modo de segurança
+    BYCORD_GET_SAFE_MODE = "BycordGetSafeMode",
+    BYCORD_CONFIRM_BOOT = "BycordConfirmBoot",
+    BYCORD_EXIT_SAFE_MODE = "BycordExitSafeMode",
 }
