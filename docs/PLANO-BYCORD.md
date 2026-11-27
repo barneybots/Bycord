@@ -109,7 +109,7 @@ Um instalador com interface bonita, na identidade do Bycord, que deixa a pessoa 
   - achar as instalações do Discord;
   - trocar o `app.asar` por um que carrega o Bycord e guardar o original como `_app.asar`;
   - desfazer tudo isso ao desinstalar.
-- Repositório separado: `barneybots/Bycord-Installer` (ainda não criado no GitHub), em `D:\Projetos\Bycord-Installer`. Assim o merge semanal com o Vencord não é afetado.
+- Repositório separado: [`barneybots/Bycord-Installer`](https://github.com/barneybots/Bycord-Installer), em `D:\Projetos\Bycord-Installer`. Assim o merge semanal com o Vencord não é afetado.
 
 ### Os dois modos
 | | **Rápido** (recomendado) | **Completo** (desenvolvedor) |
