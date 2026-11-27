@@ -1,4 +1,8 @@
+<p align="center"><img src="docs/marca/bycord-logo.png" alt="Bycord" width="420"></p>
+
 # Bycord
+
+<img src="docs/marca/bycord-mascote-transparente.png" alt="Byto, o mascote do Bycord" width="160" align="right">
 
 **Seu Discord, do seu jeito.** O Bycord é um client mod gratuito e de código aberto para o Discord, baseado no [Vencord](https://github.com/Vendicated/Vencord).
 
@@ -20,6 +24,10 @@ pnpm install
 pnpm build
 pnpm inject
 ```
+
+## Mascote
+
+Esse é o **Byto**, um pluguezinho que usa o próprio cabo de rabo. A arte é original do Bycord.
 
 ## Créditos
 

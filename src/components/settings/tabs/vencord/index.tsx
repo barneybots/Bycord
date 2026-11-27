@@ -44,7 +44,8 @@ import { NotificationSection } from "./NotificationSettings";
 import { openPlayground } from "./playground";
 import { WindowsMaterialSettings } from "./WindowsMaterialSettings";
 
-const DEFAULT_DONATE_IMAGE = "https://cdn.discordapp.com/emojis/1026533090627174460.png";
+const BYCORD_MASCOT_IMAGE = "https://raw.githubusercontent.com/barneybots/Bycord/main/docs/marca/bycord-mascote-transparente.png";
+const DEFAULT_DONATE_IMAGE ="https://cdn.discordapp.com/emojis/1026533090627174460.png";
 const SHIGGY_DONATE_IMAGE = "https://media.discordapp.net/stickers/1039992459209490513.png";
 const VENNIE_DONATOR_IMAGE = "https://cdn.discordapp.com/emojis/1238120638020063377.png";
 const COZY_CONTRIB_IMAGE = "https://cdn.discordapp.com/emojis/1026533070955872337.png";
@@ -156,6 +157,16 @@ function VencordSettings() {
 
     return (
         <SettingsTab>
+            <SpecialCard
+                title="Bycord"
+                subtitle="Your Discord, your way."
+                description="Bycord is a free client mod based on Vencord. All credit for the base goes to Vendicated and the Vencord contributors."
+                cardImage={BYCORD_MASCOT_IMAGE}
+                backgroundColor="#a3e635"
+                buttonTitle="Bycord on GitHub"
+                buttonOnClick={() => VencordNative.native.openExternal("https://github.com/" + gitRemote)}
+            />
+
             {isDonor(user?.id)
                 ? (
                     <SpecialCard

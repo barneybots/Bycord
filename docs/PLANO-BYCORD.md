@@ -13,9 +13,9 @@ Criado em 26/11/2026 a partir do Vencord **1.15.19** (commit `ff5810de`).
 | Nome | **Bycord**, sempre com B maiúsculo e o resto minúsculo |
 | Frase | "Seu Discord, do seu jeito." (EN: "Your Discord, your way.") |
 | Visual | Graphite/preto, a mesma linha do CodingParty: fundo `#18181b`, superfícies `#27272a`, texto `#fafafa` |
-| Cor de destaque | **A definir**. Sugestão: um verde-limão (`#a3e635`) só em detalhes: botões ativos, badge do Bycord e o "olho" do mascote |
-| Mascote | **"Byto"**, um pluguezinho fofo com o cabo fazendo as vezes de rabo, porque *cord* é cabo. Original: não é gato (o mascote do Vencord), não é pássaro (o Sunbird) e não lembra o Wumpus do Discord |
-| Logo | Um "B" formado pelo cabo do plugue, monocromático, que funciona em 16 px |
+| Cor de destaque | Verde-limão `#a3e635`, só em detalhes: o card do Bycord nas configurações, botões ativos e os olhos do mascote |
+| Mascote | **"Byto"**, um pluguezinho fofo com o cabo fazendo as vezes de rabo, porque *cord* é cabo. Original: não é gato (o mascote do Vencord), não é pássaro (o Sunbird) e não lembra o Wumpus do Discord. **Escolhido: a opção B** (sentado, segurando o próprio plugue): `docs/marca/bycord-mascote.png`, com versão de fundo transparente em `bycord-mascote-transparente.png` |
+| Logo | **Escolhido: a opção C**, o "B" de cabo + a palavra "Bycord" (`docs/marca/bycord-logo.png`). Para ícones pequenos usa-se só o símbolo, que é o mesmo "B" (`docs/marca/bycord-icone.png`) |
 | Proibido | Nome "Discord", logo do Discord ou do Wumpus, qualquer coisa que pareça oficial |
 
 O logo e o mascote são gerados com o Codex CLI (arte original) e ficam em `docs/marca/`. A versão final escolhida vira o ícone do tray, a imagem da aba de configurações e a do README.
@@ -59,11 +59,12 @@ O logo e o mascote são gerados com o Codex CLI (arte original) e ficam em `docs
 - [x] Marca Bycord na interface, pasta de dados própria e atualizador apontando para o Bycord
 - [x] Pasta `src/bycordplugins` funcionando na build
 - [x] Primeiras opções de logo e mascote (Codex)
-- [ ] Barney escolhe o logo, o mascote e a cor de destaque
+- [x] Barney escolheu o logo C e o mascote B (26/11/2026)
+- [x] Card do Bycord, com o Byto, no topo da aba de configurações do Bycord
 
 ### 0.2: no GitHub, com atualização funcionando
 - [x] Criar `barneybots/Bycord` (público) e subir (26/11/2026)
-- [ ] GitHub Actions: o `build.yml` herdado só publica o release `devbuild` quando o repositório é `Vendicated/Vencord`. Trocar a condição para `barneybots/Bycord` e criar o release `devbuild`, que é de onde o atualizador baixa
+- [x] GitHub Actions: o `build.yml` agora também publica o release `devbuild` em `barneybots/Bycord` a cada push na `main` que mexa no código. O atualizador lê o release mais recente, compara o hash no título ("DevBuild <hash>") e baixa os arquivos (26/11/2026)
 - [ ] Testar o atualizador: instalar a 0.2, lançar a 0.2.1 e ver se ele atualiza sozinho
 - [ ] Ícone e mascote aplicados no tray, na aba Bycord e no README
 
@@ -133,9 +134,9 @@ Cuidados: o Sunbird é um binário sem assinatura de autor desconhecido. Testes 
 
 ## 7. Decisões pendentes
 
-- [ ] Cor de destaque (sugestão: verde-limão `#a3e635`)
-- [ ] Logo e mascote finais (opções em `docs/marca/`)
+- [ ] Cor de destaque: em uso o verde-limão `#a3e635` (o mesmo dos olhos do Byto), falta o Barney confirmar
+- [x] Logo C e mascote B (as outras opções ficam em `docs/marca/opcoes/`)
 - [ ] Nome do mascote ("Byto" é provisório)
-- [ ] Criar o repositório `barneybots/Bycord` agora ou depois
+- [x] Repositório `barneybots/Bycord` criado (26/11/2026)
 - [ ] Página de download: lowrender.xyz ou eqp.wtf
 - [ ] Lista de plugins do Equicord para a 0.4
