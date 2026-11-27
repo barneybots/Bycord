@@ -20,6 +20,7 @@ import { downloadSettingsBackup, uploadSettingsBackup } from "@api/SettingsSync/
 import { t, useLang } from "@bycord/i18n";
 import { Button } from "@components/Button";
 import { Card } from "@components/Card";
+import { Divider } from "@components/Divider";
 import { Flex } from "@components/Flex";
 import { Heading } from "@components/Heading";
 import { Paragraph } from "@components/Paragraph";
@@ -27,6 +28,8 @@ import { SettingsTab, wrapTab } from "@components/settings/tabs/BaseTab";
 import { Text } from "@components/Text";
 import { Margins } from "@utils/margins";
 
+// Bycord: um botão de importar que aceita qualquer backup (Bycord, Vencord, Equicord; completo ou parcial)
+// e exportação por partes, como no Equicord.
 function BackupAndRestoreTab() {
     useLang();
 
@@ -45,22 +48,43 @@ function BackupAndRestoreTab() {
                 <Heading tag="h4">{t("vc.backup.contains")}</Heading>
                 <Text size="md" className={Margins.bottom8}>
                     <ul>
+                        <li>&mdash; {t("vc.backup.pluginSettings")}</li>
                         <li>&mdash; {t("vc.backup.quickCss")}</li>
                         <li>&mdash; {t("vc.backup.themeLinks")}</li>
-                        <li>&mdash; {t("vc.backup.pluginSettings")}</li>
+                        <li>&mdash; {t("vc.backup.dataStore")}</li>
                     </ul>
                 </Text>
 
-                <Flex>
-                    <Button onClick={() => uploadSettingsBackup()}>
+                <Divider className={Margins.bottom8} />
+
+                <Heading tag="h4">{t("vc.backup.importTitle")}</Heading>
+                <Paragraph className={Margins.bottom8}>{t("vc.backup.importDesc")}</Paragraph>
+                <Flex className={Margins.bottom8}>
+                    <Button onClick={() => uploadSettingsBackup("all")}>
                         {t("vc.backup.import")}
                     </Button>
-                    <Button onClick={downloadSettingsBackup}>
+                </Flex>
+
+                <Divider className={Margins.bottom8} />
+
+                <Heading tag="h4">{t("vc.backup.exportTitle")}</Heading>
+                <Paragraph className={Margins.bottom8}>{t("vc.backup.exportDesc")}</Paragraph>
+                <Flex gap="8px" style={{ flexWrap: "wrap" }}>
+                    <Button onClick={() => downloadSettingsBackup("all")}>
                         {t("vc.backup.export")}
+                    </Button>
+                    <Button variant="secondary" onClick={() => downloadSettingsBackup("plugins")}>
+                        {t("vc.backup.exportPlugins")}
+                    </Button>
+                    <Button variant="secondary" onClick={() => downloadSettingsBackup("css")}>
+                        {t("vc.backup.exportCss")}
+                    </Button>
+                    <Button variant="secondary" onClick={() => downloadSettingsBackup("datastore")}>
+                        {t("vc.backup.exportData")}
                     </Button>
                 </Flex>
             </Flex>
-        </SettingsTab >
+        </SettingsTab>
     );
 }
 

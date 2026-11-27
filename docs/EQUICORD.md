@@ -81,3 +81,4 @@ O `compat` cuida da maioria. Estas são as poucas mudanças manuais, para lembra
 - `src/shared/IpcEvents.ts`, `src/main/settings.ts`, `src/VencordNative.ts` e `browser/VencordNativeStub.ts`: `getSettingsDir`.
 - `src/components/Card.tsx` e `Card.css`: as variantes `primary`, `brand` e `outline`.
 - `scripts/build/build.mjs`, `buildWeb.mjs` e `src/globals.d.ts`: o define `IS_COMPANION_TEST: false`.
+- `src/api/SettingsSync/offline.ts` (baseado no do Equicord) e `tabs/sync/BackupAndRestoreTab.tsx`: backup junta em vez de substituir, leva os dados dos plugins (DataStore) e aceita backups do Vencord e do Equicord, completos ou parciais. A nuvem continua sem os dados dos plugins (`syncDataStore` é `false` por padrão).
