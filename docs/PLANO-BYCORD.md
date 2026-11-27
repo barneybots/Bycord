@@ -140,7 +140,7 @@ O Bycord já tem os dois atualizadores, herdados do Vencord: a build do release 
 ### Etapas
 1. ✅ Esqueleto Wails com a marca e as 6 telas navegáveis. A instalação ainda é só demonstração (27/11/2026, commit `c11ed7c`).
 2. ✅ Detectar as instalações do Discord e o estado de cada uma, e checar Git/Node/pnpm. Só lê o sistema. O patch do Equicord aponta para `...\Equicord\dist\desktop\patcher.js`; o do Vencord/Bycord, para `dist\patcher.js`.
-3. Modo Rápido: baixar o `devbuild`, aplicar o patch e desinstalar.
+3. ✅ Modo Rápido: baixar o `devbuild`, aplicar o patch, reparar, atualizar e desinstalar (instalador 0.2, 27/11/2026). O `app.asar` é um asar de verdade, como o do Vencord, porque o Bycord o copia sozinho para a versão nova quando o Discord atualiza. Para saber se o patch é do Bycord, o instalador procura `[Bycord] Starting up` dentro do `patcher.js`.
 4. Modo Completo: checar Git/Node/pnpm, clonar, `pnpm install`, `pnpm build` e aplicar o patch.
 5. Tela Gerenciar (reparar, trocar modo, atualizar).
 6. Release no GitHub e link na página de download.
