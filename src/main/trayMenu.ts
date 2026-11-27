@@ -61,14 +61,14 @@ function createVencordMenuItems(): MenuItemConstructorOptions[] {
         { type: "separator" },
         {
             id: "vencord",
-            label: "Vencord",
+            label: "Bycord",
             submenu: [
                 {
-                    label: "About Vencord",
+                    label: "About Bycord",
                     click: () => openAboutWindow()
                 },
                 {
-                    label: "Update Vencord",
+                    label: "Update Bycord",
                     visible: !IS_UPDATER_DISABLED,
                     async click(_item, window) {
                         if (isUpdating) return;
@@ -77,19 +77,19 @@ function createVencordMenuItems(): MenuItemConstructorOptions[] {
                         try {
                             const updateAvailable = await updater.fetchUpdate();
                             if (!updateAvailable) {
-                                return notify(window, "No Update Available", "You are already using the latest version of Vencord.");
+                                return notify(window, "No Update Available", "You are already using the latest version of Bycord.");
                             }
 
                             const result = await updater.applyUpdate();
                             if (!result) {
-                                return notify(window, "Update Failed", "Failed to apply the update for Vencord.");
+                                return notify(window, "Update Failed", "Failed to apply the update for Bycord.");
                             }
 
-                            await notify(window, "Update Successful", "Now relaunching Vencord to apply the update.");
+                            await notify(window, "Update Successful", "Now relaunching Bycord to apply the update.");
                             app.relaunch();
                             app.exit();
                         } catch (e) {
-                            notify(window, "Update Error", `An error occurred while updating Vencord.\n\n${String(e)}`);
+                            notify(window, "Update Error", `An error occurred while updating Bycord.\n\n${String(e)}`);
                         } finally {
                             isUpdating = false;
                         }

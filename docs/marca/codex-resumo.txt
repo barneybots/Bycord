@@ -1,0 +1,10 @@
+Created and verified six **1024 × 1024 PNGs** with the built-in image generator. All six are saved in the current directory.
+
+- [logo-a.png](D:/Projetos/Bycord/docs/marca/logo-a.png) — Cable-shaped B with a plug tip
+- [logo-b.png](D:/Projetos/Bycord/docs/marca/logo-b.png) — Geometric plug head with two prong-shaped counters
+- [logo-c.png](D:/Projetos/Bycord/docs/marca/logo-c.png) — Cable mark and rounded Bycord wordmark on graphite
+- [mascote-a.png](D:/Projetos/Bycord/docs/marca/mascote-a.png) — Byto waving, with its cable curled behind it
+- [mascote-b.png](D:/Projetos/Bycord/docs/marca/mascote-b.png) — Byto seated in three-quarter view, holding its plug
+- [mascote-c.png](D:/Projetos/Bycord/docs/marca/mascote-c.png) — Byto face sticker
+
+Both standalone marks are readable at 16 px, and Byto’s face is clear at 128 px. The full wordmark needs more than 16 px of width. The repository build and tests could not run because `pnpm` was unavailable.
