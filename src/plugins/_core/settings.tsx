@@ -21,8 +21,8 @@ import BycordHomeTab from "@bycord/home/HomeTab";
 import BycordPluginsTab from "@bycord/hub/PluginsTab";
 import { t as bt } from "@bycord/i18n";
 import { HomeTabIcon } from "@bycord/ui/icons";
-import { BackupRestoreIcon, CloudIcon, MainSettingsIcon, PaintbrushIcon, PatchHelperIcon, PlaceholderIcon, PluginsIcon, UpdaterIcon, VesktopSettingsIcon } from "@components/Icons";
-import { BackupAndRestoreTab, CloudTab, PatchHelperTab, ThemesTab, UpdaterTab, VencordTab } from "@components/settings/tabs";
+import { BackupRestoreIcon, MainSettingsIcon, PaintbrushIcon, PatchHelperIcon, PlaceholderIcon, PluginsIcon, UpdaterIcon, VesktopSettingsIcon } from "@components/Icons";
+import { BackupAndRestoreTab, PatchHelperTab, ThemesTab, UpdaterTab, VencordTab } from "@components/settings/tabs";
 import { Devs } from "@utils/constants";
 import { isTruthy } from "@utils/guards";
 import definePlugin, { IconProps, OptionType } from "@utils/types";
@@ -171,7 +171,8 @@ export default definePlugin({
 
         const { buildEntry } = this;
 
-        // Bycord: Início, Ajustes e a Central de Plugins no lugar da tela de plugins do Vencord.
+        // Bycord: a seção "Bycord" na ordem Início, Plugins, Temas, Configurações, Atualizações, Backup e nuvem.
+        // A nuvem fica dentro de "Backup e nuvem" (a chave antiga vencord_cloud não tem mais entrada própria).
         const vencordEntries: SettingsLayoutNode[] = [
             buildEntry({
                 key: "bycord_home",
@@ -179,13 +180,6 @@ export default definePlugin({
                 panelTitle: "Bycord",
                 Component: BycordHomeTab,
                 Icon: HomeTabIcon
-            }),
-            buildEntry({
-                key: "vencord_main",
-                title: bt("tab.settings"),
-                panelTitle: "Bycord Settings",
-                Component: VencordTab,
-                Icon: MainSettingsIcon
             }),
             buildEntry({
                 key: "vencord_plugins",
@@ -199,23 +193,23 @@ export default definePlugin({
                 Component: ThemesTab,
                 Icon: PaintbrushIcon
             }),
+            buildEntry({
+                key: "vencord_main",
+                title: bt("tab.settings"),
+                panelTitle: bt("tab.settings"),
+                Component: VencordTab,
+                Icon: MainSettingsIcon
+            }),
             !IS_UPDATER_DISABLED && UpdaterTab && buildEntry({
                 key: "vencord_updater",
-                title: "Updater",
-                panelTitle: "Bycord Updater",
+                title: bt("tab.updater"),
+                panelTitle: bt("tab.updater"),
                 Component: UpdaterTab,
                 Icon: UpdaterIcon
             }),
             buildEntry({
-                key: "vencord_cloud",
-                title: "Cloud",
-                panelTitle: "Vencord Cloud",
-                Component: CloudTab,
-                Icon: CloudIcon
-            }),
-            buildEntry({
                 key: "vencord_backup_restore",
-                title: "Backup & Restore",
+                title: bt("tab.backup"),
                 Component: BackupAndRestoreTab,
                 Icon: BackupRestoreIcon
             }),
@@ -243,7 +237,7 @@ export default definePlugin({
         const vencordSection: SettingsLayoutNode = {
             key: "vencord_section",
             type: LayoutTypes.SECTION,
-            useTitle: () => "Bycord Settings",
+            useTitle: () => "Bycord",
             buildLayout: () => vencordEntries
         };
 

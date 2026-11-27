@@ -242,16 +242,23 @@ function ResetSection() {
     );
 }
 
+/** Bycord: o conteúdo da nuvem, para a aba "Backup e nuvem". */
+export function CloudSettings() {
+    return (
+        <Flex flexDirection="column" gap="1em">
+            <CloudSetupSection />
+            <Divider />
+            <SettingsSyncSection />
+            <Divider />
+            <ResetSection />
+        </Flex>
+    );
+}
+
 function CloudTab() {
     return (
         <SettingsTab>
-            <Flex flexDirection="column" gap="1em">
-                <CloudSetupSection />
-                <Divider />
-                <SettingsSyncSection />
-                <Divider />
-                <ResetSection />
-            </Flex>
+            <CloudSettings />
         </SettingsTab>
     );
 }

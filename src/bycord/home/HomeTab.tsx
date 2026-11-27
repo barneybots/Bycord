@@ -15,8 +15,8 @@ import { useHealth } from "@bycord/hub/useHealth";
 import { t, useLang } from "@bycord/i18n";
 import { openOnboarding } from "@bycord/onboarding/Onboarding";
 import { bycordSettings } from "@bycord/settings";
-import { BYTO_IMAGE } from "@bycord/ui/byto";
 import { BIcon, CommunityIcon, IconName } from "@bycord/ui/icons";
+import { PageHeader } from "@bycord/ui/kit";
 import { SettingsTab, wrapTab } from "@components/settings/tabs/BaseTab";
 import { gitHash, gitRemote } from "@shared/vencordUserAgent";
 import { openInviteModal } from "@utils/discord";
@@ -100,29 +100,28 @@ function HomeTab() {
 
     return (
         <SettingsTab>
-            <div className="by-hub by-home">
-                <section className="by-home-hero">
-                    <div className="by-home-hero-text">
-                        <span className="by-home-eyebrow"><BIcon name="sparkles" size={14} /> Bycord</span>
-                        <h2>{name ? t("home.hello", { name }) : t("home.helloAnon")}</h2>
-                        <p>{t("home.subtitle")}</p>
-                        <div className="by-home-lang" role="group" aria-label={t("home.language")}>
-                            <BIcon name="globe" size={16} />
-                            <div className="by-segmented">
-                                {(["auto", "pt", "en"] as const).map(l => (
-                                    <button
-                                        key={l}
-                                        className={classes(language === l && "by-seg-on")}
-                                        onClick={() => bycordSettings.store.language = l}
-                                    >
-                                        {l === "auto" ? t("tour.language.auto") : l === "pt" ? "Português" : "English"}
-                                    </button>
-                                ))}
-                            </div>
+            <div className="by-hub by-page by-home">
+                <PageHeader
+                    eyebrow={<><BIcon name="sparkles" size={14} /> Bycord</>}
+                    title={name ? t("home.hello", { name }) : t("home.helloAnon")}
+                    subtitle={t("home.subtitle")}
+                    mascot="acenando"
+                >
+                    <div className="by-home-lang" role="group" aria-label={t("home.language")}>
+                        <BIcon name="globe" size={16} />
+                        <div className="by-segmented">
+                            {(["auto", "pt", "en"] as const).map(l => (
+                                <button
+                                    key={l}
+                                    className={classes(language === l && "by-seg-on")}
+                                    onClick={() => bycordSettings.store.language = l}
+                                >
+                                    {l === "auto" ? t("tour.language.auto") : l === "pt" ? "Português" : "English"}
+                                </button>
+                            ))}
                         </div>
                     </div>
-                    <img className="by-home-byto" src={BYTO_IMAGE} alt="" />
-                </section>
+                </PageHeader>
 
                 <section className="by-home-stats">
                     <Stat icon="power" value={enabled} label={t("home.stat.enabled")} tone="accent" />

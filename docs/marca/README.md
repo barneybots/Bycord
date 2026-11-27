@@ -55,9 +55,14 @@ node docs/marca/gerar-marca.mjs
 | Caixa | `mascote-caixa.webp` | Novidades, tema novo |
 | Moeda | `mascote-moeda.webp` | (ainda sem uso no Bycord) |
 | Troféu | `mascote-trofeu.webp` | Atualização instalada, conquistas |
+| Pensando | `mascote-pensando.webp` | Carregando, buscando atualização |
+| Com lupa | `mascote-lupa.webp` | Busca sem resultado |
+| Assustado | `mascote-assustado.webp` | Modo de segurança, erro |
 | Corpo sem rosto | `mascote-corpo.webp` | Rosto em SVG por cima, que segue o mouse, pisca e fica feliz (veja `eqp-perfis/public/hub/mascot.js`) |
 
-Faltam poses para as situações do plano (pensando, com lupa, assustado). Elas devem ser geradas no Codex, a partir da arte original para manter o mesmo personagem.
+Pensando, com lupa e assustado foram geradas no Codex em 27/11/2026 com o mesmo prompt das poses da eqp (`mascote/codex/prompt.md`), usando a arte original como referência. Novas poses seguem o mesmo caminho.
+
+No Bycord, só o acenando vem embutido na build; as outras poses são carregadas de `eqp.wtf/bycord/assets/img/byto-<pose>.webp` quando aparecem.
 
 ## Arquivos antigos
 

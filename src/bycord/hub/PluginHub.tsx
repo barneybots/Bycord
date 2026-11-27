@@ -13,6 +13,7 @@ import { pluginDescription, t, tn, useLang } from "@bycord/i18n";
 import { exitSafeMode, safeMode } from "@bycord/safeMode";
 import { bycordSettings } from "@bycord/settings";
 import { BIcon, IconName } from "@bycord/ui/icons";
+import { EmptyState, Mascot } from "@bycord/ui/kit";
 import ErrorBoundary from "@components/ErrorBoundary";
 import { SourceBadge } from "@components/settings/PluginBadge";
 import { Switch } from "@components/Switch";
@@ -60,7 +61,7 @@ function SafeModeBanner() {
     const lastExists = !!last && !!Plugins[last];
     return (
         <div className="by-callout by-callout-warning by-safe">
-            <span className="by-icon-tile by-icon-tile-warning"><BIcon name="lifeBuoy" /></span>
+            <Mascot pose="assustado" size={72} className="by-safe-mascot" />
             <div className="by-safe-body">
                 <strong>{t("safe.title")}</strong>
                 <span>{t("safe.text", { n: Math.max(2, safeMode.failedBoots) })}</span>
@@ -348,12 +349,9 @@ export function PluginHub({ onClassic }: { onClassic: () => void; }) {
 
                     {visible.length === 0
                         ? (
-                            <div className="by-empty">
-                                <BIcon name="search" size={28} />
-                                <strong>{t("hub.empty.title")}</strong>
-                                <span>{t("hub.empty.text")}</span>
+                            <EmptyState pose="lupa" title={t("hub.empty.title")} text={t("hub.empty.text")}>
                                 <button className="by-button" onClick={clearFilters}>{t("hub.clearFilters")}</button>
-                            </div>
+                            </EmptyState>
                         )
                         : (
                             <div className={`by-cards by-cards-${hubLayout}`}>

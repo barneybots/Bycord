@@ -1,0 +1,371 @@
+/* Kit visual do Bycord (kit.tsx). As cores vêm de --by-accent* (hub.css) e das variáveis do Discord,
+   então tudo acompanha o tema claro/escuro do Discord e os temas do Bycord. */
+
+.by-page {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-bottom: 24px;
+}
+
+/* Interruptores do Bycord (inclusive nas opções dos plugins) no roxo da marca. */
+.vc-switch-checked {
+    background: var(--by-accent);
+    border-color: transparent;
+}
+
+.vc-switch-checked svg path {
+    fill: var(--by-accent);
+}
+
+/* Mascote */
+.by-mascot {
+    object-fit: contain;
+    filter: drop-shadow(0 12px 22px rgb(0 0 0 / 45%));
+    user-select: none;
+}
+
+/* Cabeçalho da página */
+.by-page-head {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    min-height: 120px;
+    padding: 22px 26px;
+    overflow: hidden;
+    border: 1px solid rgb(139 92 246 / 28%);
+    border-radius: 16px;
+    background:
+        radial-gradient(circle at 88% 50%, rgb(139 92 246 / 24%), transparent 55%),
+        linear-gradient(135deg, rgb(124 58 237 / 16%), rgb(124 58 237 / 3%) 65%), var(--by-surface);
+}
+
+.by-page-head-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.by-page-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+    color: var(--by-accent-text);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.by-page-head h2 {
+    margin: 0;
+    color: var(--header-primary, var(--text-strong));
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.by-page-head p {
+    margin: 6px 0 0;
+    max-width: 560px;
+    color: var(--by-muted);
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+.by-page-head-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.by-page-head-mascot {
+    flex-shrink: 0;
+    width: 120px;
+    height: 120px;
+    margin: -10px -4px -16px 0;
+    animation: by-mascot-float 4.2s ease-in-out infinite;
+}
+
+@keyframes by-mascot-float {
+    50% {
+        transform: translateY(-6px) rotate(-2deg);
+    }
+}
+
+/* Seção em cartão */
+.by-section {
+    padding: 18px 20px;
+    border: 1px solid var(--by-border);
+    border-radius: 14px;
+    background: var(--by-surface);
+}
+
+.by-section-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.by-section-icon {
+    display: grid;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    border-radius: 10px;
+    background: rgb(139 92 246 / 14%);
+    color: var(--by-accent-text);
+}
+
+.by-section-head h3 {
+    margin: 0;
+    color: var(--header-primary, var(--text-strong));
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.by-section-head p {
+    margin: 2px 0 0;
+    color: var(--by-muted);
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.by-section-body {
+    margin-top: 12px;
+}
+
+.by-section-body:empty {
+    display: none;
+}
+
+/* Linha de opção */
+.by-toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 0;
+}
+
+.by-toggle-row + .by-toggle-row {
+    border-top: 1px solid var(--by-border);
+}
+
+.by-toggle-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.by-toggle-text strong {
+    color: var(--header-primary, var(--text-strong));
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.by-toggle-text > span {
+    color: var(--by-muted);
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.by-toggle-note {
+    margin-left: 8px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: rgb(139 92 246 / 14%);
+    color: var(--by-accent-text);
+    font-size: 11px;
+    font-weight: 600;
+    vertical-align: 1px;
+}
+
+/* Ações rápidas */
+.by-action-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 10px;
+}
+
+.by-action {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid var(--by-border);
+    border-radius: 12px;
+    background: var(--by-surface);
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition:
+        border-color 0.15s,
+        background 0.15s,
+        transform 0.15s;
+}
+
+.by-action:hover {
+    border-color: rgb(139 92 246 / 55%);
+    background: var(--by-surface-hover);
+}
+
+.by-action:active {
+    transform: scale(0.98);
+}
+
+.by-action:focus-visible {
+    outline: 2px solid var(--by-accent-text);
+    outline-offset: 2px;
+}
+
+.by-action-icon {
+    display: grid;
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border-radius: 9px;
+    background: rgb(139 92 246 / 14%);
+    color: var(--by-accent-text);
+}
+
+.by-action-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+}
+
+.by-action-text strong {
+    color: var(--header-primary, var(--text-strong));
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.by-action-text span {
+    color: var(--by-muted);
+    font-size: 12px;
+    line-height: 1.35;
+}
+
+/* Estado vazio */
+.by-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 28px 16px;
+    text-align: center;
+}
+
+.by-empty-state strong {
+    margin-top: 6px;
+    color: var(--header-primary, var(--text-strong));
+    font-size: 16px;
+}
+
+.by-empty-state > span {
+    max-width: 360px;
+    color: var(--by-muted);
+    font-size: 14px;
+}
+
+/* Créditos */
+.by-credits {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px 14px;
+    padding: 8px 24px 0;
+    text-align: center;
+    color: var(--by-muted);
+    font-size: 13px;
+}
+
+.by-credits a {
+    color: var(--by-accent-text);
+    cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .by-page-head-mascot {
+        animation: none;
+    }
+}
+
+/* Backup e nuvem */
+.by-backup-warning {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.by-backup-contains {
+    margin: 14px 0 4px;
+    font-size: 14px;
+}
+
+.by-backup-contains strong {
+    color: var(--header-primary, var(--text-strong));
+    font-weight: 600;
+}
+
+.by-backup-contains ul {
+    margin: 6px 0 0;
+    padding-left: 18px;
+    color: var(--by-muted);
+    list-style: disc;
+}
+
+.by-backup-contains li::marker {
+    color: var(--by-accent-text);
+}
+
+.by-backup-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 20px;
+    padding: 14px 0 2px;
+    border-top: 1px solid var(--by-border);
+    margin-top: 12px;
+}
+
+.by-backup-row > div:first-child {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 220px;
+    flex: 1;
+}
+
+.by-backup-row strong {
+    color: var(--header-primary, var(--text-strong));
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.by-backup-row span {
+    color: var(--by-muted);
+    font-size: 13px;
+}
+
+.by-button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* Modo de segurança: o mascote assustado no aviso da Central */
+.by-safe-mascot {
+    flex-shrink: 0;
+    margin: -6px 0 -10px -4px;
+}

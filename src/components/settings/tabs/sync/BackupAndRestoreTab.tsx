@@ -18,72 +18,70 @@
 
 import { downloadSettingsBackup, uploadSettingsBackup } from "@api/SettingsSync/offline";
 import { t, useLang } from "@bycord/i18n";
-import { Button } from "@components/Button";
-import { Card } from "@components/Card";
-import { Divider } from "@components/Divider";
-import { Flex } from "@components/Flex";
-import { Heading } from "@components/Heading";
-import { Paragraph } from "@components/Paragraph";
+import { BIcon } from "@bycord/ui/icons";
+import { Page, PageHeader, Section } from "@bycord/ui/kit";
 import { SettingsTab, wrapTab } from "@components/settings/tabs/BaseTab";
-import { Text } from "@components/Text";
-import { Margins } from "@utils/margins";
 
-// Bycord: um botão de importar que aceita qualquer backup (Bycord, Vencord, Equicord; completo ou parcial)
-// e exportação por partes, como no Equicord.
+import { CloudSettings } from "./CloudTab";
+
+// Bycord: backup em arquivo e nuvem numa aba só ("Backup e nuvem"), com o kit visual do Bycord.
+// Importar aceita qualquer backup (Bycord, Vencord, Equicord; completo ou parcial) e exportar vai por partes.
 function BackupAndRestoreTab() {
     useLang();
 
     return (
         <SettingsTab>
-            <Flex flexDirection="column" gap="0.5em">
-                <Card variant="warning">
-                    <Heading tag="h4">{t("vc.backup.warning")}</Heading>
-                    <Paragraph>{t("vc.backup.warningDesc")}</Paragraph>
-                </Card>
+            <Page>
+                <PageHeader title={t("bk.title")} subtitle={t("bk.subtitle")} mascot="caixa" />
 
-                <Paragraph size="md" className={Margins.bottom8}>
-                    {t("vc.backup.desc")}
-                </Paragraph>
+                <Section icon="archive" title={t("bk.file")} description={t("vc.backup.desc")}>
+                    <div className="by-callout by-callout-warning by-backup-warning">
+                        <BIcon name="alert" size={16} />
+                        <span>{t("vc.backup.warningDesc")}</span>
+                    </div>
 
-                <Heading tag="h4">{t("vc.backup.contains")}</Heading>
-                <Text size="md" className={Margins.bottom8}>
-                    <ul>
-                        <li>&mdash; {t("vc.backup.pluginSettings")}</li>
-                        <li>&mdash; {t("vc.backup.quickCss")}</li>
-                        <li>&mdash; {t("vc.backup.themeLinks")}</li>
-                        <li>&mdash; {t("vc.backup.dataStore")}</li>
-                    </ul>
-                </Text>
+                    <div className="by-backup-contains">
+                        <strong>{t("vc.backup.contains")}</strong>
+                        <ul>
+                            <li>{t("vc.backup.pluginSettings")}</li>
+                            <li>{t("vc.backup.quickCss")}</li>
+                            <li>{t("vc.backup.themeLinks")}</li>
+                            <li>{t("vc.backup.dataStore")}</li>
+                        </ul>
+                    </div>
 
-                <Divider className={Margins.bottom8} />
+                    <div className="by-backup-row">
+                        <div>
+                            <strong>{t("vc.backup.importTitle")}</strong>
+                            <span>{t("vc.backup.importDesc")}</span>
+                        </div>
+                        <div className="by-button-row">
+                            <button className="by-button by-button-primary" onClick={() => uploadSettingsBackup("all")}>
+                                <BIcon name="upload" size={16} /> {t("vc.backup.import")}
+                            </button>
+                        </div>
+                    </div>
 
-                <Heading tag="h4">{t("vc.backup.importTitle")}</Heading>
-                <Paragraph className={Margins.bottom8}>{t("vc.backup.importDesc")}</Paragraph>
-                <Flex className={Margins.bottom8}>
-                    <Button onClick={() => uploadSettingsBackup("all")}>
-                        {t("vc.backup.import")}
-                    </Button>
-                </Flex>
+                    <div className="by-backup-row">
+                        <div>
+                            <strong>{t("vc.backup.exportTitle")}</strong>
+                            <span>{t("vc.backup.exportDesc")}</span>
+                        </div>
+                        <div className="by-button-row">
+                            <button className="by-button by-button-primary" onClick={() => downloadSettingsBackup("all")}>
+                                <BIcon name="download" size={16} /> {t("vc.backup.export")}
+                            </button>
+                            <button className="by-button" onClick={() => downloadSettingsBackup("plugins")}>{t("vc.backup.exportPlugins")}</button>
+                            <button className="by-button" onClick={() => downloadSettingsBackup("css")}>{t("vc.backup.exportCss")}</button>
+                            <button className="by-button" onClick={() => downloadSettingsBackup("datastore")}>{t("vc.backup.exportData")}</button>
+                        </div>
+                    </div>
+                </Section>
 
-                <Divider className={Margins.bottom8} />
-
-                <Heading tag="h4">{t("vc.backup.exportTitle")}</Heading>
-                <Paragraph className={Margins.bottom8}>{t("vc.backup.exportDesc")}</Paragraph>
-                <Flex gap="8px" style={{ flexWrap: "wrap" }}>
-                    <Button onClick={() => downloadSettingsBackup("all")}>
-                        {t("vc.backup.export")}
-                    </Button>
-                    <Button variant="secondary" onClick={() => downloadSettingsBackup("plugins")}>
-                        {t("vc.backup.exportPlugins")}
-                    </Button>
-                    <Button variant="secondary" onClick={() => downloadSettingsBackup("css")}>
-                        {t("vc.backup.exportCss")}
-                    </Button>
-                    <Button variant="secondary" onClick={() => downloadSettingsBackup("datastore")}>
-                        {t("vc.backup.exportData")}
-                    </Button>
-                </Flex>
-            </Flex>
+                <Section icon="cloud" title={t("bk.cloud")} description={t("bk.cloud.desc")}>
+                    <CloudSettings />
+                </Section>
+            </Page>
         </SettingsTab>
     );
 }

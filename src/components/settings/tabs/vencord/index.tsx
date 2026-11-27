@@ -16,263 +16,168 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 
+// Bycord: a tela de Configurações refeita com o kit visual do Bycord (src/bycord/ui/kit.tsx).
+// Sai o cartão de doação do Vencord; os créditos ao Vencord e ao Equicord ficam sempre no fim.
+
 import { openNotificationLogModal } from "@api/Notifications/notificationLog";
 import { useSettings } from "@api/Settings";
 import { t, useLang } from "@bycord/i18n";
-import { BYTO_IMAGE } from "@bycord/ui/byto";
-import { Divider } from "@components/Divider";
-import { FormSwitch } from "@components/FormSwitch";
-import { Heading } from "@components/Heading";
-import { FolderIcon, GithubIcon, LogIcon, PaintbrushIcon, RestartIcon } from "@components/Icons";
-import { Paragraph } from "@components/Paragraph";
-import { QuickAction, QuickActionCard } from "@components/settings/QuickAction";
-import { SpecialCard } from "@components/settings/SpecialCard";
+import { BIcon } from "@bycord/ui/icons";
+import { ActionGrid, ActionTile, Page, PageHeader, Section, ToggleRow } from "@bycord/ui/kit";
 import { SettingsTab, wrapTab } from "@components/settings/tabs/BaseTab";
-import { openContributorModal } from "@components/settings/tabs/plugins/ContributorModal";
 import { openPluginModal } from "@components/settings/tabs/plugins/PluginModal";
 import NoTrack from "@plugins/_core/noTrack";
 import SettingsPlugin from "@plugins/_core/settings";
-import { gitRemote } from "@shared/vencordUserAgent";
+import { gitHash, gitRemote } from "@shared/vencordUserAgent";
 import { IS_WINDOWS } from "@utils/constants";
-import { Margins } from "@utils/margins";
-import { isPluginDev } from "@utils/misc";
 import { relaunch } from "@utils/native";
 import { promptToRestart } from "@utils/promptToRestart";
-import { React, useMemo, UserStore } from "@webpack/common";
+import { SettingsRouter } from "@webpack/common";
 
-import { DonateButtonComponent, isDonor } from "./DonateButton";
 import { MacOSVibrancySettings } from "./MacVibrancySettings";
-import { NotificationSection } from "./NotificationSettings";
+import { openNotificationSettingsModal } from "./NotificationSettings";
 import { openPlayground } from "./playground";
 import { WindowsMaterialSettings } from "./WindowsMaterialSettings";
 
-const DEFAULT_DONATE_IMAGE ="https://cdn.discordapp.com/emojis/1026533090627174460.png";
-const SHIGGY_DONATE_IMAGE = "https://media.discordapp.net/stickers/1039992459209490513.png";
-const VENNIE_DONATOR_IMAGE = "https://cdn.discordapp.com/emojis/1238120638020063377.png";
-const COZY_CONTRIB_IMAGE = "https://cdn.discordapp.com/emojis/1026533070955872337.png";
-const DONOR_BACKGROUND_IMAGE = "https://media.discordapp.net/stickers/1311070116305436712.png?size=2048";
-const CONTRIB_BACKGROUND_IMAGE = "https://media.discordapp.net/stickers/1311070166481895484.png?size=2048";
+const openExternal = (url: string) => VencordNative.native.openExternal(url);
 
-type KeysOfType<Object, Type> = {
-    [K in keyof Object]: Object[K] extends Type ? K : never;
-}[keyof Object];
+type BoolSetting = "useQuickCss" | "disableBackgroundOptimization" | "enableReactDevtools" | "nativeTitleBar" | "transparent" | "winCtrlQ" | "disableMinSize";
 
-function Switches() {
-    useLang();
-    const settings = useSettings(["useQuickCss", "disableBackgroundOptimization", "enableReactDevtools", "frameless", "nativeTitleBar", "transparent", "winCtrlQ", "disableMinSize"]);
-    const { disableAnalytics } = NoTrack.settings.use(["disableAnalytics"]);
-
-    const Switches = [
-        {
-            key: "useQuickCss",
-            title: t("vc.settings.customCss"),
-            description: t("vc.settings.customCss.desc")
-        },
-        {
-            value: disableAnalytics,
-            updateSetting(newValue) {
-                NoTrack.settings.store.disableAnalytics = newValue;
-            },
-            reactKey: "NoTrack::disableAnalytics",
-            key: null!,
-            title: t("vc.settings.noAnalytics"),
-            description: NoTrack.settings.def.disableAnalytics.description,
-            restartRequired: NoTrack.settings.def.disableAnalytics.restartNeeded,
-        },
-        IS_DISCORD_DESKTOP && {
-            key: "disableBackgroundOptimization",
-            title: t("vc.settings.bgOpt"),
-            description: t("vc.settings.bgOpt.desc"),
-            restartRequired: true
-        },
-        IS_DISCORD_DESKTOP && {
-            key: "nativeTitleBar",
-            title: t("vc.settings.nativeTitleBar"),
-            restartRequired: true
-        },
-        !IS_WEB && {
-            key: "transparent",
-            title: t("vc.settings.transparent"),
-            description: t("vc.settings.transparent.desc"),
-            restartRequired: true
-        },
-        IS_DISCORD_DESKTOP && {
-            key: "disableMinSize",
-            title: t("vc.settings.minSize"),
-            description: t("vc.settings.minSize.desc"),
-            restartRequired: true
-        },
-        !IS_WEB && IS_WINDOWS && {
-            key: "winCtrlQ",
-            title: t("vc.settings.ctrlQ"),
-            restartRequired: true
-        },
-        !IS_WEB && {
-            key: "enableReactDevtools",
-            title: t("vc.settings.reactDevtools"),
-            description: t("vc.settings.reactDevtools.desc"),
-            restartRequired: true
-        },
-    ] satisfies Array<false | {
-        key: KeysOfType<typeof settings, boolean>;
-        reactKey?: string;
-        title: string;
-        description?: string;
-        restartRequired?: boolean;
-        updateSetting?(newValue: boolean): void;
-        value?: boolean;
-    }>;
-
-    return Switches.map(setting => {
-        if (!setting) {
-            return null;
-        }
-
-        const { reactKey, key, value, title, description, restartRequired, updateSetting = v => (settings[key] = v) } = setting;
-
-        return (
-            <FormSwitch
-                key={reactKey ?? key}
-                title={title}
-                description={description}
-                value={value ?? settings[key]}
-                hideBorder
-                onChange={v => {
-                    updateSetting(v);
-
-                    if (restartRequired) {
-                        promptToRestart("relaunch");
-                    }
-                }}
-            />
-        );
-    });
+function SettingToggle({ setting, title, description, restart }: { setting: BoolSetting; title: string; description?: string; restart?: boolean; }) {
+    const settings = useSettings([setting]);
+    return (
+        <ToggleRow
+            title={title}
+            description={description}
+            note={restart ? t("set.restart") : undefined}
+            checked={settings[setting]}
+            onChange={v => {
+                settings[setting] = v;
+                if (restart) promptToRestart("relaunch");
+            }}
+        />
+    );
 }
 
-function VencordSettings() {
-    useLang();
-    const donateImage = useMemo(() =>
-        Math.random() > 0.5 ? DEFAULT_DONATE_IMAGE : SHIGGY_DONATE_IMAGE,
-        []
+function AnalyticsToggle() {
+    const { disableAnalytics } = NoTrack.settings.use(["disableAnalytics"]);
+    const restart = NoTrack.settings.def.disableAnalytics.restartNeeded;
+    return (
+        <ToggleRow
+            title={t("vc.settings.noAnalytics")}
+            description={t("set.g.noAnalytics.desc")}
+            note={restart ? t("set.restart") : undefined}
+            checked={disableAnalytics}
+            onChange={v => {
+                NoTrack.settings.store.disableAnalytics = v;
+                if (restart) promptToRestart("relaunch");
+            }}
+        />
     );
+}
 
-    const user = UserStore?.getCurrentUser();
+function openPanel(panel: string) {
+    try {
+        SettingsRouter.openUserSettings(`${panel}_panel`);
+    } catch { }
+}
+
+function BycordSettings() {
+    useLang();
 
     return (
         <SettingsTab>
-            <SpecialCard
-                title="Bycord"
-                subtitle={t("vc.settings.tagline")}
-                description={t("vc.settings.about")}
-                cardImage={BYTO_IMAGE}
-                backgroundColor="#8b5cf6"
-                buttonTitle={t("vc.settings.githubButton")}
-                buttonOnClick={() => VencordNative.native.openExternal("https://github.com/" + gitRemote)}
-            />
-
-            {isDonor(user?.id)
-                ? (
-                    <SpecialCard
-                        title={t("vc.donate.title")}
-                        subtitle={t("vc.donate.thanks")}
-                        description={t("vc.donate.perks")}
-                        cardImage={VENNIE_DONATOR_IMAGE}
-                        backgroundImage={DONOR_BACKGROUND_IMAGE}
-                        backgroundColor="#ED87A9"
-                    >
-                        <DonateButtonComponent />
-                    </SpecialCard>
-                )
-                : (
-                    <SpecialCard
-                        title={t("vc.donate.support")}
-                        description={t("vc.donate.supportDesc")}
-                        cardImage={donateImage}
-                        backgroundImage={DONOR_BACKGROUND_IMAGE}
-                        backgroundColor="#c3a3ce"
-                    >
-                        <DonateButtonComponent />
-                    </SpecialCard>
-                )
-            }
-
-            {isPluginDev(user?.id) && (
-                <SpecialCard
-                    title={t("vc.contrib.title")}
-                    subtitle={t("vc.contrib.thanks")}
-                    description={t("vc.contrib.desc")}
-                    cardImage={COZY_CONTRIB_IMAGE}
-                    backgroundImage={CONTRIB_BACKGROUND_IMAGE}
-                    backgroundColor="#EDCC87"
-                    buttonTitle={t("vc.contrib.button")}
-                    buttonOnClick={() => openContributorModal(user)}
-                />
-            )}
-
-            <section>
-                <Heading className={Margins.bottom8}>{t("vc.quick.title")}</Heading>
-
-                <QuickActionCard>
-                    <QuickAction
-                        Icon={LogIcon}
-                        text={t("vc.quick.notifLog")}
-                        action={openNotificationLogModal}
-                    />
-                    <QuickAction
-                        Icon={PaintbrushIcon}
-                        text={t("vc.quick.quickCss")}
-                        action={() => VencordNative.quickCss.openEditor()}
-                    />
-                    {!IS_WEB && (
-                        <>
-                            <QuickAction
-                                Icon={RestartIcon}
-                                text={t("vc.quick.relaunch")}
-                                action={relaunch}
-                            />
-                            <QuickAction
-                                Icon={FolderIcon}
-                                text={t("vc.quick.settingsFolder")}
-                                action={() => VencordNative.settings.openFolder()}
-                            />
-                        </>
+            <Page>
+                <PageHeader
+                    eyebrow={<><BIcon name="sparkles" size={14} /> Bycord · {t("set.version", { v: gitHash.slice(0, 7) })}</>}
+                    title={t("set.title")}
+                    subtitle={t("set.subtitle")}
+                    mascot="acenando"
+                >
+                    {!IS_UPDATER_DISABLED && (
+                        <button className="by-button by-button-primary" onClick={() => openPanel("vencord_updater")}>
+                            <BIcon name="refresh" size={16} /> {t("set.update")}
+                        </button>
                     )}
-                    <QuickAction
-                        Icon={GithubIcon}
-                        text={t("vc.quick.source")}
-                        action={() => VencordNative.native.openExternal("https://github.com/" + gitRemote)}
-                    />
-                    {IS_DEV && <QuickAction
-                        Icon={PaintbrushIcon}
-                        text={t("vc.quick.playground")}
-                        action={() => openPlayground()}
-                    />}
-                </QuickActionCard>
-            </section>
+                    <button className="by-button" onClick={() => openExternal("https://eqp.wtf/bycord/")}>
+                        <BIcon name="globe" size={16} /> {t("set.site")}
+                    </button>
+                    <button className="by-button" onClick={() => openExternal(`https://github.com/${gitRemote}`)}>
+                        <BIcon name="github" size={16} /> GitHub
+                    </button>
+                    <button className="by-button" onClick={() => openExternal("https://discord.gg/eqp")}>
+                        <BIcon name="users" size={16} /> {t("set.community")}
+                    </button>
+                </PageHeader>
 
-            <Divider />
+                <Section icon="sparkles" title={t("set.quick")}>
+                    <ActionGrid>
+                        <ActionTile icon="list" label={t("vc.quick.notifLog")} hint={t("set.quick.notifLog.hint")} onClick={openNotificationLogModal} />
+                        <ActionTile icon="brush" label={t("vc.quick.quickCss")} hint={t("set.quick.css.hint")} onClick={() => VencordNative.quickCss.openEditor()} />
+                        {!IS_WEB && (
+                            <>
+                                <ActionTile icon="refresh" label={t("vc.quick.relaunch")} hint={t("set.quick.relaunch.hint")} onClick={relaunch} />
+                                <ActionTile icon="folder" label={t("vc.quick.settingsFolder")} hint={t("set.quick.folder.hint")} onClick={() => VencordNative.settings.openFolder()} />
+                            </>
+                        )}
+                        <ActionTile icon="github" label={t("vc.quick.source")} hint={t("set.quick.source.hint")} onClick={() => openExternal(`https://github.com/${gitRemote}`)} />
+                        {IS_DEV && <ActionTile icon="code" label={t("vc.quick.playground")} onClick={() => openPlayground()} />}
+                    </ActionGrid>
+                </Section>
 
-            <section className={Margins.top16}>
-                <Heading className={Margins.bottom8}>{t("vc.settings.heading")}</Heading>
-                <Paragraph className={Margins.bottom20} style={{ color: "var(--text-muted)" }}>
-                    {t("vc.settings.hint")}{" "}
-                    <a onClick={() => openPluginModal(SettingsPlugin)}>
-                        {t("vc.settings.hintLink")}
-                    </a>!
-                </Paragraph>
+                <Section icon="palette" title={t("set.g.look")} description={t("set.g.look.desc")}>
+                    <SettingToggle setting="useQuickCss" title={t("vc.settings.customCss")} description={t("vc.settings.customCss.desc")} />
+                </Section>
 
-                <div className="vc-settings-switches">
-                    <Switches />
+                {!IS_WEB && (
+                    <Section icon="window" title={t("set.g.window")} description={t("set.g.window.desc")}>
+                        {IS_DISCORD_DESKTOP && <SettingToggle setting="nativeTitleBar" title={t("vc.settings.nativeTitleBar")} restart />}
+                        <SettingToggle setting="transparent" title={t("vc.settings.transparent")} description={t("vc.settings.transparent.desc")} restart />
+                        {IS_DISCORD_DESKTOP && <SettingToggle setting="disableMinSize" title={t("vc.settings.minSize")} description={t("vc.settings.minSize.desc")} restart />}
+                        {IS_WINDOWS && <SettingToggle setting="winCtrlQ" title={t("vc.settings.ctrlQ")} restart />}
+                        <WindowsMaterialSettings />
+                        <MacOSVibrancySettings />
+                    </Section>
+                )}
+
+                <Section icon="lock" title={t("set.g.privacy")} description={t("set.g.privacy.desc")}>
+                    <AnalyticsToggle />
+                </Section>
+
+                {IS_DISCORD_DESKTOP && (
+                    <Section icon="gauge" title={t("set.g.performance")} description={t("set.g.performance.desc")}>
+                        <SettingToggle setting="disableBackgroundOptimization" title={t("vc.settings.bgOpt")} description={t("vc.settings.bgOpt.desc")} restart />
+                    </Section>
+                )}
+
+                <Section icon="bell" title={t("set.g.notif")} description={t("vc.notif.desc")}>
+                    <div className="by-button-row">
+                        <button className="by-button" onClick={openNotificationSettingsModal}><BIcon name="settings" size={16} /> {t("vc.notif.settings")}</button>
+                        <button className="by-button" onClick={openNotificationLogModal}><BIcon name="list" size={16} /> {t("vc.notif.viewLog")}</button>
+                    </div>
+                </Section>
+
+                <Section icon="code" title={t("set.g.advanced")} description={t("set.g.advanced.desc")}>
+                    {!IS_WEB && <SettingToggle setting="enableReactDevtools" title={t("vc.settings.reactDevtools")} description={t("vc.settings.reactDevtools.desc")} restart />}
+                    <div className="by-toggle-row">
+                        <div className="by-toggle-text">
+                            <strong>{t("set.position")}</strong>
+                            <span>{t("set.position.desc")}</span>
+                        </div>
+                        <button className="by-button" onClick={() => openPluginModal(SettingsPlugin)}>{t("set.position.button")}</button>
+                    </div>
+                </Section>
+
+                <div className="by-credits">
+                    <BIcon name="heart" size={14} />
+                    <span>{t("set.credits")}</span>
+                    <a onClick={() => openExternal("https://vencord.dev")}>Vencord</a>
+                    <a onClick={() => openExternal("https://equicord.org")}>Equicord</a>
+                    <a onClick={() => openExternal("https://github.com/sponsors/Vendicated")}>{t("set.credits.donate")}</a>
                 </div>
-            </section>
-
-
-            <MacOSVibrancySettings />
-            <WindowsMaterialSettings />
-
-            <NotificationSection />
+            </Page>
         </SettingsTab>
     );
 }
 
-export default wrapTab(VencordSettings, "Bycord Settings");
+export default wrapTab(BycordSettings, "Bycord Settings");
