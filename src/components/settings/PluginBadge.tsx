@@ -27,3 +27,21 @@ export function AddonBadge({ text, color }) {
         </div>
     );
 }
+
+// Bycord: selo que mostra de onde o plugin veio.
+const SOURCES = {
+    vencord: { text: "Vencord", background: "#c084fc", color: "#2e1065" },
+    equicord: { text: "Equicord", background: "#38bdf8", color: "#082f49" },
+    bycord: { text: "Bycord", background: "#a3e635", color: "#1a2e05" },
+    user: { text: "Seu", background: "#71717a", color: "#fafafa" },
+} as const;
+
+export function SourceBadge({ source }: { source?: keyof typeof SOURCES; }) {
+    const s = source && SOURCES[source];
+    if (!s) return null;
+    return (
+        <div className="vc-addon-badge" title={`Plugin do ${s.text}`} style={{ backgroundColor: s.background, color: s.color, marginLeft: 6 }}>
+            {s.text}
+        </div>
+    );
+}

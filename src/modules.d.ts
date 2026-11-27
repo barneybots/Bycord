@@ -24,6 +24,8 @@ declare module "~plugins" {
     export const PluginMeta: Record<string, {
         folderName: string;
         userPlugin: boolean;
+        /** Bycord: de onde o plugin veio, para o selo no cartão. */
+        source: "vencord" | "equicord" | "bycord" | "user";
     }>;
     export const ExcludedPlugins: Record<string, PluginTarget>;
 }

@@ -143,6 +143,14 @@
             "rules": {
                 "simple-header/header": "off"
             }
+        },
+        {
+            // Plugins vindos do Equicord usam imports relativos entre os próprios arquivos.
+            // O autofix dessa regra grava "\" no Windows, então ela fica desligada aqui.
+            "files": ["src/bycordplugins/**"],
+            "rules": {
+                "path-alias/no-relative": "off"
+            }
         }
     ]
 }

@@ -724,3 +724,6 @@ export const DevsById = /* #__PURE__*/ (() =>
             .map(([_, v]) => [v.id, v] as const)
     ))
 )() as Record<string, Dev>;
+
+// Autores dos plugins vindos do Equicord (gerado por scripts/syncEquicord.mjs).
+export { EquicordDevs, EquicordDevsById } from "./equicordDevs";

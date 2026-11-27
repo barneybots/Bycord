@@ -9,8 +9,11 @@ import { hasAnyVisibleSettings, isPluginEnabled, pluginRequiresRestart, startDep
 import { Settings } from "@api/Settings";
 import { CogWheel, InfoIcon } from "@components/Icons";
 import { AddonCard } from "@components/settings/AddonCard";
+import { SourceBadge } from "@components/settings/PluginBadge";
 import { Plugin } from "@utils/types";
 import { React, showToast } from "@webpack/common";
+
+import { PluginMeta } from "~plugins";
 
 import { cl, logger } from ".";
 import { openPluginModal } from "./PluginModal";
@@ -89,6 +92,7 @@ export function PluginCard({ plugin, disabled, onRestartNeeded, onMouseEnter, on
             disabled={disabled}
             onMouseEnter={onMouseEnter}
             onMouseLeave={onMouseLeave}
+            badge={<SourceBadge source={PluginMeta[plugin.name]?.source} />}
             infoButton={
                 <button
                     role="switch"

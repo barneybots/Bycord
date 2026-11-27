@@ -165,6 +165,16 @@ export const globPlugins = kind => ({
             let metaCode = "\n";
             let excludedCode = "\n";
             let i = 0;
+
+            // Bycord: de onde veio cada plugin, para o selo no cartão do plugin.
+            const equicordFolders = new Set(Object.values(
+                JSON.parse(await readFile("./src/bycordplugins/_equicord.json", "utf-8").catch(() => "{}")).folders ?? {}
+            ));
+            const sourceOf = (dir, fileName) =>
+                dir === "userplugins" ? "user"
+                    : dir !== "bycordplugins" ? "vencord"
+                        : equicordFolders.has(fileName) ? "equicord" : "bycord";
+
             for (const dir of pluginDirs) {
                 const userPlugin = dir === "userplugins";
 
@@ -199,7 +209,7 @@ export const globPlugins = kind => ({
                     const mod = `p${i}`;
                     code += `import ${mod} from "./${dir}/${fileName.replace(/\.tsx?$/, "")}";\n`;
                     pluginsCode += `[${mod}.name]:${mod},\n`;
-                    metaCode += `[${mod}.name]:${JSON.stringify({ folderName, userPlugin })},\n`;
+                    metaCode += `[${mod}.name]:${JSON.stringify({ folderName, userPlugin, source: sourceOf(dir, fileName) })},\n`;
                     i++;
                 }
             }
