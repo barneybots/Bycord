@@ -153,6 +153,12 @@ function applyVars() {
 export const enabledThemes = (): string[] => bycordSettings.store.themes ?? [];
 export const installedTheme = (id: string): InstalledTheme | undefined => bycordSettings.store.themeCache?.[id];
 
+/**
+ * Cópia simples dos temas guardados. Não dá para espalhar `store.themeCache` direto: cada tema lá dentro
+ * vem como proxy das configurações, e o Discord não consegue salvar proxy ("An object could not be cloned").
+ */
+const themeCacheCopy = (): Record<string, InstalledTheme> => JSON.parse(JSON.stringify(bycordSettings.plain.themeCache ?? {}));
+
 /** Liga os estilos dos temas escolhidos (com o CSS guardado) e tira o resto. */
 export function applyThemes() {
     const enabled = new Set(enabledThemes());
@@ -202,7 +208,7 @@ async function install(theme: CatalogTheme) {
         palette: !!theme.palette, options: theme.options ?? [], accent: theme.accent, css,
         requires: theme.requires ?? [], light: !!theme.light,
     };
-    bycordSettings.store.themeCache = { ...bycordSettings.store.themeCache, [theme.id]: entry };
+    bycordSettings.store.themeCache = { ...themeCacheCopy(), [theme.id]: entry };
 }
 
 /** Atualiza o CSS dos temas ligados quando o catálogo publica uma versão nova. */
@@ -242,7 +248,7 @@ export async function setThemeEnabled(id: string, on: boolean, theme?: CatalogTh
     }
     bycordSettings.store.themes = list;
     // O que não está ligado não precisa ficar guardado.
-    const cache = { ...bycordSettings.store.themeCache };
+    const cache = themeCacheCopy();
     for (const key of Object.keys(cache)) if (!list.includes(key)) delete cache[key];
     bycordSettings.store.themeCache = cache;
     if (tryState?.id === id) stopTry();
@@ -259,7 +265,7 @@ function enableRequiredPlugins(names: string[]) {
 }
 
 export function setThemeVar(name: ThemeOption, value: string) {
-    bycordSettings.store.themeVars = { ...bycordSettings.store.themeVars, [name]: value };
+    bycordSettings.store.themeVars = { ...bycordSettings.plain.themeVars, [name]: value };
     applyVars();
 }
 
