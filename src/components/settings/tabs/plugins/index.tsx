@@ -218,6 +218,11 @@ function PluginSettings() {
     const requiredPlugins = [] as JSX.Element[];
 
     const showApi = searchValue.status === SearchStatus.API_PLUGINS;
+
+    // Bycord: contagem de plugins ligados e total (sem contar os escondidos e as APIs internas).
+    const countable = sortedPlugins.filter(p => !p.hidden && !(!p.settings && p.name.endsWith("API")));
+    const enabledCount = countable.filter(p => isPluginEnabled(p.name)).length;
+
     for (const p of sortedPlugins) {
         if (p.hidden || (!p.settings && p.name.endsWith("API") && !showApi))
             continue;
@@ -307,7 +312,13 @@ function PluginSettings() {
                 </div>
             </ErrorBoundary>
 
-            <Heading tag="h4" className={Margins.top20}>Plugins</Heading>
+            <div className={classes(Margins.top20, cl("count-row"))}>
+                <Heading tag="h4">Plugins</Heading>
+                <div className={cl("count")}>
+                    <span className={cl("count-pill", "count-enabled")}><b>{enabledCount}</b> enabled</span>
+                    <span className={cl("count-pill")}><b>{countable.length}</b> total</span>
+                </div>
+            </div>
 
             {plugins.length || requiredPlugins.length
                 ? (

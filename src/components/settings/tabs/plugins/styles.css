@@ -91,3 +91,37 @@
     flex-direction: column;
     gap: 1.25em;
 }
+
+/* Bycord: contagem de plugins */
+.vc-plugins-count-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.vc-plugins-count {
+    display: flex;
+    gap: 6px;
+}
+
+.vc-plugins-count-pill {
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    color: var(--text-muted);
+    background: var(--background-mod-normal, rgb(255 255 255 / 6%));
+}
+
+.vc-plugins-count-pill b {
+    color: var(--text-normal);
+}
+
+.vc-plugins-count-enabled {
+    color: #1a2e05;
+    background: #a3e635;
+}
+
+.vc-plugins-count-enabled b {
+    color: #1a2e05;
+}
