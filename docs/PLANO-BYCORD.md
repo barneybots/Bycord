@@ -62,8 +62,8 @@ O logo e o mascote são gerados com o Codex CLI (arte original) e ficam em `docs
 - [ ] Barney escolhe o logo, o mascote e a cor de destaque
 
 ### 0.2: no GitHub, com atualização funcionando
-- [ ] Criar `barneybots/Bycord` (público) e subir
-- [ ] GitHub Actions: build e release automático a cada tag (o Vencord já tem workflows; adaptar)
+- [x] Criar `barneybots/Bycord` (público) e subir (26/11/2026)
+- [ ] GitHub Actions: o `build.yml` herdado só publica o release `devbuild` quando o repositório é `Vendicated/Vencord`. Trocar a condição para `barneybots/Bycord` e criar o release `devbuild`, que é de onde o atualizador baixa
 - [ ] Testar o atualizador: instalar a 0.2, lançar a 0.2.1 e ver se ele atualiza sozinho
 - [ ] Ícone e mascote aplicados no tray, na aba Bycord e no README
 
