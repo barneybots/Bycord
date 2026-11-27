@@ -14,7 +14,7 @@
     border-radius: 16px;
     overflow: hidden;
     background:
-        radial-gradient(circle at 85% 30%, rgb(163 230 53 / 18%), transparent 55%),
+        radial-gradient(circle at 85% 30%, rgb(139 92 246 / 18%), transparent 55%),
         var(--by-surface);
     border: 1px solid var(--by-border);
 }
@@ -45,8 +45,8 @@
     border-radius: 999px;
     font-size: 12px;
     font-weight: 700;
-    color: var(--by-accent);
-    background: rgb(163 230 53 / 12%);
+    color: var(--by-accent-text);
+    background: rgb(139 92 246 / 12%);
 }
 
 .by-home-lang {
@@ -100,7 +100,7 @@
 }
 
 .by-home-stat-accent svg {
-    color: var(--by-accent);
+    color: var(--by-accent-text);
 }
 
 .by-home-stat-danger {
@@ -135,12 +135,12 @@
 }
 
 .by-home-update-available {
-    border-color: var(--by-accent);
+    border-color: var(--by-accent-text);
 }
 
 .by-home-update-available .by-icon-tile,
 .by-home-update-none .by-icon-tile {
-    color: var(--by-accent);
+    color: var(--by-accent-text);
 }
 
 .by-home-update-error .by-icon-tile {
@@ -191,7 +191,7 @@
 
 .by-home-quick-item:hover .by-home-arrow {
     transform: translateX(3px);
-    color: var(--by-accent);
+    color: var(--by-accent-text);
 }
 
 .by-home-news {

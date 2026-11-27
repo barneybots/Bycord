@@ -1,8 +1,18 @@
 /* Central de Plugins do Bycord. Usa as variáveis de cor do Discord para combinar com qualquer tema. */
 
+/* Cor da marca (o roxo da eqp), para todas as telas do Bycord.
+   --by-accent: fundos e botões (texto branco em cima); --by-accent-text: texto e ícones sobre fundo escuro. */
+:root {
+    --by-accent: #7c3aed;
+    --by-accent-text: #a78bfa;
+    --by-accent-ink: #ffffff;
+}
+:root.theme-light,
+.theme-light {
+    --by-accent-text: #6d28d9;
+}
+
 .by-hub {
-    --by-accent: #a3e635;
-    --by-accent-ink: #1a2e05;
     --by-surface: var(
         --card-background-default,
         var(--background-base-lower, rgb(255 255 255 / 4%))
@@ -186,7 +196,7 @@
 }
 
 .by-hub :focus-visible {
-    outline: 2px solid var(--by-accent);
+    outline: 2px solid var(--by-accent-text);
     outline-offset: 2px;
 }
 
@@ -264,7 +274,7 @@
 }
 
 .by-nav-item-on svg {
-    color: var(--by-accent);
+    color: var(--by-accent-text);
 }
 
 .by-nav-item-danger em {
@@ -288,7 +298,7 @@
     background: #38bdf8;
 }
 .by-source-bycord {
-    background: #a3e635;
+    background: var(--by-accent);
 }
 .by-source-user {
     background: #71717a;
@@ -319,8 +329,8 @@
 }
 
 .by-search:focus-within {
-    border-color: var(--by-accent);
-    box-shadow: 0 0 0 3px rgb(163 230 53 / 15%);
+    border-color: var(--by-accent-text);
+    box-shadow: 0 0 0 3px rgb(139 92 246 / 15%);
 }
 
 .by-search input {
@@ -452,8 +462,8 @@
 }
 
 .by-card-selected {
-    border-color: var(--by-accent);
-    box-shadow: 0 0 0 3px rgb(163 230 53 / 12%);
+    border-color: var(--by-accent-text);
+    box-shadow: 0 0 0 3px rgb(139 92 246 / 12%);
 }
 
 .by-card-issue {

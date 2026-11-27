@@ -24,8 +24,8 @@
 }
 
 .by-th-card-on {
-    border-color: var(--by-accent);
-    box-shadow: 0 0 0 3px rgb(163 230 53 / 12%);
+    border-color: var(--by-accent-text);
+    box-shadow: 0 0 0 3px rgb(139 92 246 / 12%);
 }
 
 .by-th-preview {

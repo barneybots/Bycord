@@ -4,7 +4,7 @@
 <g transform="translate(18 18) scale(.86)"><g transform="translate(-8.5 -2.5)">
   <path d="M106 210H94Q74 210 74 190V66Q74 46 94 46H144A40 40 0 0 1 144 126H74M144 126H156A42 42 0 0 1 176 204" fill="none" stroke="#fafafa" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
   <rect x="100" y="188" width="36" height="44" rx="9" fill="#fafafa"/>
-  <rect x="134" y="194" width="22" height="12" rx="6" fill="#a3e635"/>
-  <rect x="134" y="214" width="22" height="12" rx="6" fill="#a3e635"/>
+  <rect x="134" y="194" width="22" height="12" rx="6" fill="#8b5cf6"/>
+  <rect x="134" y="214" width="22" height="12" rx="6" fill="#8b5cf6"/>
 </g></g>
 </svg>

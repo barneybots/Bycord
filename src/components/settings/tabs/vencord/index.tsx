@@ -165,7 +165,7 @@ function VencordSettings() {
                 subtitle={t("vc.settings.tagline")}
                 description={t("vc.settings.about")}
                 cardImage={BYTO_IMAGE}
-                backgroundColor="#a3e635"
+                backgroundColor="#8b5cf6"
                 buttonTitle={t("vc.settings.githubButton")}
                 buttonOnClick={() => VencordNative.native.openExternal("https://github.com/" + gitRemote)}
             />

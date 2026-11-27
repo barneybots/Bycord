@@ -1,8 +1,8 @@
-/* Bycord Graphite: grafite profundo, verde-limão nos detalhes e painéis flutuando. */
+/* Bycord Graphite: grafite profundo, roxo da eqp nos detalhes e painéis flutuando. */
 
 html:is(.theme-dark, .theme-darker, .theme-midnight),
 html :is(.theme-dark, .theme-darker, .theme-midnight) {
-    --by-acc: var(--bycord-accent, #a3e635);
+    --by-acc: var(--bycord-accent, #8b5cf6);
 
     /* paleta nova do Discord */
     --background-base-lowest: #09090b;
@@ -79,7 +79,7 @@ html :is(.theme-dark, .theme-darker, .theme-midnight) {
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--by-acc) 15%, transparent);
 }
 
-/* Destaques em limão */
+/* Destaques em roxo */
 ::selection {
     background: color-mix(in srgb, var(--by-acc) 35%, transparent);
 }

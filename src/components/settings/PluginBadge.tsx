@@ -32,7 +32,7 @@ export function AddonBadge({ text, color }) {
 const SOURCES = {
     vencord: { text: "Vencord", background: "#c084fc", color: "#2e1065" },
     equicord: { text: "Equicord", background: "#38bdf8", color: "#082f49" },
-    bycord: { text: "Bycord", background: "#a3e635", color: "#1a2e05" },
+    bycord: { text: "Bycord", background: "#7c3aed", color: "#ffffff" },
     user: { text: "Seu", background: "#71717a", color: "#fafafa" },
 } as const;
 

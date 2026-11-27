@@ -33,10 +33,10 @@ export const THEMES: BycordTheme[] = [
         id: "graphite",
         name: "Graphite",
         description: {
-            pt: "A cara do Bycord: grafite profundo, verde-limão nos detalhes e painéis flutuando com cantos arredondados.",
-            en: "Bycord's signature look: deep graphite, lime accents and floating rounded panels.",
+            pt: "A cara do Bycord: grafite profundo, o roxo da eqp nos detalhes e painéis flutuando com cantos arredondados.",
+            en: "Bycord's signature look: deep graphite, eqp violet accents and floating rounded panels.",
         },
-        preview: ["#0b0b0d", "#18181b", "#a3e635", "#fafafa"],
+        preview: ["#0b0b0d", "#18181b", "#8b5cf6", "#fafafa"],
         style: graphite,
         options: ["accent"],
         palette: true,

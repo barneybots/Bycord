@@ -1,17 +1,18 @@
 # Marca do Bycord
 
-Folha com tudo: [`folha-marca.png`](folha-marca.png) (código em `folha.html`). Os arquivos finais estão em [`svg/`](svg/).
+O Bycord é feito pela eqp e usa a identidade dela: o **roxo da eqp** e o **mascote da eqp** (no Bycord ele se chama Byto).
 
-Os SVGs são gerados por script. Para mudar alguma coisa, edite o gerador e rode de novo:
+Folha com tudo: [`folha-marca.png`](folha-marca.png) (código em `folha.html`). Os arquivos finais do logo estão em [`svg/`](svg/), e os do mascote em [`mascote/`](mascote/).
+
+O logo é gerado por script. Para mudar alguma coisa, edite o gerador e rode de novo:
 
 ```sh
-node docs/marca/gerar-marca.mjs   # logo, nome e ícones
-node docs/marca/gerar-byto.mjs    # Byto e as expressões
+node docs/marca/gerar-marca.mjs
 ```
 
 ## Logo
 
-- **Símbolo:** um B feito de um cabo só, com espessura constante, terminando numa tomada. Os **pinos em limão** são a assinatura. É o único ponto de cor do logo.
+- **Símbolo:** um B feito de um cabo só, com espessura constante, terminando numa tomada. Os **pinos em roxo** são a assinatura e o único ponto de cor do logo.
 - **Nome:** "bycord" em letra minúscula e traço único (monoline), com a mesma ponta arredondada do cabo. É desenhado à mão, sem fonte.
 - **Horizontal:** símbolo + nome. O B vai do topo do "b" e do "d" até a linha de base.
 
@@ -26,34 +27,38 @@ node docs/marca/gerar-byto.mjs    # Byto e as expressões
 **Regras**
 - Deixe em volta do logo um espaço livre de pelo menos a largura da tomada.
 - Tamanho mínimo: logo horizontal com 96 px de largura; abaixo disso, use só o símbolo.
-- Fundo escuro: traço `#fafafa` e pinos `#a3e635`. Fundo claro: traço `#0b0b0d` e pinos `#65a30d` (o limão normal some no branco).
-- Não esticar, não girar, não trocar a cor dos pinos por outra, não pôr contorno nem sombra.
+- Fundo escuro: traço `#fafafa` e pinos `#8b5cf6`. Fundo claro: traço `#0b0b0d` e pinos `#6d28d9`.
+- Não esticar, não girar, não trocar a cor dos pinos, não pôr contorno nem sombra.
 
-## Cores
+## Cores (as mesmas da eqp)
 
 | Nome | Hex | Uso |
 |---|---|---|
 | Grafite | `#0b0b0d` | Fundo principal |
 | Painel | `#18181b` | Cartões, ícone de app |
 | Claro | `#fafafa` | Texto e traço em fundo escuro |
-| Limão | `#a3e635` | Destaque: botões, pinos, olhos do Byto |
-| Limão escuro | `#65a30d` | Destaque em fundo claro |
+| Roxo | `#8b5cf6` | Cor da marca: pinos do logo, destaques |
+| Roxo botão | `#7c3aed` | Fundo de botões e selos, sempre com **texto branco** |
+| Roxo claro | `#a78bfa` | Texto, ícones e contornos de foco sobre fundo escuro |
+| Roxo escuro | `#6d28d9` | Texto e destaque sobre fundo claro |
 
-## Byto
+`#8b5cf6` sozinho como texto pequeno em fundo escuro fica no limite da leitura: para texto, use o roxo claro.
 
-Bichinho-tomada: as orelhas são os pinos (metal, com o furinho na ponta), o rabo é o cabo enrolado (termina numa tomada com pinos limão acesos, como no logo) e os olhos são limão. Desenho orgânico: corpo em pera feito com curvas, luz de cima à esquerda, barriga mais clara, bochechas, pálpebras que mudam com a expressão, mãozinhas com polegar e pezinhos. Contorno branco só por fora, como adesivo.
+## Mascote (Byto)
 
-| Pose | Arquivo | Onde usar |
+É o mascote da eqp: corpo em 3D fofinho com orelhinhas, olhos grandes e bochechas. As artes vêm de `eqp-perfis/public/hub/art/`, foram desenhadas no Codex, e as novas poses devem seguir o mesmo estilo.
+
+| Arte | Arquivo | Onde usar |
 |---|---|---|
-| Acenando | `byto-acenando.svg` | Primeira abertura, Início |
-| Neutro | `byto-neutro.svg` | Cabeçalhos, avatar |
-| Feliz | `byto-feliz.svg` | Tudo certo, plugin ligado |
-| Pensando | `byto-pensando.svg` | Carregando, buscando atualização |
-| Com lupa | `byto-lupa.svg` | Busca sem resultado |
-| Dormindo | `byto-dormindo.svg` | Lista vazia |
-| Assustado | `byto-assustado.svg` | Plugin quebrado, modo de segurança, erro |
-| Comemorando | `byto-comemorando.svg` | Atualização instalada |
+| Acenando | `mascote-acenando.webp` | Primeira abertura, Início, Configurações |
+| Dormindo | `mascote-dormindo.webp` | Lista vazia, página não encontrada |
+| Caixa | `mascote-caixa.webp` | Novidades, tema novo |
+| Moeda | `mascote-moeda.webp` | (ainda sem uso no Bycord) |
+| Troféu | `mascote-trofeu.webp` | Atualização instalada, conquistas |
+| Corpo sem rosto | `mascote-corpo.webp` | Rosto em SVG por cima, que segue o mouse, pisca e fica feliz (veja `eqp-perfis/public/hub/mascot.js`) |
+
+Faltam poses para as situações do plano (pensando, com lupa, assustado). Elas devem ser geradas no Codex, a partir da arte original para manter o mesmo personagem.
 
 ## Arquivos antigos
 
-`bycord-logo.png`, `bycord-icone.png` e `bycord-mascote*.png` são a versão anterior (imagem gerada e contornada). Continuam aqui até o Discord, o site e o instalador passarem a usar os SVGs. As opções antigas estão em `opcoes/`.
+`bycord-logo.png`, `bycord-icone.png` e `bycord-mascote*.png` são da primeira versão. O Byto antigo em SVG (bichinho-tomada) está no histórico do git (commit `db502544`).

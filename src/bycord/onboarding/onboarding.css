@@ -63,8 +63,8 @@
     color: var(--by-accent-ink);
     background: var(--by-accent);
     box-shadow:
-        0 0 0 8px rgb(163 230 53 / 12%),
-        0 0 40px rgb(163 230 53 / 40%);
+        0 0 0 8px rgb(139 92 246 / 12%),
+        0 0 40px rgb(139 92 246 / 40%);
 }
 
 .by-tour-options {
@@ -100,11 +100,11 @@
 
 .by-tour-option-on {
     border-color: var(--by-accent) !important;
-    background: rgb(163 230 53 / 8%);
+    background: rgb(139 92 246 / 8%);
 }
 
 .by-tour-option-on svg {
-    color: var(--by-accent);
+    color: var(--by-accent-text);
 }
 
 .by-tour-themes {

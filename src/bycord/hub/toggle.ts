@@ -14,7 +14,7 @@ import { Logger } from "@utils/Logger";
 import { Plugin } from "@utils/types";
 import { showToast } from "@webpack/common";
 
-const logger = new Logger("BycordHub", "#a3e635");
+const logger = new Logger("BycordHub", "#a78bfa");
 
 /**
  * Liga ou desliga o plugin. Chama `onRestartNeeded` quando a mudança só vale depois de reiniciar.
