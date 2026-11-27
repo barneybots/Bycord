@@ -42,16 +42,20 @@ html :is(.theme-dark, .theme-darker, .theme-midnight) {
     --radius-lg: 0;
 }
 
-/* Cantos retos e brilho de fósforo */
-[class^="app_"] * {
+/* Cantos retos e brilho de fósforo.
+   Fotos de perfil, ícones de servidor, emojis e figurinhas ficam como são (cor e formato). */
+[class^="app_"]
+    *:not(
+        img,
+        svg,
+        svg *,
+        [class*="avatar"],
+        [class*="avatar"] *,
+        [class^="guilds_"] *,
+        [class*="emoji"],
+        [class*="sticker"]
+    ) {
     border-radius: 0 !important;
-}
-
-[class^="app_"] img[class*="avatar"],
-[class^="guilds_"] img,
-[class^="guilds_"] [class*="wrapper_"] {
-    border-radius: 0 !important;
-    filter: grayscale(1) sepia(1) hue-rotate(70deg) saturate(3) brightness(0.9);
 }
 
 [class*="markup_"],
