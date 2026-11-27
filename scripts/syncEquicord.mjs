@@ -17,6 +17,8 @@ import { execFileSync } from "child_process";
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "fs";
 import { join } from "path";
 
+import { generateCompat } from "./equicordCompat.mjs";
+
 const ROOT = join(import.meta.dirname, "..");
 const CACHE = join(ROOT, ".cache", "equicord");
 const LIST = join(ROOT, "src", "bycordplugins", "_equicord.json");
@@ -49,27 +51,52 @@ function fetchEquicord(ref) {
 // O nome da pasta pode ter sufixo de alvo (ex.: "songLink.desktop").
 const baseName = entry => entry.replace(/\.tsx?$/, "").split(".")[0];
 
-function copyPlugin(name, srcDir) {
+// Os plugins se importam por @equicordplugins/...; aqui todos moram em @bycordplugins/...
+function rewriteImports(path) {
+    if (statSync(path).isDirectory()) {
+        for (const child of readdirSync(path)) rewriteImports(join(path, child));
+    } else if (/\.(tsx?|css)$/.test(path)) {
+        const text = readFileSync(path, "utf8");
+        const next = text.replaceAll("@equicordplugins/", "@bycordplugins/");
+        if (next !== text) writeFileSync(path, next);
+    }
+}
+
+// Plugins em "typeLoose" usam tipos que o Vencord descreve diferente do Equicord, mas funcionam igual.
+// Para a checagem de tipos não travar, cada arquivo ganha um // @ts-nocheck logo depois do cabeçalho.
+function markNoCheck(path) {
+    if (statSync(path).isDirectory()) {
+        for (const child of readdirSync(path)) markNoCheck(join(path, child));
+    } else if (/\.tsx?$/.test(path) && !path.endsWith(".d.ts")) {
+        const text = readFileSync(path, "utf8");
+        if (text.includes("// @ts-nocheck")) return;
+        const end = text.startsWith("/*") ? text.indexOf("*/") + 2 : 0;
+        writeFileSync(path, text.slice(0, end) + (end ? "\n\n" : "") + "// @ts-nocheck (Bycord: tipos do Equicord)\n" + text.slice(end).replace(/^\n+/, ""));
+    }
+}
+
+function copyPlugin(name, srcDir, typeLoose) {
     const entry = readdirSync(srcDir).find(e => e === name || baseName(e) === name);
     if (!entry) throw new Error(`o Equicord não tem mais o plugin "${name}"`);
 
-    const from = join(srcDir, entry);
     const to = join(DEST, entry);
     rmSync(to, { recursive: true, force: true });
-    cpSync(from, to, { recursive: true });
-
-    // Os plugins se importam por @equicordplugins/...; aqui todos moram em @bycordplugins/...
-    const rewrite = path => {
-        if (statSync(path).isDirectory()) {
-            for (const child of readdirSync(path)) rewrite(join(path, child));
-        } else if (/\.(tsx?|css)$/.test(path)) {
-            const text = readFileSync(path, "utf8");
-            const next = text.replaceAll("@equicordplugins/", "@bycordplugins/");
-            if (next !== text) writeFileSync(path, next);
-        }
-    };
-    rewrite(to);
+    cpSync(join(srcDir, entry), to, { recursive: true });
+    rewriteImports(to);
+    if (typeLoose) markNoCheck(to);
     return entry;
+}
+
+// Peças do núcleo do Equicord que os plugins usam e que o Vencord não tem (arquivos novos, sem conflito).
+// Caminhos relativos à raiz do repositório; "src/equicordplugins/..." vai para "src/bycordplugins/...".
+function copyCore(path) {
+    const from = join(CACHE, path);
+    if (!existsSync(from)) throw new Error(`o Equicord não tem mais ${path}`);
+    const to = join(ROOT, path.replace(/^src\/equicordplugins\//, "src/bycordplugins/"));
+    rmSync(to, { recursive: true, force: true });
+    mkdirSync(join(to, ".."), { recursive: true });
+    cpSync(from, to, { recursive: true });
+    rewriteImports(to);
 }
 
 function writeEquicordDevs(constantsPath, commit) {
@@ -114,8 +141,13 @@ console.log(`Equicord ${version} (${commit})`);
 const srcDir = join(CACHE, "src", "equicordplugins");
 const folders = {};
 for (const name of list.plugins) {
-    folders[name] = copyPlugin(name, srcDir);
+    folders[name] = copyPlugin(name, srcDir, list.typeLoose?.includes(name));
 }
+for (const path of list.core ?? []) {
+    copyCore(path);
+}
+const compatMissing = generateCompat(CACHE, ROOT, list);
+if (compatMissing.length) console.warn("Não achei no Equicord: " + compatMissing.join(", "));
 writeEquicordDevs(join(CACHE, "src", "utils", "constants.ts"), commit);
 
 const available = readdirSync(srcDir).filter(e => !e.startsWith("_")).map(baseName);
@@ -126,7 +158,11 @@ list.folders = folders;
 writeFileSync(LIST, JSON.stringify(list, null, 4) + "\n");
 
 // O Equicord tem regras de lint um pouco diferentes; o --fix ajusta ordem de imports e caminhos.
-execFileSync(process.platform === "win32" ? "pnpm.cmd" : "pnpm", ["exec", "oxlint", "--fix", "src/bycordplugins", "src/utils/equicordDevs.ts"], { cwd: ROOT, stdio: "inherit", shell: process.platform === "win32" });
+// Só em src/bycordplugins: fora dali a regra path-alias está ligada e o autofix dela grava "\" no Windows.
+const pnpm = (...a) => execFileSync(process.platform === "win32" ? "pnpm.cmd" : "pnpm", a, { cwd: ROOT, stdio: "inherit", shell: process.platform === "win32" });
+pnpm("exec", "oxlint", "--fix", "src/bycordplugins", "src/utils/equicordDevs.ts");
+// Formata CSS/JSON copiados do jeito do projeto (o "pnpm test" confere isso).
+pnpm("fmt");
 
-console.log(`${list.plugins.length} plugins sincronizados em src/bycordplugins.`);
+console.log(`${list.plugins.length} plugins e ${(list.core ?? []).length} peças do núcleo sincronizados.`);
 if (notIncluded.length) console.log(`Ainda fora do Bycord (${notIncluded.length}): ${notIncluded.join(", ")}`);

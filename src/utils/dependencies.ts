@@ -21,3 +21,6 @@
 
 export const shikiWorkerSrc = `https://cdn.jsdelivr.net/npm/@vap/shiki-worker@0.0.8/dist/${IS_DEV ? "index.js" : "index.min.js"}`;
 export const shikiOnigasmSrc = "https://cdn.jsdelivr.net/npm/@vap/shiki@0.10.3/dist/onig.wasm";
+
+// Bycord: acréscimos do Equicord (gerado por scripts/syncEquicord.mjs)
+export * from "./dependencies.equicord";

@@ -44,6 +44,7 @@ const commonOptions = {
         IS_WEB: true,
         IS_EXTENSION: false,
         IS_USERSCRIPT: false,
+        IS_EQUIBOP: false,
         IS_STANDALONE,
         IS_DEV,
         IS_REPORTER,

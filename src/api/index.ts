@@ -129,3 +129,6 @@ export const UserSettings = $UserSettings;
  * Don't use this
  */
 export const Themes = $Themes;
+
+// Bycord: acréscimos do Equicord (gerado por scripts/syncEquicord.mjs)
+export * from "./index.equicord";

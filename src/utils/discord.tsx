@@ -273,3 +273,6 @@ export async function confirmAction({ variant, confirmText, title, cancelText, s
         });
     });
 }
+
+// Bycord: acréscimos do Equicord (gerado por scripts/syncEquicord.mjs)
+export * from "./discord.equicord";

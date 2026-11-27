@@ -145,3 +145,6 @@ export default definePlugin({
         upload.filename = newFilename;
     }
 });
+
+// Bycord: acréscimos do Equicord (gerado por scripts/syncEquicord.mjs)
+export * from "./index.equicord";

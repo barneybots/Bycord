@@ -1,0 +1,79 @@
+name: Sync Vencord + Equicord
+# Bycord: todo dia puxa o Vencord (base) e os plugins do Equicord, confere tudo e abre um pull request.
+# Nada é publicado sozinho: a build só sai para os usuários quando o pull request é aceito na main.
+on:
+    schedule:
+        - cron: "0 9 * * *" # 06:00 em Brasília
+    workflow_dispatch:
+        inputs:
+            equicord_ref:
+                description: "Commit ou branch do Equicord (vazio = o mais novo)"
+                required: false
+permissions:
+    contents: write
+    pull-requests: write
+
+jobs:
+    sync:
+        if: github.repository == 'barneybots/Bycord'
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  fetch-depth: 0
+
+            - name: Setup pnpm
+              uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+
+            - name: Use Node.js
+              uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+              with:
+                  node-version: 24
+                  cache: "pnpm"
+
+            - name: Merge Vencord
+              id: vencord
+              run: |
+                  git config user.name "Bycord Sync"
+                  git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+                  git remote add upstream https://github.com/Vendicated/Vencord.git
+                  git fetch --quiet upstream main
+                  BRANCH="sync/$(date -u +%Y-%m-%d)"
+                  echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
+                  git checkout -b "$BRANCH"
+                  if ! git merge --no-edit upstream/main; then
+                      echo "::error::O merge com o Vencord deu conflito. Resolva no PC: git fetch upstream && git merge upstream/main"
+                      exit 1
+                  fi
+
+            - name: Install dependencies
+              run: pnpm install --no-frozen-lockfile
+
+            - name: Sync Equicord plugins
+              run: node scripts/syncEquicord.mjs ${{ inputs.equicord_ref && format('--ref {0}', inputs.equicord_ref) || '' }}
+
+            - name: Check
+              run: |
+                  pnpm test:ts
+                  pnpm lint
+                  pnpm build --standalone
+
+            - name: Open pull request
+              env:
+                  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+                  BRANCH: ${{ steps.vencord.outputs.branch }}
+              run: |
+                  git add -A
+                  if git diff --cached --quiet && [ "$(git rev-list --count origin/main..HEAD)" = "0" ]; then
+                      echo "Nada novo no Vencord nem no Equicord."
+                      exit 0
+                  fi
+                  git diff --cached --quiet || git commit -m "Sync: plugins do Equicord $(node -p "require('./src/bycordplugins/_equicord.json').equicord.version")"
+                  git push --force origin "$BRANCH"
+                  if [ -z "$(gh pr list --head "$BRANCH" --json number --jq '.[0].number')" ]; then
+                      gh pr create --base main --head "$BRANCH" \
+                          --title "Sync $(date -u +%d/%m/%Y): Vencord + Equicord" \
+                          --body "Atualização automática: merge do Vencord e plugins do Equicord sincronizados. Tipos, lint e build passaram. Aceitar este pull request publica a build nova para quem usa o Bycord."
+                  fi

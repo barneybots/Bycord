@@ -159,7 +159,7 @@ export const globPlugins = kind => ({
         });
 
         build.onLoad({ filter, namespace: "import-plugins" }, async () => {
-            const pluginDirs = ["plugins/_api", "plugins/_core", "plugins", "bycordplugins", "userplugins"];
+            const pluginDirs = ["plugins/_api", "plugins/_core", "bycordplugins/_api", "bycordplugins/_core", "plugins", "bycordplugins", "userplugins"];
             let code = "";
             let pluginsCode = "\n";
             let metaCode = "\n";
@@ -172,8 +172,9 @@ export const globPlugins = kind => ({
             ));
             const sourceOf = (dir, fileName) =>
                 dir === "userplugins" ? "user"
-                    : dir !== "bycordplugins" ? "vencord"
-                        : equicordFolders.has(fileName) ? "equicord" : "bycord";
+                    : dir.startsWith("bycordplugins/_") ? "equicord" // APIs que vieram do Equicord
+                        : dir !== "bycordplugins" ? "vencord"
+                            : equicordFolders.has(fileName) ? "equicord" : "bycord";
 
             for (const dir of pluginDirs) {
                 const userPlugin = dir === "userplugins";

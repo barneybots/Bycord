@@ -49,3 +49,6 @@ export const renderAll = (position: ServerListRenderPosition) => {
         )
     );
 };
+
+// Bycord: acréscimos do Equicord (gerado por scripts/syncEquicord.mjs)
+export * from "./ServerList.equicord";

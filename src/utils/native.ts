@@ -24,3 +24,6 @@ export function relaunch() {
     else
         location.reload();
 }
+
+// Bycord: acréscimos do Equicord (gerado por scripts/syncEquicord.mjs)
+export * from "./native.equicord";

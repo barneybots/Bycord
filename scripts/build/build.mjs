@@ -33,6 +33,8 @@ const defines = stringifyValues({
     IS_WEB: false,
     IS_EXTENSION: false,
     IS_USERSCRIPT: false,
+    // Bycord: plugins vindos do Equicord perguntam se estão no Equibop (o app de desktop do Equicord).
+    IS_EQUIBOP: false,
     VERSION,
     BUILD_TIMESTAMP,
     DESKTOP_MONACO_EDITOR_URL: await getMonacoEditorCdnUrl(),
@@ -75,7 +77,7 @@ const globNativesPlugin = {
         });
 
         build.onLoad({ filter, namespace: "import-natives" }, async () => {
-            const pluginDirs = ["plugins", "userplugins"];
+            const pluginDirs = ["plugins", "bycordplugins", "userplugins"];
             let code = "";
             let natives = "\n";
             let i = 0;

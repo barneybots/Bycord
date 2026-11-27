@@ -7,3 +7,6 @@
 export function copyToClipboard(text: string): Promise<void> {
     return IS_DISCORD_DESKTOP ? DiscordNative.clipboard.copy(text) : navigator.clipboard.writeText(text);
 }
+
+// Bycord: acréscimos do Equicord (gerado por scripts/syncEquicord.mjs)
+export * from "./clipboard.equicord";

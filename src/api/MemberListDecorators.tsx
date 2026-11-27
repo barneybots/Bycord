@@ -63,3 +63,6 @@ export function __getDecorators(props: DecoratorProps, type: "guild" | "dm"): JS
         </div>
     );
 }
+
+// Bycord: acréscimos do Equicord (gerado por scripts/syncEquicord.mjs)
+export * from "./MemberListDecorators.equicord";

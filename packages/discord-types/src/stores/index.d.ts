@@ -90,3 +90,9 @@ export type useStateFromStores = <T>(
     dependencies?: any,
     isEqual?: (old: T, newer: T) => boolean
 ) => T;
+
+// Bycord: acréscimos do Equicord (gerado por scripts/syncEquicord.mjs)
+export * from "./BasicGuildStore";
+export * from "./GuildProfileStore";
+export * from "./QuestStore";
+export * from "./SoundpackStore";

@@ -118,3 +118,6 @@ export function openReviewsModal(discordId: string, name: string, type: ReviewTy
         );
     }, { modalKey });
 }
+
+// Bycord: acréscimos do Equicord (gerado por scripts/syncEquicord.mjs)
+export * from "./ReviewModal.equicord";

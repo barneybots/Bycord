@@ -10,3 +10,6 @@ import gitRemote from "~git-remote";
 export { gitHash, gitRemote };
 
 export const VENCORD_USER_AGENT = `Vencord/${gitHash}${gitRemote ? ` (https://github.com/${gitRemote})` : ""}`;
+
+// Bycord: acréscimos do Equicord (gerado por scripts/syncEquicord.mjs)
+export * from "./vencordUserAgent.equicord";

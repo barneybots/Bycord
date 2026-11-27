@@ -179,3 +179,6 @@ export function toInlineCode(s: string) {
 export const escapeRegExp: (s: string) => string = RegExp.escape ?? function (s: string) {
     return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 };
+
+// Bycord: acréscimos do Equicord (gerado por scripts/syncEquicord.mjs)
+export * from "./text.equicord";

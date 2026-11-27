@@ -307,3 +307,6 @@ type ResolveUseSettings<T extends object> = {
     : Key
     : never;
 };
+
+// Bycord: acréscimos do Equicord (gerado por scripts/syncEquicord.mjs)
+export * from "./Settings.equicord";

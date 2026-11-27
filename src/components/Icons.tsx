@@ -775,3 +775,6 @@ export function HistoryIcon(props: IconProps) {
         </Icon>
     );
 }
+
+// Bycord: acréscimos do Equicord (gerado por scripts/syncEquicord.mjs)
+export * from "./Icons.equicord";

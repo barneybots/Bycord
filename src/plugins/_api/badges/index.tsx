@@ -335,3 +335,6 @@ export default definePlugin({
         });
     }
 });
+
+// Bycord: acréscimos do Equicord (gerado por scripts/syncEquicord.mjs)
+export * from "./index.equicord";

@@ -175,3 +175,6 @@ export function useFluxSubscription(event: string, cb: (...args: any[]) => void)
         return () => FluxDispatcher.unsubscribe(event, handler);
     }, [event]);
 }
+
+// Bycord: acréscimos do Equicord (gerado por scripts/syncEquicord.mjs)
+export * from "./react.equicord";
