@@ -412,6 +412,9 @@ export const strings = {
     "vc.ui.popover": { pt: "Botões flutuantes da mensagem", en: "Message Popover Buttons" },
     "vc.ui.popoverDesc": { pt: "São os botões flutuantes que aparecem à direita quando você passa o mouse sobre uma mensagem", en: "These are the floating buttons on the right when you hover over a message" },
     // Bycord: telas novas (kit visual)
+    "themes.requires": { pt: "Liga junto: {plugins}", en: "Also turns on: {plugins}" },
+    "themes.light": { pt: "Feito para o tema Claro do Discord (Configurações › Aparência)", en: "Made for Discord's Light theme (Settings › Appearance)" },
+    "themes.restartRequired": { pt: "Reinicie o Discord para o {name} funcionar por completo.", en: "Restart Discord for {name} to fully work." },
     "themes.all": { pt: "Todos", en: "All" },
     "themes.by": { pt: "por {author}", en: "by {author}" },
     "themes.try": { pt: "Experimentar", en: "Try it" },

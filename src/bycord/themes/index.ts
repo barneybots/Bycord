@@ -11,8 +11,14 @@
 // - Experimentar aplica o tema por alguns segundos sem salvar nada.
 // - Quem já tinha um tema ligado de antes (quando os temas vinham na build) ganha o CSS na primeira abertura.
 
+import { isPluginEnabled } from "@api/PluginManager";
+import { togglePlugin } from "@bycord/hub/toggle";
+import { t } from "@bycord/i18n";
 import { bycordSettings } from "@bycord/settings";
 import { Logger } from "@utils/Logger";
+import { showToast } from "@webpack/common";
+
+import Plugins from "~plugins";
 
 export const CATALOG_BASE = BYCORD_SITE + "catalogo/";
 const MAX_CSS = 256 * 1024;
@@ -43,6 +49,10 @@ export interface CatalogTheme {
     size: number;
     previa: string;
     mini: string;
+    /** Plugins que o tema precisa (ligados junto com ele). Ex.: Balões usa o ThemeAttributes para saber quais mensagens são suas. */
+    requires?: string[];
+    /** Feito para o tema Claro do Discord. */
+    light?: boolean;
 }
 
 export interface Catalog {
@@ -61,6 +71,8 @@ export interface InstalledTheme {
     options: ThemeOption[];
     accent: string;
     css: string;
+    requires?: string[];
+    light?: boolean;
 }
 
 export const assetUrl = (path: string) => CATALOG_BASE + path;
@@ -188,6 +200,7 @@ async function install(theme: CatalogTheme) {
     const entry: InstalledTheme = {
         id: theme.id, name: theme.name, version: theme.version, hash: theme.hash,
         palette: !!theme.palette, options: theme.options ?? [], accent: theme.accent, css,
+        requires: theme.requires ?? [], light: !!theme.light,
     };
     bycordSettings.store.themeCache = { ...bycordSettings.store.themeCache, [theme.id]: entry };
 }
@@ -222,6 +235,7 @@ export async function setThemeEnabled(id: string, on: boolean, theme?: CatalogTh
             if (!meta) throw new Error(`o tema ${id} não está no catálogo`);
             await install(meta);
         }
+        enableRequiredPlugins(installedTheme(id)?.requires ?? []);
         // Só um tema de paleta por vez.
         if (installedTheme(id)?.palette) list = list.filter(x => !installedTheme(x)?.palette);
         list.push(id);
@@ -233,6 +247,15 @@ export async function setThemeEnabled(id: string, on: boolean, theme?: CatalogTh
     bycordSettings.store.themeCache = cache;
     if (tryState?.id === id) stopTry();
     applyThemes();
+}
+
+/** Liga os plugins que o tema precisa. Os que mexem no Discord por patch só valem depois de reiniciar. */
+function enableRequiredPlugins(names: string[]) {
+    for (const name of names) {
+        const plugin = Plugins[name];
+        if (!plugin || isPluginEnabled(name)) continue;
+        togglePlugin(plugin, () => showToast({ text: t("themes.restartRequired", { name }), variant: "default" }));
+    }
 }
 
 export function setThemeVar(name: ThemeOption, value: string) {

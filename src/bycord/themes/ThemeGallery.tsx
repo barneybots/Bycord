@@ -147,6 +147,8 @@ function ThemeCard({ theme, tags }: { theme: CatalogTheme; tags: Catalog["tags"]
                     {theme.tags.map(tag => <span key={tag} className="by-chip">{tags[tag]?.[lang] ?? tag}</span>)}
                 </div>
                 {conflict && <small className="by-th-note">{t("themes.conflict")}</small>}
+                {theme.light && <small className="by-th-note"><BIcon name="sparkles" size={12} /> {t("themes.light")}</small>}
+                {!!theme.requires?.length && <small className="by-th-note"><BIcon name="puzzle" size={12} /> {t("themes.requires", { plugins: theme.requires.join(", ") })}</small>}
                 <div className="by-th-actions">
                     <button className={classes("by-button", !enabled && "by-button-primary")} disabled={busy != null} onClick={toggle}>
                         {busy === "on" ? t("themes.downloading") : t(enabled ? "themes.turnOff" : "themes.turnOn")}
