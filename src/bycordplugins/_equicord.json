@@ -350,6 +350,43 @@
         "timezones",
         "whosWatching"
     ],
+    "bycordFixes": [
+        {
+            "plugin": "clientSideBlock",
+            "file": "index.tsx",
+            "reason": "Discord (canary) trocou a lista de DMs por um componente com {channel}",
+            "from": "match: /(return \\i\\.isMultiUserDM\\(\\))(?<=function\\(\\i,(\\i),\\i\\){.*)/,",
+            "to": "match: /(return (\\i)\\.isMultiUserDM\\(\\))(?=\\?\\(0,\\i\\.jsxs?\\)\\(\\i,\\{channel:\\2[,}])/,"
+        },
+        {
+            "plugin": "clientSideBlock",
+            "file": "index.tsx",
+            "reason": "mesma correção: o canal agora é o 2º grupo",
+            "from": "replace: \"if($2.rawRecipients[0] && $2.rawRecipients[0]?.id){if($self.shouldHideUser($2.rawRecipients[0].id)) return null;}$1\"",
+            "to": "replace: \"if($2.rawRecipients?.[0]?.id&&$self.shouldHideUser($2.rawRecipients[0].id))return null;$1\""
+        },
+        {
+            "plugin": "betterActivities",
+            "file": "index.tsx",
+            "reason": "do Equicord dev (cfa0aefe)",
+            "from": "match: /(?<=className:\\i,children:\\[).*?(?=\\i\\(\\),\\i&&)/,",
+            "to": "match: /(?<=className:\\i,children:\\[).*?(?=\\i\\(.{0,4}\\),\\i&&)/,"
+        },
+        {
+            "plugin": "betterActivities",
+            "file": "index.tsx",
+            "reason": "do Equicord dev (c1067aa6)",
+            "from": "match: /(?<=className:\\i,children:\\[\\i\\(\\),)null.*?tooltipClassName:\\i\\}\\),/,",
+            "to": "match: /(?<=className:\\i,children:\\[\\i\\(.{0,15}\\),)null.*?tooltipClassName:\\i\\}\\),/,"
+        },
+        {
+            "plugin": "dragify",
+            "file": "index.tsx",
+            "reason": "do Equicord dev (6528ad46)",
+            "from": "match: /className:\\i\\.\\i,.{0,30},onAuxClick:(?=.{0,100}__invalid_threadMainContent)/,",
+            "to": "match: /className:\\i\\.\\i,.{0,50},onAuxClick:(?=.{0,100}__invalid_threadMainContent)/,"
+        }
+    ],
     "equicord": {
         "commit": "8d63e969",
         "version": "1.15.18.2"

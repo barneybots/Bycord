@@ -207,8 +207,8 @@ export default definePlugin({
             find: "PrivateChannel.renderAvatar",
             replacement: {
                 // horror but it works
-                match: /(return \i\.isMultiUserDM\(\))(?<=function\(\i,(\i),\i\){.*)/,
-                replace: "if($2.rawRecipients[0] && $2.rawRecipients[0]?.id){if($self.shouldHideUser($2.rawRecipients[0].id)) return null;}$1"
+                match: /(return (\i)\.isMultiUserDM\(\))(?=\?\(0,\i\.jsxs?\)\(\i,\{channel:\2[,}])/,
+                replace: "if($2.rawRecipients?.[0]?.id&&$self.shouldHideUser($2.rawRecipients[0].id))return null;$1"
             }
         },
         // thank nick (644298972420374528) for these patches :3

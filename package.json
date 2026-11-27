@@ -34,7 +34,8 @@
         "test": "pnpm test:ts && pnpm buildStandalone && pnpm test:renderer && pnpm buildWebStandalone && pnpm lint && pnpm fmt:check && pnpm generatePluginJson",
         "test:ts": "tsc --noEmit",
         "bump": "./scripts/bump.sh",
-        "test:renderer": "node scripts/smokeRenderer.mjs dist/renderer.js"
+        "test:renderer": "node scripts/smokeRenderer.mjs dist/renderer.js",
+        "check:patches": "node scripts/checkPatches.mjs --all-chunks"
     },
     "dependencies": {
         "@ffmpeg/ffmpeg": "^0.12.15",

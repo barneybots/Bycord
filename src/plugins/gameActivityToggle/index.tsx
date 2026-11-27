@@ -168,7 +168,8 @@ export default definePlugin({
         {
             find: "#{intl::USER_PROFILE_ACCOUNT_POPOUT_BUTTON_A11Y_LABEL}",
             replacement: {
-                match: /children:\[(?=.{0,25}?accountContainerRef)/,
+                // Bycord: o UserAreaAPI (do Equicord) põe "...<plugin>.renderButtons(arguments[0])," logo depois de "children:[".
+                match: /children:\[(?=(?:\.\.\.[^,]{0,80}\(arguments\[0\]\),)?.{0,25}?accountContainerRef)/,
                 replace: "children:[$self.GameActivityToggleButton(arguments[0]),"
             }
         }

@@ -58,6 +58,14 @@ Para conferir: copie plugins do Equicord para `src/userplugins` e rode `pnpm bui
 | userpluginInstaller | Só para desenvolvimento e depende do núcleo do Equicord |
 | quickThemeSwitcher | Usa os temas online do Equicord (`enabledThemeLinks`, `themeNames`), que o Bycord não tem |
 
+## Conferir os patches contra o Discord
+
+`pnpm check:patches` (ou `node scripts/checkPatches.mjs --branch stable --all-chunks`) baixa os arquivos públicos do Discord (canary, ptb ou stable), aplica os patches de todos os plugins na mesma ordem do build e mostra o que não encaixa mais: "sem módulo", "sem efeito" ou "conflito" (funciona sozinho, mas quebra depois dos patches das APIs). Os arquivos ficam em `.cache/discord-js/<branch>/`; `--offline` usa só o que já foi baixado.
+
+## Correções do Bycord em plugins do Equicord
+
+Quando o Discord muda e o Equicord ainda não corrigiu na `main`, a correção fica em `bycordFixes` no `_equicord.json` (troca de um trecho exato). A sincronização reaplica depois de copiar; se o Equicord já corrigiu, ela avisa para tirar da lista, e se o trecho sumiu, avisa também.
+
 ## Mudanças feitas à mão em arquivos do Vencord
 
 O `compat` cuida da maioria. Estas são as poucas mudanças manuais, para lembrar no merge semanal:
@@ -80,5 +88,8 @@ O `compat` cuida da maioria. Estas são as poucas mudanças manuais, para lembra
 - `src/main/csp/manager.ts`: pedido de liberação com lista de endereços e `isHostAllowed` com curingas.
 - `src/shared/IpcEvents.ts`, `src/main/settings.ts`, `src/VencordNative.ts` e `browser/VencordNativeStub.ts`: `getSettingsDir`.
 - `src/components/Card.tsx` e `Card.css`: as variantes `primary`, `brand` e `outline`.
+- `src/plugins/_api/serverList.ts`: o patch do Equicord que exporta o item sem servidor (para o `ServerListItem`).
+- Patches que convivem com as APIs do Equicord: `accountPanelServerProfile` e `gameActivityToggle` (UserAreaAPI), `reviewDB` (ProfileCollectionsAPI).
+- `superReactionTweaks`: comparação de intenção do seletor de emoji que mudou no Discord.
 - `scripts/build/build.mjs`, `buildWeb.mjs` e `src/globals.d.ts`: o define `IS_COMPANION_TEST: false`.
 - `src/api/SettingsSync/offline.ts` (baseado no do Equicord) e `tabs/sync/BackupAndRestoreTab.tsx`: backup junta em vez de substituir, leva os dados dos plugins (DataStore) e aceita backups do Vencord e do Equicord, completos ou parciais. A nuvem continua sem os dados dos plugins (`syncDataStore` é `false` por padrão).

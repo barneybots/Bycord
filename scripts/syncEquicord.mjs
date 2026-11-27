@@ -146,6 +146,15 @@ for (const name of list.plugins) {
 for (const path of list.core ?? []) {
     copyCore(path);
 }
+// Correções do Bycord em plugins do Equicord (Discord mudou e o Equicord ainda não corrigiu na main).
+// Cada uma troca um trecho exato; se o Equicord já corrigiu, avisa para tirar da lista; se o trecho sumiu, avisa também.
+for (const fix of list.bycordFixes ?? []) {
+    const path = join(DEST, folders[fix.plugin] ?? fix.plugin, fix.file);
+    const text = existsSync(path) ? readFileSync(path, "utf8") : "";
+    if (text.includes(fix.to)) console.log(`Correção já está no Equicord, pode tirar de bycordFixes: ${fix.plugin} (${fix.reason})`);
+    else if (text.includes(fix.from)) writeFileSync(path, text.replace(fix.from, () => fix.to));
+    else console.warn(`Correção não se aplica mais (o trecho mudou): ${fix.plugin} (${fix.reason})`);
+}
 const compatMissing = generateCompat(CACHE, ROOT, list);
 if (compatMissing.length) console.warn("Não achei no Equicord: " + compatMissing.join(", "));
 console.log(`${generateCsp(CACHE, ROOT)} domínios do Equicord liberados no CSP.`);

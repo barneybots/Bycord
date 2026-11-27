@@ -88,7 +88,8 @@ export default definePlugin({
             // DM profile sidebar
             find: ".SIDEBAR,disableToolbar:",
             replacement: {
-                match: /user:(\i),widgets:.{0,100}?\}\),(?=.{0,100}user:\i,currentUser:\i)/,
+                // Bycord: o ProfileCollectionsAPI (do Equicord) põe a coleção dele logo depois de "widgets:...})," antes.
+                match: /user:(\i),widgets:.{0,100}?\}\),(?=.{0,250}user:\i,currentUser:\i)/,
                 replace: "$&$self.renderProfileComponent({user:$1,isSideBar:true}),"
             }
         },
