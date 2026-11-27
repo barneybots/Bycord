@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Marca do Bycord</title>
+<style>
+@font-face { font-family: Geist; src: url("../../../Bycord-Site/src/assets/fonts/geist-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #0b0b0d; color: #e4e4e7; font: 15px/1.5 Geist, system-ui, sans-serif; }
+.wrap { width: 1360px; padding: 48px; display: flex; flex-direction: column; gap: 40px; }
+h1 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #a3e635; }
+h2 { margin: 0 0 16px; font-size: 22px; font-weight: 650; color: #fafafa; }
+p { margin: 0; color: #a1a1aa; }
+.card { background: #18181b; border: 1px solid #27272a; border-radius: 20px; padding: 32px; }
+.row { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; }
+.light { background: #fafafa; border-color: #e4e4e7; }
+.light p { color: #52525b; }
+.sizes figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 12px; color: #71717a; }
+.swatch { width: 150px; }
+.swatch div { height: 70px; border-radius: 12px; border: 1px solid #27272a; }
+.swatch b { display: block; margin-top: 8px; color: #fafafa; font-weight: 600; }
+.swatch span { font-size: 13px; color: #a1a1aa; font-family: ui-monospace, monospace; }
+.poses { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.pose { background: #313338; border-radius: 16px; padding: 14px 14px 18px; text-align: center; }
+.pose img { width: 210px; height: 210px; }
+.pose b { display: block; color: #fafafa; }
+.pose span { font-size: 13px; color: #a1a1aa; }
+.antes { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.antes .card { display: flex; flex-direction: column; gap: 14px; }
+.antes .par { display: flex; flex-direction: column; align-items: center; gap: 18px; background: #313338; border-radius: 14px; padding: 28px; }
+.tag { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #71717a; }
+.tag.novo { color: #a3e635; }
+</style></head>
+<body><div class="wrap">
+  <div><h1>Marca do Bycord · 27/11/2026</h1></div>
+
+  <div class="card">
+    <h2>Logo</h2>
+    <p style="margin-bottom:24px">O B é um cabo só que termina numa tomada: os pinos em limão são a assinatura. O nome usa o mesmo traço arredondado do cabo.</p>
+    <img src="svg/logo-horizontal.svg" width="620">
+  </div>
+
+  <div class="card light">
+    <h2 style="color:#0b0b0d">Em fundo claro</h2>
+    <p style="margin-bottom:24px">Os pinos passam para o limão escuro, que continua visível no branco.</p>
+    <div class="row"><img src="svg/logo-horizontal-escuro.svg" width="460"><img src="svg/simbolo-escuro.svg" width="110"></div>
+  </div>
+
+  <div class="card" style="background:#313338;border-color:#3f3f46">
+    <h2>Ícone e tamanhos</h2>
+    <p style="margin-bottom:24px">Abaixo de 48 px entra a versão simplificada (traço mais grosso, pinos maiores).</p>
+    <div class="row sizes">
+      <figure><img src="svg/icone-app.svg" width="160">160 px</figure>
+      <figure><img src="svg/icone-app.svg" width="64">64 px</figure>
+      <figure><img src="svg/icone-pequeno.svg" width="32">32 px</figure>
+      <figure><img src="svg/icone-pequeno.svg" width="16">16 px</figure>
+      <figure><img src="svg/simbolo.svg" width="96">símbolo</figure>
+      <figure><img src="svg/simbolo-mono.svg" width="96">uma cor</figure>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Cores</h2>
+    <div class="row">
+      <div class="swatch"><div style="background:#0b0b0d"></div><b>Grafite</b><span>#0b0b0d</span></div>
+      <div class="swatch"><div style="background:#18181b"></div><b>Painel</b><span>#18181b</span></div>
+      <div class="swatch"><div style="background:#fafafa"></div><b>Claro</b><span>#fafafa</span></div>
+      <div class="swatch"><div style="background:#a3e635"></div><b>Limão</b><span>#a3e635</span></div>
+      <div class="swatch"><div style="background:#65a30d"></div><b>Limão (fundo claro)</b><span>#65a30d</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Byto · kit de expressões</h2>
+    <p style="margin-bottom:24px">Orelhas de pino, rabo de cabo com tomada limão e olhos limão. Cada pose tem lugar certo nas telas.</p>
+    <div class="poses">
+      <div class="pose"><img src="svg/byto-acenando.svg"><b>Acenando</b><span>Primeira abertura, Início</span></div>
+      <div class="pose"><img src="svg/byto-neutro.svg"><b>Neutro</b><span>Cabeçalhos, avatar</span></div>
+      <div class="pose"><img src="svg/byto-feliz.svg"><b>Feliz</b><span>Tudo certo, plugin ligado</span></div>
+      <div class="pose"><img src="svg/byto-pensando.svg"><b>Pensando</b><span>Carregando, buscando atualização</span></div>
+      <div class="pose"><img src="svg/byto-lupa.svg"><b>Com lupa</b><span>Busca sem resultado</span></div>
+      <div class="pose"><img src="svg/byto-dormindo.svg"><b>Dormindo</b><span>Lista vazia</span></div>
+      <div class="pose"><img src="svg/byto-assustado.svg"><b>Assustado</b><span>Plugin quebrado, erro</span></div>
+      <div class="pose"><img src="svg/byto-comemorando.svg"><b>Comemorando</b><span>Atualização instalada</span></div>
+    </div>
+  </div>
+
+  <div class="antes">
+    <div class="card"><span class="tag">Antes</span><div class="par"><img src="bycord-logo.png" width="320" style="margin:-90px 0"><img src="bycord-mascote-transparente.png" width="260"></div></div>
+    <div class="card"><span class="tag novo">Agora</span><div class="par"><img src="svg/logo-horizontal.svg" width="300" style="margin:36px 0"><img src="svg/byto-neutro.svg" width="260"></div></div>
+  </div>
+</div></body></html>

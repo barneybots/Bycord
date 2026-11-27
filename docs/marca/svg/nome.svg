@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-13 37 673 226">
+<title>bycord</title>
+<g fill="none" stroke="#fafafa" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M9 59V191"/><circle cx="50" cy="150" r="41"/>
+  <path d="M131 109L170.7 191M203 109L151 241"/>
+  <path d="M313 121A41 41 0 1 0 313 179"/>
+  <circle cx="384" cy="150" r="41"/>
+  <path d="M457 191V109M457 150A41 41 0 0 1 498 109"/>
+  <circle cx="571" cy="150" r="41"/><path d="M612 59V191"/>
+</g>
+</svg>

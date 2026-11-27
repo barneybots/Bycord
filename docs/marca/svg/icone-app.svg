@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+<title>Bycord</title>
+<rect width="256" height="256" rx="56" fill="#18181b"/>
+<g transform="translate(26 26) scale(.8)"><g transform="translate(-8.5 -2.5)">
+  <path d="M108 212H92Q72 212 72 192V64Q72 44 92 44H146A41 41 0 0 1 146 126H72M146 126H158A43 43 0 0 1 177.5 206.2" fill="none" stroke="#fafafa" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="104" y="195" width="30" height="34" rx="8" fill="#fafafa"/>
+  <rect x="132" y="201" width="17" height="7" rx="3.5" fill="#a3e635"/>
+  <rect x="132" y="216" width="17" height="7" rx="3.5" fill="#a3e635"/>
+</g></g>
+</svg>
