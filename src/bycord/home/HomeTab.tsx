@@ -15,6 +15,7 @@ import { useHealth } from "@bycord/hub/useHealth";
 import { t, useLang } from "@bycord/i18n";
 import { openOnboarding } from "@bycord/onboarding/Onboarding";
 import { bycordSettings } from "@bycord/settings";
+import { BYTO_IMAGE } from "@bycord/ui/byto";
 import { BIcon, CommunityIcon, IconName } from "@bycord/ui/icons";
 import { SettingsTab, wrapTab } from "@components/settings/tabs/BaseTab";
 import { gitHash, gitRemote } from "@shared/vencordUserAgent";
@@ -26,7 +27,6 @@ import { SettingsRouter, useEffect, UserStore, useState } from "@webpack/common"
 
 import Plugins from "~plugins";
 
-export const BYTO_IMAGE = "https://raw.githubusercontent.com/barneybots/Bycord/main/docs/marca/bycord-mascote-transparente.png";
 
 const COMMUNITY_INVITE = "eqp";
 
@@ -121,7 +121,7 @@ function HomeTab() {
                             </div>
                         </div>
                     </div>
-                    <img className="by-home-byto" src={BYTO_IMAGE} alt="" onError={e => (e.currentTarget.style.display = "none")} />
+                    <img className="by-home-byto" src={BYTO_IMAGE} alt="" />
                 </section>
 
                 <section className="by-home-stats">

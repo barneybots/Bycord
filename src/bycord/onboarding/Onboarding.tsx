@@ -11,13 +11,13 @@ import { t, useLang } from "@bycord/i18n";
 import { bycordSettings } from "@bycord/settings";
 import { setThemeEnabled, THEMES } from "@bycord/themes";
 import { ThemePreview } from "@bycord/themes/ThemeGallery";
+import { BYTO_IMAGE } from "@bycord/ui/byto";
 import { BIcon } from "@bycord/ui/icons";
 import ErrorBoundary from "@components/ErrorBoundary";
 import { classes } from "@utils/misc";
 import { RenderModalProps } from "@vencord/discord-types";
 import { Modal, openModal, SettingsRouter, useState } from "@webpack/common";
 
-const BYTO = "https://raw.githubusercontent.com/barneybots/Bycord/main/docs/marca/bycord-mascote-transparente.png";
 const STEPS = 4;
 
 function Onboarding({ onClose, transitionState }: RenderModalProps) {
@@ -48,7 +48,7 @@ function Onboarding({ onClose, transitionState }: RenderModalProps) {
 
                 {step === 0 && (
                     <div className="by-tour-step by-tour-welcome">
-                        <img src={BYTO} alt="" onError={e => (e.currentTarget.style.display = "none")} />
+                        <img src={BYTO_IMAGE} alt="" />
                         <h2>{t("tour.welcome.title")}</h2>
                         <p>{t("tour.welcome.text")}</p>
                     </div>

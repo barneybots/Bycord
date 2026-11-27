@@ -21,6 +21,7 @@ import "./styles.css";
 import * as DataStore from "@api/DataStore";
 import { isPluginEnabled } from "@api/PluginManager";
 import { useSettings } from "@api/Settings";
+import { t, useLang } from "@bycord/i18n";
 import { Button } from "@components/Button";
 import { Card } from "@components/Card";
 import { Divider } from "@components/Divider";
@@ -50,25 +51,27 @@ export const cl = classNameFactory("vc-plugins-");
 export const logger = new Logger("PluginSettings", "#a6d189");
 
 function ReloadRequiredCard({ required }: { required: boolean; }) {
+    useLang();
+
     return (
         <Card variant={required ? "warning" : "normal"} className={cl("info-card")}>
             {required
                 ? (
                     <>
-                        <Heading tag="h4">Restart required!</Heading>
+                        <Heading tag="h4">{t("vc.plugins.restartRequired")}</Heading>
                         <Paragraph className={cl("dep-text")}>
-                            Restart now to apply new plugins and their settings
+                            {t("vc.plugins.restartDesc")}
                         </Paragraph>
                         <Button onClick={() => location.reload()} className={cl("restart-button")}>
-                            Restart
+                            {t("vc.plugins.restart")}
                         </Button>
                     </>
                 )
                 : (
                     <>
-                        <Heading tag="h4">Plugin Management</Heading>
-                        <Paragraph>Press the cog wheel or info icon to get more info on a plugin</Paragraph>
-                        <Paragraph>Plugins with a cog wheel have settings you can modify!</Paragraph>
+                        <Heading tag="h4">{t("vc.plugins.management")}</Heading>
+                        <Paragraph>{t("vc.plugins.mgmtInfo")}</Paragraph>
+                        <Paragraph>{t("vc.plugins.mgmtCog")}</Paragraph>
                     </>
                 )}
         </Card>
@@ -86,40 +89,43 @@ const enum SearchStatus {
 }
 
 function ExcludedPluginsList({ search }: { search: string; }) {
+    useLang();
+
     const matchingExcludedPlugins = search
         ? Object.entries(ExcludedPlugins)
             .filter(([name]) => name.toLowerCase().includes(search))
         : [];
 
     const ExcludedReasons: Record<PluginTarget, string> = {
-        desktop: "Discord Desktop app or Vesktop",
-        discordDesktop: "Discord Desktop app",
-        vesktop: "Vesktop app",
-        web: "Vesktop app and the Web version of Discord",
-        dev: "Developer version of Bycord",
-        browser: "Web Browser version of Bycord"
+        desktop: t("vc.plugins.reason.desktop"),
+        discordDesktop: t("vc.plugins.reason.discordDesktop"),
+        vesktop: t("vc.plugins.reason.vesktop"),
+        web: t("vc.plugins.reason.web"),
+        dev: t("vc.plugins.reason.dev"),
+        browser: t("vc.plugins.reason.browser")
     };
 
     return (
         <Paragraph className={Margins.top16}>
             {matchingExcludedPlugins.length
                 ? <>
-                    <Paragraph>Are you looking for:</Paragraph>
+                    <Paragraph>{t("vc.plugins.lookingFor")}</Paragraph>
                     <ul>
                         {matchingExcludedPlugins.map(([name, reason]) => (
                             <li key={name}>
-                                <b>{name}</b>: Only available on the {ExcludedReasons[reason]}
+                                <b>{name}</b>{t("vc.plugins.onlyOn")}{ExcludedReasons[reason]}
                             </li>
                         ))}
                     </ul>
                 </>
-                : "No plugins meet the search criteria."
+                : t("vc.plugins.noMatch")
             }
         </Paragraph>
     );
 }
 
 function PluginSettings() {
+    useLang();
     const settings = useSettings();
     const changeRef = useRef<ChangeList<string>>(null);
     const changes = changeRef.current ??= new ChangeList<string>();
@@ -128,7 +134,7 @@ function PluginSettings() {
         if (changes.hasChanges)
             promptToRestart("reload", {
                 children: <>
-                    <Heading className={Margins.bottom8}>The following plugins require a restart:</Heading>
+                    <Heading className={Margins.bottom8}>{t("vc.plugins.requireRestart")}</Heading>
                     <Paragraph>{Array.from(changes, k => k.split(".")[0]).join(", ")}</Paragraph>
                 </>
             });
@@ -233,7 +239,7 @@ function PluginSettings() {
 
         if (isRequired) {
             const tooltipText = p.required || !depMap[p.name]
-                ? "This plugin is required for Bycord to function."
+                ? t("vc.plugins.requiredCore")
                 : makeDependencyList(depMap[p.name]?.filter(d => settings.plugins[d].enabled));
 
             requiredPlugins.push(
@@ -270,13 +276,13 @@ function PluginSettings() {
             <UIElementsButton />
 
             <Heading tag="h4" className={classes(Margins.top20, Margins.bottom8)}>
-                Filters
+                {t("vc.plugins.filters")}
             </Heading>
 
             <ErrorBoundary noop>
                 <TextInput
                     inputClassName={cl("filter-control")}
-                    placeholder="Search for a plugin..."
+                    placeholder={t("vc.plugins.search")}
                     value={searchValue.value}
                     onChange={onSearch}
                     autoFocus
@@ -287,36 +293,36 @@ function PluginSettings() {
                 <div className={classes(Margins.bottom20, Margins.top8, cl("filter-controls"))}>
                     <Select
                         options={[
-                            { label: "Show All", value: SearchStatus.ALL, default: true },
-                            { label: "Show Favorites", value: SearchStatus.FAVORITES },
-                            { label: "Show Enabled", value: SearchStatus.ENABLED },
-                            { label: "Show Disabled", value: SearchStatus.DISABLED },
-                            { label: "Show New", value: SearchStatus.NEW },
-                            hasUserPlugins && { label: "Show UserPlugins", value: SearchStatus.USER_PLUGINS },
-                            { label: "Show API Plugins", value: SearchStatus.API_PLUGINS },
+                            { label: t("vc.plugins.showAll"), value: SearchStatus.ALL, default: true },
+                            { label: t("vc.plugins.showFav"), value: SearchStatus.FAVORITES },
+                            { label: t("vc.plugins.showEnabled"), value: SearchStatus.ENABLED },
+                            { label: t("vc.plugins.showDisabled"), value: SearchStatus.DISABLED },
+                            { label: t("vc.plugins.showNew"), value: SearchStatus.NEW },
+                            hasUserPlugins && { label: t("vc.plugins.showUser"), value: SearchStatus.USER_PLUGINS },
+                            { label: t("vc.plugins.showApi"), value: SearchStatus.API_PLUGINS },
                         ].filter(isTruthy)}
                         serialize={String}
                         select={status => setSearchValue(prev => ({ ...prev, status }))}
                         isSelected={v => v === searchValue.status}
                         closeOnSelect={true}
-                        placeholder="Filter by Type"
+                        placeholder={t("vc.plugins.filterType")}
                     />
                     <SearchableSelect
                         options={PluginTags.map(tag => ({ label: tag, value: tag }))}
                         value={searchValue.tags}
                         onChange={tags => setSearchValue(prev => ({ ...prev, tags }))}
                         closeOnSelect={false}
-                        placeholder="Filter by Tags"
+                        placeholder={t("vc.plugins.filterTags")}
                         multi
                     />
                 </div>
             </ErrorBoundary>
 
             <div className={classes(Margins.top20, cl("count-row"))}>
-                <Heading tag="h4">Plugins</Heading>
+                <Heading tag="h4">{t("vc.plugins.title")}</Heading>
                 <div className={cl("count")}>
-                    <span className={cl("count-pill", "count-enabled")}><b>{enabledCount}</b> enabled</span>
-                    <span className={cl("count-pill")}><b>{countable.length}</b> total</span>
+                    <span className={cl("count-pill", "count-enabled")}><b>{enabledCount}</b> {t("vc.plugins.enabled")}</span>
+                    <span className={cl("count-pill")}><b>{countable.length}</b> {t("vc.plugins.total")}</span>
                 </div>
             </div>
 
@@ -325,7 +331,7 @@ function PluginSettings() {
                     <div className={cl("grid")}>
                         {plugins.length
                             ? plugins
-                            : <Paragraph>No plugins meet the search criteria.</Paragraph>
+                            : <Paragraph>{t("vc.plugins.noMatch")}</Paragraph>
                         }
                     </div>
                 )
@@ -336,13 +342,13 @@ function PluginSettings() {
             <Divider className={Margins.top20} />
 
             <Heading tag="h4" className={classes(Margins.top20, Margins.bottom8)}>
-                Required Plugins
+                {t("vc.plugins.required")}
             </Heading>
 
             <div className={cl("grid")}>
                 {requiredPlugins.length
                     ? requiredPlugins
-                    : <Paragraph>No plugins meet the search criteria.</Paragraph>
+                    : <Paragraph>{t("vc.plugins.noMatch")}</Paragraph>
                 }
             </div>
         </SettingsTab >
@@ -352,7 +358,7 @@ function PluginSettings() {
 function makeDependencyList(deps: string[]) {
     return (
         <>
-            <Paragraph>This plugin is required by:</Paragraph>
+            <Paragraph>{t("vc.plugins.requiredBy")}</Paragraph>
             {deps.map((dep: string) => <Paragraph key={dep} className={cl("dep-text")}>{dep}</Paragraph>)}
         </>
     );

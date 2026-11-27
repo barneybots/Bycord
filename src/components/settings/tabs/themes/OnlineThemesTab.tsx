@@ -5,6 +5,7 @@
  */
 
 import { useSettings } from "@api/Settings";
+import { t, useLang } from "@bycord/i18n";
 import { Card } from "@components/Card";
 import { Flex } from "@components/Flex";
 import { Heading } from "@components/Heading";
@@ -13,6 +14,7 @@ import { Paragraph } from "@components/Paragraph";
 import { TextArea, useState } from "@webpack/common";
 
 export function OnlineThemesTab() {
+    useLang();
     const settings = useSettings(["themeLinks"]);
 
     const [themeText, setThemeText] = useState(settings.themeLinks.join("\n"));
@@ -32,24 +34,23 @@ export function OnlineThemesTab() {
         <Flex flexDirection="column" gap="1em">
             <Card variant="warning" defaultPadding>
                 <Paragraph>
-                    This section is for advanced users. If you are having difficulties using it, use the
-                    Local Themes tab instead.
+                    {t("vc.online.advanced")}
                 </Paragraph>
             </Card>
             <Card>
-                <Heading className={Margins.bottom8}>Paste links to css files here</Heading>
-                <Paragraph>One link per line</Paragraph>
-                <Paragraph>You can prefix lines with @light or @dark to toggle them based on your Discord theme</Paragraph>
-                <Paragraph>Make sure to use direct links to files (raw or github.io)!</Paragraph>
+                <Heading className={Margins.bottom8}>{t("vc.online.paste")}</Heading>
+                <Paragraph>{t("vc.online.perLine")}</Paragraph>
+                <Paragraph>{t("vc.online.prefix")}</Paragraph>
+                <Paragraph>{t("vc.online.direct")}</Paragraph>
             </Card>
 
             <section>
-                <Heading className={Margins.bottom8}>Online Themes</Heading>
+                <Heading className={Margins.bottom8}>{t("vc.online.title")}</Heading>
                 <TextArea
                     value={themeText}
                     onChange={setThemeText}
                     className={"vc-settings-theme-links"}
-                    placeholder="Enter Theme Links..."
+                    placeholder={t("vc.online.placeholder")}
                     spellCheck={false}
                     onBlur={onBlur}
                     rows={10}

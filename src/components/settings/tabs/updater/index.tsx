@@ -17,6 +17,7 @@
 */
 
 import { useSettings } from "@api/Settings";
+import { t, useLang } from "@bycord/i18n";
 import { Button } from "@components/Button";
 import { Card } from "@components/Card";
 import { Divider } from "@components/Divider";
@@ -37,6 +38,8 @@ import gitHash from "~git-hash";
 import { CommonProps, HashLink, Newer, Updatable } from "./Components";
 
 function VesktopSection() {
+    useLang();
+
     if (!IS_VESKTOP) return null;
 
     const [isVesktopOutdated] = useAwaiter<boolean>(VesktopNative.app.isOutdated, { fallbackValue: false });
@@ -45,18 +48,18 @@ function VesktopSection() {
         <Flex className={Margins.bottom20} flexDirection="column" gap="1em">
             <Card variant="info">
                 <Heading className={Margins.bottom8}>Vesktop & Bycord</Heading>
-                <Paragraph>Vesktop and Bycord are two separate things. This updater is for Bycord.</Paragraph>
+                <Paragraph>{t("vc.upd.vesktopSeparate")}</Paragraph>
                 <Paragraph className={Margins.top8}>
-                    You receive separate popups for Vesktop updates. You can also manually update by installing the <Link href="https://vesktop.dev/install">latest version</Link>.
+                    {t("vc.upd.vesktopPopups")}<Link href="https://vesktop.dev/install">{t("vc.upd.latestVersion")}</Link>.
                 </Paragraph>
             </Card>
 
             {isVesktopOutdated && (
                 <Card variant="warning">
-                    <Heading className={Margins.bottom8}>Vesktop Outdated</Heading>
+                    <Heading className={Margins.bottom8}>{t("vc.upd.vesktopOutdated")}</Heading>
                     <Flex flexDirection="column" gap="0.5em">
-                        <Paragraph>Your version of Vesktop is outdated!</Paragraph>
-                        <Button variant="link" onClick={() => VesktopNative.app.openUpdater()}>Open Vesktop Updater</Button>
+                        <Paragraph>{t("vc.upd.vesktopOutdatedDesc")}</Paragraph>
+                        <Button variant="link" onClick={() => VesktopNative.app.openUpdater()}>{t("vc.upd.openVesktop")}</Button>
                     </Flex>
                 </Card>
             )}
@@ -65,10 +68,11 @@ function VesktopSection() {
 }
 
 function Updater() {
+    useLang();
     const settings = useSettings(["autoUpdate", "autoUpdateNotification"]);
 
     const [repo, err, repoPending] = useAwaiter(getRepo, {
-        fallbackValue: "Loading...",
+        fallbackValue: t("vc.upd.loading"),
         onError: e => UpdateLogger.error("Failed to retrieve repo", err)
     });
 
@@ -83,15 +87,15 @@ function Updater() {
 
             <div className="vc-settings-switches">
                 <FormSwitch
-                    title="Automatically update"
-                    description="Automatically update Bycord without confirmation prompt"
+                    title={t("vc.upd.auto")}
+                    description={t("vc.upd.autoDesc")}
                     value={settings.autoUpdate}
                     onChange={(v: boolean) => settings.autoUpdate = v}
                     hideBorder
                 />
                 <FormSwitch
-                    title="Get notified when an automatic update completes"
-                    description="Show a notification when Bycord automatically updates"
+                    title={t("vc.upd.notify")}
+                    description={t("vc.upd.notifyDesc")}
                     value={settings.autoUpdateNotification}
                     onChange={(v: boolean) => settings.autoUpdateNotification = v}
                     disabled={!settings.autoUpdate}
@@ -99,13 +103,13 @@ function Updater() {
                 />
             </div>
 
-            <Heading className={classes(Margins.top20, Margins.bottom8)}>Repo</Heading>
+            <Heading className={classes(Margins.top20, Margins.bottom8)}>{t("vc.upd.repo")}</Heading>
 
             <Paragraph>
                 {repoPending
                     ? repo
                     : err
-                        ? "Failed to retrieve - check console"
+                        ? t("vc.upd.retrieveFailed")
                         : (
                             <Link href={repo}>
                                 {repo.split("/").slice(-2).join("/")}
@@ -118,7 +122,7 @@ function Updater() {
 
             <Divider className={classes(Margins.top16, Margins.bottom16)} />
 
-            <Heading className={Margins.bottom8}>Updates</Heading>
+            <Heading className={Margins.bottom8}>{t("vc.upd.updates")}</Heading>
 
             {isNewer
                 ? <Newer {...commonProps} />

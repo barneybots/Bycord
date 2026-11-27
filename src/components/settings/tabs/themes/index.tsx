@@ -79,10 +79,9 @@ function ThemesTab() {
                 <CspErrorCard />
 
                 <Card variant="warning">
-                    <Heading className={Margins.bottom8}>Theme Performance</Heading>
+                    <Heading className={Margins.bottom8}>{t("vc.themes.perf")}</Heading>
                     <Paragraph>
-                        Themes and custom CSS have the potential to cause major lag! If you experience performance issues, try
-                        disabling your themes and CSS to see if they're the cause. The most common cause of lag is the <code>:has()</code> operator.
+                        {t("vc.themes.perfA")}<code>:has()</code>{t("vc.themes.perfB")}
                     </Paragraph>
                 </Card>
 
@@ -94,13 +93,15 @@ function ThemesTab() {
 }
 
 function UserscriptThemesTab() {
+    useLang();
+
     return (
         <SettingsTab>
             <Card variant="danger">
-                <Heading className={Margins.bottom8}>Themes are not supported on the Userscript!</Heading>
+                <Heading className={Margins.bottom8}>{t("vc.themes.userscript")}</Heading>
 
                 <Paragraph>
-                    You can instead install themes with the <Link href={getStylusWebStoreUrl()}>Stylus extension</Link>!
+                    {t("vc.themes.stylusA")}<Link href={getStylusWebStoreUrl()}>{t("vc.themes.stylusB")}</Link>!
                 </Paragraph>
             </Card>
         </SettingsTab>

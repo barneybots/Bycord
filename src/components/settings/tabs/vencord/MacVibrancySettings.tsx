@@ -5,6 +5,7 @@
  */
 
 import { useSettings } from "@api/Settings";
+import { t, useLang } from "@bycord/i18n";
 import ErrorBoundary from "@components/ErrorBoundary";
 import { Heading } from "@components/Heading";
 import { IS_MAC } from "@utils/constants";
@@ -13,23 +14,24 @@ import { identity } from "@utils/misc";
 import { Select } from "@webpack/common";
 
 export function MacOSVibrancySettings() {
+    useLang();
     const settings = useSettings(["macosVibrancyStyle"]);
 
     if (!IS_MAC || IS_WEB) return null;
 
     return (
         <ErrorBoundary noop>
-            <Heading className={Margins.bottom8}>MacOS Window vibrancy style (requires restart)</Heading>
+            <Heading className={Margins.bottom8}>{t("vc.mac.title")}</Heading>
             <Select
                 className={Margins.bottom20}
-                placeholder="Window vibrancy style"
+                placeholder={t("vc.mac.placeholder")}
                 options={[
                     // Sorted from most opaque to most transparent
                     {
-                        label: "No vibrancy", value: undefined
+                        label: t("vc.mac.none"), value: undefined
                     },
                     {
-                        label: "Under Page (window tinting)",
+                        label: t("vc.mac.underPage"),
                         value: "under-page"
                     },
                     {
@@ -69,11 +71,11 @@ export function MacOSVibrancySettings() {
                         value: "popover"
                     },
                     {
-                        label: "Fullscreen UI (transparent but slightly muted)",
+                        label: t("vc.mac.fullscreen"),
                         value: "fullscreen-ui"
                     },
                     {
-                        label: "HUD (Most transparent)",
+                        label: t("vc.mac.hud"),
                         value: "hud"
                     },
                 ]}

@@ -5,6 +5,7 @@
  */
 
 import { useSettings } from "@api/Settings";
+import { t, useLang } from "@bycord/i18n";
 import ErrorBoundary from "@components/ErrorBoundary";
 import { Heading } from "@components/Heading";
 import { Margins } from "@components/margins";
@@ -13,35 +14,36 @@ import { IS_WINDOWS } from "@utils/constants";
 import { Select } from "@webpack/common";
 
 export function WindowsMaterialSettings() {
+    useLang();
     const settings = useSettings(["windowsMaterial"]);
 
     if (!IS_WINDOWS || IS_WEB || !VencordNative.native.supportsWindowsMaterial()) return null;
 
     return (
         <ErrorBoundary noop>
-            <Heading className={Margins.bottom8}>Background Material</Heading>
+            <Heading className={Margins.bottom8}>{t("vc.win.title")}</Heading>
             <Paragraph className={Margins.bottom8}>
-                Windows transparent background effects. You need a theme that supports transparency or this will do nothing. A restart is required after changing this setting.
+                {t("vc.win.desc")}
             </Paragraph>
 
             <Select
-                placeholder="None"
+                placeholder={t("vc.win.none")}
                 options={[
                     {
-                        label: "None",
+                        label: t("vc.win.none"),
                         value: "none",
                         default: true
                     },
                     {
-                        label: "Mica (incorporates system theme + desktop wallpaper to paint the background)",
+                        label: t("vc.win.mica"),
                         value: "mica"
                     },
                     {
-                        label: "Tabbed (variant of Mica with stronger background tinting)",
+                        label: t("vc.win.tabbed"),
                         value: "tabbed"
                     },
                     {
-                        label: "Acrylic (blurs the window behind Vesktop for a translucent background)",
+                        label: t("vc.win.acrylic"),
                         value: "acrylic"
                     }
                 ]}

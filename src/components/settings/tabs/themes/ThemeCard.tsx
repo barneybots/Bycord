@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+import { t, useLang } from "@bycord/i18n";
 import { Flex } from "@components/Flex";
 import { DeleteIcon } from "@components/Icons";
 import { Link } from "@components/Link";
@@ -20,6 +21,8 @@ interface ThemeCardProps {
 }
 
 export function ThemeCard({ theme, enabled, onChange, onDelete }: ThemeCardProps) {
+    useLang();
+
     return (
         <AddonCard
             name={theme.name}
@@ -36,17 +39,17 @@ export function ThemeCard({ theme, enabled, onChange, onDelete }: ThemeCardProps
             }
             footer={
                 <Flex flexDirection="row" gap="0.2em">
-                    {!!theme.website && <Link href={theme.website}>Website</Link>}
+                    {!!theme.website && <Link href={theme.website}>{t("vc.themecard.website")}</Link>}
                     {!!(theme.website && theme.invite) && " • "}
                     {!!theme.invite && (
                         <Link
                             href={`https://discord.gg/${theme.invite}`}
                             onClick={async e => {
                                 e.preventDefault();
-                                theme.invite != null && openInviteModal(theme.invite).catch(() => showToast({ text: "Invalid or expired invite", variant: "critical" }));
+                                theme.invite != null && openInviteModal(theme.invite).catch(() => showToast({ text: t("vc.themecard.badInvite"), variant: "critical" }));
                             }}
                         >
-                            Discord Server
+                            {t("vc.themecard.server")}
                         </Link>
                     )}
                 </Flex>

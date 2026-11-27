@@ -9,6 +9,7 @@ import "./UIElements.css";
 import { ChatBarButtonMap } from "@api/ChatButtons";
 import { MessagePopoverButtonMap } from "@api/MessagePopover";
 import { SettingsPluginUiElements, useSettings } from "@api/Settings";
+import { t, useLang } from "@bycord/i18n";
 import { Card } from "@components/Card";
 import { Heading } from "@components/Heading";
 import { PlaceholderIcon } from "@components/Icons";
@@ -25,15 +26,17 @@ import { Clickable, Modal, openModal } from "@webpack/common";
 const cl = classNameFactory("vc-plugin-ui-elements-");
 
 export function UIElementsButton() {
+    useLang();
+
     return (
         <Clickable onClick={() => openModal(modalProps => <UIElementsModal {...modalProps} />)}>
             <Card className={cl("button")} defaultPadding>
                 <div className={cl("button-description")}>
                     <Paragraph size="md" weight="semibold">
-                        Manage plugin UI elements
+                        {t("vc.ui.manage")}
                     </Paragraph>
                     <Paragraph size="xs">
-                        Allows you to hide buttons you don't like
+                        {t("vc.ui.manageDesc")}
                     </Paragraph>
                 </div>
                 <svg
@@ -55,6 +58,7 @@ function Section(props: {
     buttonMap: Map<string, { icon: IconComponent; }>;
 }) {
     const { buttonMap, description, title, settings } = props;
+    useLang();
 
     const switches = Array.from(buttonMap, ([name, { icon }]) => {
         const Icon = icon ?? PlaceholderIcon;
@@ -81,7 +85,7 @@ function Section(props: {
             <div className={cl("switches")}>
                 {switches.length === 0 && (
                     <Paragraph weight="medium" className={cl("switches-row")} style={{ color: "var(--text-muted)" }}>
-                        Buttons of enabled plugins will appear here.
+                        {t("vc.ui.empty")}
                     </Paragraph>
                 )}
                 {switches}
@@ -91,20 +95,22 @@ function Section(props: {
 }
 
 function UIElementsModal(props: RenderModalProps) {
+    useLang();
+
     const { uiElements } = useSettings(["uiElements.*"]);
 
     return (
-        <Modal {...props} size="md" title="Manage plugin UI elements">
+        <Modal {...props} size="md" title={t("vc.ui.manage")}>
             <div className={cl("modal-content")}>
                 <Section
-                    title="Chatbar Buttons"
-                    description="These are the buttons on the right side of the chat input bar"
+                    title={t("vc.ui.chatbar")}
+                    description={t("vc.ui.chatbarDesc")}
                     buttonMap={ChatBarButtonMap}
                     settings={uiElements.chatBarButtons}
                 />
                 <Section
-                    title="Message Popover Buttons"
-                    description="These are the floating buttons on the right when you hover over a message"
+                    title={t("vc.ui.popover")}
+                    description={t("vc.ui.popoverDesc")}
                     buttonMap={MessagePopoverButtonMap}
                     settings={uiElements.messagePopoverButtons}
                 />

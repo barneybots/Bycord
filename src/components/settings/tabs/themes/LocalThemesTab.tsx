@@ -6,6 +6,7 @@
 
 import { isPluginEnabled } from "@api/PluginManager";
 import { Settings, useSettings } from "@api/Settings";
+import { t, useLang } from "@bycord/i18n";
 import { Card } from "@components/Card";
 import { Flex } from "@components/Flex";
 import { Heading } from "@components/Heading";
@@ -106,6 +107,7 @@ function useDropFile(refreshThemes: Function) {
 }
 
 export function LocalThemesTab() {
+    useLang();
     const settings = useSettings(["enabledThemes"]);
 
     const fileInputRef = useRef<HTMLInputElement>(null);
@@ -127,22 +129,22 @@ export function LocalThemesTab() {
     return (
         <Flex flexDirection="column" gap="1em">
             <Card>
-                <Heading className={Margins.bottom8}>Find Themes:</Heading>
+                <Heading className={Margins.bottom8}>{t("vc.themes.find")}</Heading>
                 <Flex gap="0.4em" flexDirection="column" justifyContent="flex-start" className={Margins.bottom8}>
-                    <span>&ndash; <Link href="https://betterdiscord.app/themes">BetterDiscord theme list</Link></span>
+                    <span>&ndash; <Link href="https://betterdiscord.app/themes">{t("vc.themes.bdList")}</Link></span>
                     <span>&ndash; <Link href="https://github.com/search?q=discord+theme">GitHub</Link></span>
                 </Flex>
-                <Paragraph>If using the BD site, click on "Download" and place the downloaded .theme.css file into your themes folder.</Paragraph>
+                <Paragraph>{t("vc.themes.bdHelp")}</Paragraph>
             </Card>
 
             <Card>
-                <Heading className={Margins.bottom8}>External Resources</Heading>
-                <Paragraph>For security reasons, loading resources (styles, fonts, images, ...) from most sites is blocked.</Paragraph>
-                <Paragraph>Make sure all your assets are hosted on GitHub, GitLab, Codeberg, Imgur, Discord or Google Fonts.</Paragraph>
+                <Heading className={Margins.bottom8}>{t("vc.themes.external")}</Heading>
+                <Paragraph>{t("vc.themes.externalDesc")}</Paragraph>
+                <Paragraph>{t("vc.themes.externalHosts")}</Paragraph>
             </Card>
 
             <section>
-                <Heading className={Margins.bottom8}>Local Themes</Heading>
+                <Heading className={Margins.bottom8}>{t("vc.themes.localTitle")}</Heading>
                 <QuickActionCard>
                     <>
                         {IS_WEB ?
@@ -150,7 +152,7 @@ export function LocalThemesTab() {
                                 <QuickAction
                                     text={
                                         <span>
-                                            Upload Theme
+                                            {t("vc.themes.upload")}
                                             <FileInput
                                                 ref={fileInputRef}
                                                 onChange={async e => {
@@ -167,25 +169,25 @@ export function LocalThemesTab() {
                                 />
                             ) : (
                                 <QuickAction
-                                    text="Open Themes Folder"
+                                    text={t("vc.themes.openFolder")}
                                     action={() => VencordNative.themes.openFolder()}
                                     Icon={FolderIcon}
                                 />
                             )}
                         <QuickAction
-                            text="Load missing Themes"
+                            text={t("vc.themes.loadMissing")}
                             action={refreshLocalThemes}
                             Icon={RestartIcon}
                         />
                         <QuickAction
-                            text="Edit QuickCSS"
+                            text={t("vc.quick.quickCss")}
                             action={() => VencordNative.quickCss.openEditor()}
                             Icon={PaintbrushIcon}
                         />
 
                         {isPluginEnabled(ClientThemePlugin.name) && (
                             <QuickAction
-                                text="Edit ClientTheme"
+                                text={t("vc.themes.editClientTheme")}
                                 action={() => openPluginModal(ClientThemePlugin)}
                                 Icon={PencilIcon}
                             />

@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+import { t, tn, useLang } from "@bycord/i18n";
 import { Button } from "@components/Button";
 import { Card } from "@components/Card";
 import { ErrorCard } from "@components/ErrorCard";
@@ -59,10 +60,12 @@ export function Changes({ updates, repo, repoPending }: CommonProps & { updates:
 }
 
 export function Newer(props: CommonProps) {
+    useLang();
+
     return (
         <>
             <Paragraph className={Margins.bottom8}>
-                Your local copy has more recent commits. Please stash or reset them.
+                {t("vc.upd.newer")}
             </Paragraph>
             <Changes {...props} updates={changes} />
         </>
@@ -70,6 +73,8 @@ export function Newer(props: CommonProps) {
 }
 
 export function Updatable(props: CommonProps) {
+    useLang();
+
     const [updates, setUpdates] = useState(changes);
     const [isChecking, setIsChecking] = useState(false);
     const [isUpdating, setIsUpdating] = useState(false);
@@ -80,14 +85,14 @@ export function Updatable(props: CommonProps) {
         <>
             {!updates && updateError ? (
                 <>
-                    <Paragraph>Failed to check updates. Check the console for more info</Paragraph>
+                    <Paragraph>{t("vc.upd.checkFailed")}</Paragraph>
                     <ErrorCard style={{ padding: "1em" }}>
-                        <p>{updateError.stderr || updateError.stdout || "An unknown error occurred"}</p>
+                        <p>{updateError.stderr || updateError.stdout || t("vc.upd.unknownError")}</p>
                     </ErrorCard>
                 </>
             ) : (
                 <Paragraph className={Margins.bottom8}>
-                    {isOutdated ? (updates.length === 1 ? "There is 1 Update" : `There are ${updates.length} Updates`) : "Up to Date!"}
+                    {isOutdated ? tn(updates.length, "vc.upd.one", "vc.upd.many") : t("vc.upd.upToDate")}
                 </Paragraph>
             )}
 
@@ -102,15 +107,15 @@ export function Updatable(props: CommonProps) {
                                 setUpdates([]);
 
                                 promptToRestart("relaunch", {
-                                    title: "Update Success!",
-                                    subtitle: "Successfully updated. Restart now to apply the changes?",
-                                    confirmText: "Restart",
-                                    cancelText: "Not now!"
+                                    title: t("vc.upd.success"),
+                                    subtitle: t("vc.upd.successDesc"),
+                                    confirmText: t("vc.upd.restart"),
+                                    cancelText: t("vc.upd.notNow")
                                 });
                             }
                         })}
                     >
-                        Update Now
+                        {t("vc.upd.updateNow")}
                     </Button>
                 )}
                 <Button
@@ -123,11 +128,11 @@ export function Updatable(props: CommonProps) {
                         } else {
                             setUpdates([]);
 
-                            showToast({ text: "No updates found!", position: "bottom" });
+                            showToast({ text: t("vc.upd.none"), position: "bottom" });
                         }
                     })}
                 >
-                    Check for Updates
+                    {t("vc.upd.check")}
                 </Button>
             </Flex>
         </>

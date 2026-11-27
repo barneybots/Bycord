@@ -6,6 +6,7 @@
 
 import { openNotificationLogModal } from "@api/Notifications/notificationLog";
 import { useSettings } from "@api/Settings";
+import { t, useLang } from "@bycord/i18n";
 import { Button } from "@components/Button";
 import { ErrorCard } from "@components/ErrorCard";
 import { Flex } from "@components/Flex";
@@ -16,19 +17,20 @@ import { identity } from "@utils/misc";
 import { Modal, openModal, Select, Slider } from "@webpack/common";
 
 export function NotificationSection() {
+    useLang();
+
     return (
         <section className={Margins.top16}>
-            <Heading className={Margins.bottom8}>Notifications</Heading>
+            <Heading className={Margins.bottom8}>{t("vc.notif.title")}</Heading>
             <Paragraph className={Margins.bottom8}>
-                Settings for Notifications sent by Vencord.
-                This does NOT include Discord notifications (messages, etc)
+                {t("vc.notif.desc")}
             </Paragraph>
             <Flex>
                 <Button onClick={openNotificationSettingsModal}>
-                    Notification Settings
+                    {t("vc.notif.settings")}
                 </Button>
                 <Button onClick={openNotificationLogModal}>
-                    View Notification Log
+                    {t("vc.notif.viewLog")}
                 </Button>
             </Flex>
         </section>
@@ -40,7 +42,7 @@ export function openNotificationSettingsModal() {
         <Modal
             {...props}
             size="lg"
-            title="Notification Settings"
+            title={t("vc.notif.settings")}
         >
             <NotificationSettings />
         </Modal>
@@ -48,30 +50,31 @@ export function openNotificationSettingsModal() {
 }
 
 function NotificationSettings() {
+    useLang();
     const settings = useSettings(["notifications.*"]).notifications;
 
     return (
         <>
-            <Heading className={Margins.bottom8}>Notification Style</Heading>
+            <Heading className={Margins.bottom8}>{t("vc.notif.style")}</Heading>
             {settings.useNative !== "never" && Notification?.permission === "denied" && (
                 <ErrorCard style={{ padding: "1em" }} className={Margins.bottom8}>
-                    <Heading className={Margins.bottom8}>Desktop Notification Permission denied</Heading>
-                    <Paragraph>You have denied Notification Permissions. Thus, Desktop notifications will not work!</Paragraph>
+                    <Heading className={Margins.bottom8}>{t("vc.notif.denied")}</Heading>
+                    <Paragraph>{t("vc.notif.deniedDesc")}</Paragraph>
                 </ErrorCard>
             )}
             <Paragraph className={Margins.bottom8}>
-                Some plugins may show you notifications. These come in two styles:
+                {t("vc.notif.styles")}
                 <ul>
-                    <li><strong>Bycord Notifications</strong>: These are in-app notifications</li>
-                    <li><strong>Desktop Notifications</strong>: Native Desktop notifications (like when you get a ping)</li>
+                    <li><strong>{t("vc.notif.bycord")}</strong>{t("vc.notif.bycordDesc")}</li>
+                    <li><strong>{t("vc.notif.desktop")}</strong>{t("vc.notif.desktopDesc")}</li>
                 </ul>
             </Paragraph>
             <Select
-                placeholder="Notification Style"
+                placeholder={t("vc.notif.style")}
                 options={[
-                    { label: "Only use Desktop notifications when Discord is not focused", value: "not-focused", default: true },
-                    { label: "Always use Desktop notifications", value: "always" },
-                    { label: "Always use Bycord notifications", value: "never" },
+                    { label: t("vc.notif.opt.notFocused"), value: "not-focused", default: true },
+                    { label: t("vc.notif.opt.always"), value: "always" },
+                    { label: t("vc.notif.opt.never"), value: "never" },
                 ] satisfies Array<{ value: typeof settings["useNative"]; } & Record<string, any>>}
                 closeOnSelect={true}
                 select={v => settings.useNative = v}
@@ -79,21 +82,21 @@ function NotificationSettings() {
                 serialize={identity}
             />
 
-            <Heading className={Margins.top16 + " " + Margins.bottom8}>Notification Position</Heading>
+            <Heading className={Margins.top16 + " " + Margins.bottom8}>{t("vc.notif.position")}</Heading>
             <Select
                 isDisabled={settings.useNative === "always"}
-                placeholder="Notification Position"
+                placeholder={t("vc.notif.position")}
                 options={[
-                    { label: "Bottom Right", value: "bottom-right", default: true },
-                    { label: "Top Right", value: "top-right" },
+                    { label: t("vc.notif.bottomRight"), value: "bottom-right", default: true },
+                    { label: t("vc.notif.topRight"), value: "top-right" },
                 ] satisfies Array<{ value: typeof settings["position"]; } & Record<string, any>>}
                 select={v => settings.position = v}
                 isSelected={v => v === settings.position}
                 serialize={identity}
             />
 
-            <Heading className={Margins.top16 + " " + Margins.bottom8}>Notification Timeout</Heading>
-            <Paragraph className={Margins.bottom16}>Set to 0s to never automatically time out</Paragraph>
+            <Heading className={Margins.top16 + " " + Margins.bottom8}>{t("vc.notif.timeout")}</Heading>
+            <Paragraph className={Margins.bottom16}>{t("vc.notif.timeoutDesc")}</Paragraph>
             <Slider
                 disabled={settings.useNative === "always"}
                 markers={[0, 1000, 2500, 5000, 10_000, 20_000]}
@@ -106,10 +109,9 @@ function NotificationSettings() {
                 stickToMarkers={false}
             />
 
-            <Heading className={Margins.top16 + " " + Margins.bottom8}>Notification Log Limit</Heading>
+            <Heading className={Margins.top16 + " " + Margins.bottom8}>{t("vc.notif.logLimit")}</Heading>
             <Paragraph className={Margins.bottom16}>
-                The amount of notifications to save in the log until old ones are removed.
-                Set to <code>0</code> to disable Notification log and <code>∞</code> to never automatically remove old Notifications
+                {t("vc.notif.logLimitA")}<code>0</code>{t("vc.notif.logLimitB")}<code>∞</code>{t("vc.notif.logLimitC")}
             </Paragraph>
             <Slider
                 markers={[0, 25, 50, 75, 100, 200]}

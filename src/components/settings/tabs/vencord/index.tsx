@@ -18,6 +18,8 @@
 
 import { openNotificationLogModal } from "@api/Notifications/notificationLog";
 import { useSettings } from "@api/Settings";
+import { t, useLang } from "@bycord/i18n";
+import { BYTO_IMAGE } from "@bycord/ui/byto";
 import { Divider } from "@components/Divider";
 import { FormSwitch } from "@components/FormSwitch";
 import { Heading } from "@components/Heading";
@@ -44,7 +46,6 @@ import { NotificationSection } from "./NotificationSettings";
 import { openPlayground } from "./playground";
 import { WindowsMaterialSettings } from "./WindowsMaterialSettings";
 
-const BYCORD_MASCOT_IMAGE = "https://raw.githubusercontent.com/barneybots/Bycord/main/docs/marca/bycord-mascote-transparente.png";
 const DEFAULT_DONATE_IMAGE ="https://cdn.discordapp.com/emojis/1026533090627174460.png";
 const SHIGGY_DONATE_IMAGE = "https://media.discordapp.net/stickers/1039992459209490513.png";
 const VENNIE_DONATOR_IMAGE = "https://cdn.discordapp.com/emojis/1238120638020063377.png";
@@ -57,14 +58,15 @@ type KeysOfType<Object, Type> = {
 }[keyof Object];
 
 function Switches() {
+    useLang();
     const settings = useSettings(["useQuickCss", "disableBackgroundOptimization", "enableReactDevtools", "frameless", "nativeTitleBar", "transparent", "winCtrlQ", "disableMinSize"]);
     const { disableAnalytics } = NoTrack.settings.use(["disableAnalytics"]);
 
     const Switches = [
         {
             key: "useQuickCss",
-            title: "Enable Custom CSS",
-            description: "Apply your configured QuickCSS"
+            title: t("vc.settings.customCss"),
+            description: t("vc.settings.customCss.desc")
         },
         {
             value: disableAnalytics,
@@ -73,42 +75,42 @@ function Switches() {
             },
             reactKey: "NoTrack::disableAnalytics",
             key: null!,
-            title: "Block Discord Analytics",
+            title: t("vc.settings.noAnalytics"),
             description: NoTrack.settings.def.disableAnalytics.description,
             restartRequired: NoTrack.settings.def.disableAnalytics.restartNeeded,
         },
         IS_DISCORD_DESKTOP && {
             key: "disableBackgroundOptimization",
-            title: "Disable Background Optimization",
-            description: "Keeps the app window updating even when it is not fully focused. Solves Discord unloading / disconnecting",
+            title: t("vc.settings.bgOpt"),
+            description: t("vc.settings.bgOpt.desc"),
             restartRequired: true
         },
         IS_DISCORD_DESKTOP && {
             key: "nativeTitleBar",
-            title: "Enable the system's title bar in addition to Discord's custom one",
+            title: t("vc.settings.nativeTitleBar"),
             restartRequired: true
         },
         !IS_WEB && {
             key: "transparent",
-            title: "Enable window transparency",
-            description: "A theme that supports transparency is required or this will do nothing. Stops the window from being resizable as a side effect",
+            title: t("vc.settings.transparent"),
+            description: t("vc.settings.transparent.desc"),
             restartRequired: true
         },
         IS_DISCORD_DESKTOP && {
             key: "disableMinSize",
-            title: "Disable minimum window size",
-            description: "Allows you to resize the window to any size, even smaller than Discord's minimum size",
+            title: t("vc.settings.minSize"),
+            description: t("vc.settings.minSize.desc"),
             restartRequired: true
         },
         !IS_WEB && IS_WINDOWS && {
             key: "winCtrlQ",
-            title: "Register Ctrl+Q as shortcut to close Discord (Alternative to Alt+F4)",
+            title: t("vc.settings.ctrlQ"),
             restartRequired: true
         },
         !IS_WEB && {
             key: "enableReactDevtools",
-            title: "Enable React Developer Tools",
-            description: "Mainly useful for plugin developers. Ignore this if you don't know what it is",
+            title: t("vc.settings.reactDevtools"),
+            description: t("vc.settings.reactDevtools.desc"),
             restartRequired: true
         },
     ] satisfies Array<false | {
@@ -148,6 +150,7 @@ function Switches() {
 }
 
 function VencordSettings() {
+    useLang();
     const donateImage = useMemo(() =>
         Math.random() > 0.5 ? DEFAULT_DONATE_IMAGE : SHIGGY_DONATE_IMAGE,
         []
@@ -159,20 +162,20 @@ function VencordSettings() {
         <SettingsTab>
             <SpecialCard
                 title="Bycord"
-                subtitle="Your Discord, your way."
-                description="Bycord is a free client mod based on Vencord. All credit for the base goes to Vendicated and the Vencord contributors."
-                cardImage={BYCORD_MASCOT_IMAGE}
+                subtitle={t("vc.settings.tagline")}
+                description={t("vc.settings.about")}
+                cardImage={BYTO_IMAGE}
                 backgroundColor="#a3e635"
-                buttonTitle="Bycord on GitHub"
+                buttonTitle={t("vc.settings.githubButton")}
                 buttonOnClick={() => VencordNative.native.openExternal("https://github.com/" + gitRemote)}
             />
 
             {isDonor(user?.id)
                 ? (
                     <SpecialCard
-                        title="Donations"
-                        subtitle="Thank you for donating!"
-                        description="You can manage your perks at any time by messaging @vending.machine."
+                        title={t("vc.donate.title")}
+                        subtitle={t("vc.donate.thanks")}
+                        description={t("vc.donate.perks")}
                         cardImage={VENNIE_DONATOR_IMAGE}
                         backgroundImage={DONOR_BACKGROUND_IMAGE}
                         backgroundColor="#ED87A9"
@@ -182,8 +185,8 @@ function VencordSettings() {
                 )
                 : (
                     <SpecialCard
-                        title="Support the Project"
-                        description="Please consider supporting the development of Vencord by donating!"
+                        title={t("vc.donate.support")}
+                        description={t("vc.donate.supportDesc")}
                         cardImage={donateImage}
                         backgroundImage={DONOR_BACKGROUND_IMAGE}
                         backgroundColor="#c3a3ce"
@@ -195,53 +198,53 @@ function VencordSettings() {
 
             {isPluginDev(user?.id) && (
                 <SpecialCard
-                    title="Contributions"
-                    subtitle="Thank you for contributing!"
-                    description="Since you've contributed to Vencord you now have a cool new badge!"
+                    title={t("vc.contrib.title")}
+                    subtitle={t("vc.contrib.thanks")}
+                    description={t("vc.contrib.desc")}
                     cardImage={COZY_CONTRIB_IMAGE}
                     backgroundImage={CONTRIB_BACKGROUND_IMAGE}
                     backgroundColor="#EDCC87"
-                    buttonTitle="See what you've contributed to"
+                    buttonTitle={t("vc.contrib.button")}
                     buttonOnClick={() => openContributorModal(user)}
                 />
             )}
 
             <section>
-                <Heading className={Margins.bottom8}>Quick Actions</Heading>
+                <Heading className={Margins.bottom8}>{t("vc.quick.title")}</Heading>
 
                 <QuickActionCard>
                     <QuickAction
                         Icon={LogIcon}
-                        text="Notification Log"
+                        text={t("vc.quick.notifLog")}
                         action={openNotificationLogModal}
                     />
                     <QuickAction
                         Icon={PaintbrushIcon}
-                        text="Edit QuickCSS"
+                        text={t("vc.quick.quickCss")}
                         action={() => VencordNative.quickCss.openEditor()}
                     />
                     {!IS_WEB && (
                         <>
                             <QuickAction
                                 Icon={RestartIcon}
-                                text="Relaunch Discord"
+                                text={t("vc.quick.relaunch")}
                                 action={relaunch}
                             />
                             <QuickAction
                                 Icon={FolderIcon}
-                                text="Open Settings Folder"
+                                text={t("vc.quick.settingsFolder")}
                                 action={() => VencordNative.settings.openFolder()}
                             />
                         </>
                     )}
                     <QuickAction
                         Icon={GithubIcon}
-                        text="View Source Code"
+                        text={t("vc.quick.source")}
                         action={() => VencordNative.native.openExternal("https://github.com/" + gitRemote)}
                     />
                     {IS_DEV && <QuickAction
                         Icon={PaintbrushIcon}
-                        text="Open Component Playground"
+                        text={t("vc.quick.playground")}
                         action={() => openPlayground()}
                     />}
                 </QuickActionCard>
@@ -250,11 +253,11 @@ function VencordSettings() {
             <Divider />
 
             <section className={Margins.top16}>
-                <Heading className={Margins.bottom8}>Settings</Heading>
+                <Heading className={Margins.bottom8}>{t("vc.settings.heading")}</Heading>
                 <Paragraph className={Margins.bottom20} style={{ color: "var(--text-muted)" }}>
-                    Hint: You can change the position of this settings section in the{" "}
+                    {t("vc.settings.hint")}{" "}
                     <a onClick={() => openPluginModal(SettingsPlugin)}>
-                        settings of the Settings plugin
+                        {t("vc.settings.hintLink")}
                     </a>!
                 </Paragraph>
 
