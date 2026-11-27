@@ -41,7 +41,7 @@ node docs/marca/gerar-byto.mjs    # Byto e as expressões
 
 ## Byto
 
-Bichinho-tomada: as orelhas são os pinos, o rabo é o cabo (termina numa tomada com pinos limão, como no logo) e os olhos são limão. Contorno fino e constante, e volume com uma sombra de um tom só.
+Bichinho-tomada: as orelhas são os pinos (metal, com o furinho na ponta), o rabo é o cabo enrolado (termina numa tomada com pinos limão acesos, como no logo) e os olhos são limão. Desenho orgânico: corpo em pera feito com curvas, luz de cima à esquerda, barriga mais clara, bochechas, pálpebras que mudam com a expressão, mãozinhas com polegar e pezinhos. Contorno branco só por fora, como adesivo.
 
 | Pose | Arquivo | Onde usar |
 |---|---|---|
