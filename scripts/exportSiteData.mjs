@@ -93,29 +93,8 @@ for (const dir of ["src/plugins", "src/bycordplugins"]) {
 }
 plugins.sort((a, b) => a.name.localeCompare(b.name));
 
-// Temas: nomes, descrições e cores da miniatura, lidos de src/bycord/themes/index.ts.
+// Temas: não vêm mais daqui. O catálogo fica no Bycord-Site (src/catalogo) e o build do site junta tudo.
 const themes = [];
-{
-    const sf = parse(join(ROOT, "src/bycord/themes/index.ts"));
-    const visit = node => {
-        if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.name.text === "THEMES" && node.initializer && ts.isArrayLiteralExpression(node.initializer)) {
-            for (const el of node.initializer.elements) {
-                if (!ts.isObjectLiteralExpression(el)) continue;
-                const p = props(el);
-                const desc = props(p.description);
-                themes.push({
-                    id: str(p.id),
-                    name: str(p.name),
-                    description: { pt: str(desc.pt), en: str(desc.en) },
-                    preview: p.preview.elements.map(str),
-                    options: p.options ? p.options.elements.map(str) : [],
-                });
-            }
-        }
-        ts.forEachChild(node, visit);
-    };
-    visit(sf);
-}
 
 // Novidades: src/bycord/changelog.ts.
 const changelog = [];
@@ -145,5 +124,5 @@ const out = { generatedAt: new Date().toISOString(), version: JSON.parse(read("p
 const target = process.argv[2];
 if (!target) throw new Error("Uso: node scripts/exportSiteData.mjs <arquivo.json>");
 writeFileSync(target, JSON.stringify(out));
-console.log(`${plugins.length} plugins (${counts.vencord} Vencord, ${counts.equicord} Equicord, ${counts.bycord} Bycord), ${themes.length} temas, ${changelog.length} novidades`);
+console.log(`${plugins.length} plugins (${counts.vencord} Vencord, ${counts.equicord} Equicord, ${counts.bycord} Bycord), ${changelog.length} novidades`);
 if (!existsSync(target)) process.exit(1);

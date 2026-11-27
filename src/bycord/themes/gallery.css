@@ -28,66 +28,6 @@
     box-shadow: 0 0 0 3px rgb(139 92 246 / 12%);
 }
 
-.by-th-preview {
-    display: grid;
-    grid-template-columns: 22px 70px 1fr;
-    gap: 6px;
-    height: 120px;
-    padding: 8px;
-}
-
-.by-th-guilds {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-}
-
-.by-th-guilds span {
-    width: 22px;
-    height: 22px;
-    border-radius: 7px;
-}
-
-.by-th-sidebar,
-.by-th-chat {
-    border-radius: 8px;
-    padding: 8px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
-
-.by-th-sidebar span {
-    height: 6px;
-    border-radius: 3px;
-}
-
-.by-th-msg {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.by-th-msg i {
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    flex-shrink: 0;
-}
-
-.by-th-msg span {
-    height: 6px;
-    border-radius: 3px;
-}
-
-.by-th-input {
-    margin-top: auto;
-    height: 14px;
-    border-radius: 7px;
-    border: 1px solid;
-    opacity: 0.8;
-}
-
 .by-th-body {
     display: flex;
     flex-direction: column;
@@ -166,4 +106,112 @@
     border-radius: 6px;
     background: none;
     cursor: pointer;
+}
+
+/* Prévia real do catálogo */
+.by-th-shot {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-bottom: 1px solid var(--by-border);
+    background: #0b0b0d;
+    cursor: zoom-in;
+    aspect-ratio: 16 / 10;
+}
+
+.by-th-shot img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.by-th-shot:hover img {
+    transform: scale(1.04);
+}
+
+.by-th-zoom {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgb(11 11 13 / 78%);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    opacity: 0;
+    transition: opacity 0.15s;
+}
+
+.by-th-shot:hover .by-th-zoom,
+.by-th-shot:focus-visible .by-th-zoom {
+    opacity: 1;
+}
+
+.by-th-author {
+    margin-top: -4px;
+    color: var(--by-muted);
+    font-size: 12px;
+}
+
+.by-th-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.by-th-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.by-th-actions .by-button:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.by-th-card-trying {
+    border-color: var(--by-accent-text);
+    box-shadow: 0 0 0 3px rgb(139 92 246 / 18%);
+}
+
+.by-th-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.by-th-filter .by-chip {
+    border: 0;
+    cursor: pointer;
+    font-size: 12px;
+    padding: 4px 11px;
+}
+
+.by-th-filter .by-chip-on {
+    background: var(--by-accent);
+    color: var(--by-accent-ink);
+}
+
+.by-th-modal img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+.by-th-modal p {
+    margin: 12px 0 4px;
+    color: var(--text-muted);
+    font-size: 14px;
 }

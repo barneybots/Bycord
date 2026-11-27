@@ -36,6 +36,9 @@ const defines = stringifyValues({
     // Bycord: plugins vindos do Equicord perguntam se estão no Equibop (o app de desktop do Equicord).
     IS_EQUIBOP: false,
     IS_COMPANION_TEST: false, // Bycord: do Equicord (só existe para os testes deles)
+    // Bycord: site de onde vêm o catálogo de temas e as poses do mascote. Para testar com o site local:
+    // BYCORD_SITE=http://localhost:5300/bycord/ pnpm build
+    BYCORD_SITE: process.env.BYCORD_SITE || "https://eqp.wtf/bycord/",
     VERSION,
     BUILD_TIMESTAMP,
     DESKTOP_MONACO_EDITOR_URL: await getMonacoEditorCdnUrl(),

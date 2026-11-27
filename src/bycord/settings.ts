@@ -5,6 +5,7 @@
  */
 
 import { definePluginSettings } from "@api/Settings";
+import type { InstalledTheme } from "@bycord/themes";
 import { OptionType } from "@utils/types";
 
 // Configurações do próprio Bycord. Ficam no plugin interno "Bycord" (src/plugins/_core/bycord.tsx).
@@ -53,6 +54,11 @@ export const bycordSettings = definePluginSettings({
         type: OptionType.CUSTOM,
         description: "Ajustes dos temas (variáveis)",
         default: {} as Record<string, string>,
+    },
+    themeCache: {
+        type: OptionType.CUSTOM,
+        description: "CSS dos temas ligados, baixado do catálogo (para funcionar sem internet e sem piscar ao abrir)",
+        default: {} as Record<string, InstalledTheme>,
     },
     onboardingDone: {
         type: OptionType.CUSTOM,

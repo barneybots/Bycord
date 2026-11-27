@@ -4,79 +4,127 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-// Temas próprios do Bycord. Vêm dentro da build (funcionam sem internet) e são ligados como estilos
-// gerenciados, então dá para ligar e desligar na hora, sem reiniciar.
+// Temas do Bycord, vindos do catálogo em eqp.wtf/bycord/catalogo/ (fonte: Bycord-Site/src/catalogo).
+// - O catálogo (poucos KB) só é buscado quando precisa: ao abrir a Galeria, ao ligar um tema ou para atualizar.
+// - Ligar baixa só o CSS daquele tema, confere o hash publicado no catálogo e guarda nas configurações:
+//   funciona sem internet e aparece já na abertura do Discord, sem piscar.
+// - Experimentar aplica o tema por alguns segundos sem salvar nada.
+// - Quem já tinha um tema ligado de antes (quando os temas vinham na build) ganha o CSS na primeira abertura.
 
-import { disableStyle, enableStyle } from "@api/Styles";
 import { bycordSettings } from "@bycord/settings";
+import { Logger } from "@utils/Logger";
 
-import compact from "./compact.css?managed";
-import glass from "./glass.css?managed";
-import graphite from "./graphite.css?managed";
-import terminal from "./terminal.css?managed";
+export const CATALOG_BASE = BYCORD_SITE + "catalogo/";
+const MAX_CSS = 256 * 1024;
+const STYLE_PREFIX = "bycord-theme-";
+const TRY_ID = "experimentar";
+export const TRY_SECONDS = 15;
 
-export interface BycordTheme {
+const logger = new Logger("BycordThemes", "#a78bfa");
+
+export type ThemeOption = "wallpaper" | "accent";
+
+export interface CatalogTheme {
     id: string;
     name: string;
+    author: string;
+    version: number;
     description: { pt: string; en: string; };
-    /** Cores para a miniatura na galeria: fundo, painel, destaque, texto. */
-    preview: [string, string, string, string];
-    style: string;
-    /** Opções que o tema entende (viram variáveis CSS). */
-    options?: ("wallpaper" | "accent")[];
-    /** Temas que mudam a paleta inteira brigam entre si: só um desses por vez. */
-    palette?: boolean;
+    tags: string[];
+    /** Temas que trocam a paleta inteira brigam entre si: só um desses por vez. */
+    palette: boolean;
+    options: ThemeOption[];
+    /** Cor de destaque padrão do tema (para o seletor de cor). */
+    accent: string;
+    /** Cores principais: fundo, painel, destaque, texto. */
+    colors: string[];
+    css: string;
+    hash: string;
+    size: number;
+    previa: string;
+    mini: string;
 }
 
-export const THEMES: BycordTheme[] = [
-    {
-        id: "graphite",
-        name: "Graphite",
-        description: {
-            pt: "A cara do Bycord: grafite profundo, o roxo da eqp nos detalhes e painéis flutuando com cantos arredondados.",
-            en: "Bycord's signature look: deep graphite, eqp violet accents and floating rounded panels.",
-        },
-        preview: ["#0b0b0d", "#18181b", "#8b5cf6", "#fafafa"],
-        style: graphite,
-        options: ["accent"],
-        palette: true,
-    },
-    {
-        id: "glass",
-        name: "Glass",
-        description: {
-            pt: "Vidro fosco sobre um papel de parede seu. Os painéis ficam translúcidos e o fundo aparece por trás.",
-            en: "Frosted glass over your own wallpaper. Panels turn translucent and the background shows through.",
-        },
-        preview: ["#1e1b4b", "#ffffff22", "#c4b5fd", "#f5f3ff"],
-        style: glass,
-        options: ["wallpaper", "accent"],
-        palette: true,
-    },
-    {
-        id: "compact",
-        name: "Compact",
-        description: {
-            pt: "Menos poluição e mais espaço: tira botões de propaganda, aperta a lista de servidores e as mensagens.",
-            en: "Less clutter, more room: hides upsell buttons and tightens the server list and messages.",
-        },
-        preview: ["#111214", "#1e1f22", "#5865f2", "#dbdee1"],
-        style: compact,
-    },
-    {
-        id: "terminal",
-        name: "Terminal",
-        description: {
-            pt: "Monitor antigo: fonte mono, fósforo verde, linhas de varredura e cantos retos.",
-            en: "Old monitor: mono font, green phosphor, scanlines and square corners.",
-        },
-        preview: ["#020702", "#071107", "#39ff7a", "#b6ffcc"],
-        style: terminal,
-        palette: true,
-    },
-];
+export interface Catalog {
+    version: number;
+    tags: Record<string, { pt: string; en: string; }>;
+    themes: CatalogTheme[];
+}
 
-export const getTheme = (id: string) => THEMES.find(th => th.id === id);
+/** O que fica guardado de um tema ligado. */
+export interface InstalledTheme {
+    id: string;
+    name: string;
+    version: number;
+    hash: string;
+    palette: boolean;
+    options: ThemeOption[];
+    accent: string;
+    css: string;
+}
+
+export const assetUrl = (path: string) => CATALOG_BASE + path;
+
+/* ---------------- Catálogo ---------------- */
+
+let catalogPromise: Promise<Catalog> | null = null;
+
+function isCatalog(x: any): x is Catalog {
+    return x && typeof x === "object" && Array.isArray(x.themes) && x.themes.every((th: any) =>
+        typeof th?.id === "string" && /^[a-z0-9-]{1,40}$/.test(th.id)
+        && typeof th.name === "string" && typeof th.css === "string" && typeof th.hash === "string"
+        && typeof th.version === "number" && Array.isArray(th.tags));
+}
+
+/** Busca o catálogo (uma vez por sessão; `force` busca de novo). */
+export function loadCatalog(force = false): Promise<Catalog> {
+    if (force || !catalogPromise) {
+        const promise = fetch(assetUrl("catalogo.json"), { cache: "no-cache" })
+            .then(r => {
+                if (!r.ok) throw new Error(`catálogo respondeu ${r.status}`);
+                return r.json();
+            })
+            .then(json => {
+                if (!isCatalog(json)) throw new Error("catálogo em formato inesperado");
+                return json;
+            });
+        catalogPromise = promise;
+        promise.catch(() => { if (catalogPromise === promise) catalogPromise = null; });
+    }
+    return catalogPromise;
+}
+
+async function sha256Prefix(text: string) {
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+    return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("").slice(0, 16);
+}
+
+/** Baixa o CSS de um tema e confere se é o mesmo que o catálogo publicou. */
+async function fetchCss(theme: CatalogTheme): Promise<string> {
+    const r = await fetch(assetUrl(theme.css), { cache: "no-cache" });
+    if (!r.ok) throw new Error(`${theme.id}: o CSS respondeu ${r.status}`);
+    const css = await r.text();
+    if (css.length > MAX_CSS) throw new Error(`${theme.id}: CSS grande demais`);
+    if (await sha256Prefix(css) !== theme.hash) throw new Error(`${theme.id}: o CSS não bate com o catálogo`);
+    return css;
+}
+
+/* ---------------- Aplicar ---------------- */
+
+function setStyle(id: string, css: string | null) {
+    const elId = STYLE_PREFIX + id;
+    let el = document.getElementById(elId) as HTMLStyleElement | null;
+    if (css == null) {
+        el?.remove();
+        return;
+    }
+    if (!el) {
+        el = document.createElement("style");
+        el.id = elId;
+        (document.head ?? document.documentElement).append(el);
+    }
+    if (el.textContent !== css) el.textContent = css;
+}
 
 function applyVars() {
     const vars = bycordSettings.store.themeVars ?? {};
@@ -90,36 +138,150 @@ function applyVars() {
     else root.style.removeProperty("--bycord-accent");
 }
 
-/** Liga os estilos dos temas escolhidos e desliga o resto. */
+export const enabledThemes = (): string[] => bycordSettings.store.themes ?? [];
+export const installedTheme = (id: string): InstalledTheme | undefined => bycordSettings.store.themeCache?.[id];
+
+/** Liga os estilos dos temas escolhidos (com o CSS guardado) e tira o resto. */
 export function applyThemes() {
-    const enabled = new Set(bycordSettings.store.themes ?? []);
-    for (const theme of THEMES) {
-        if (enabled.has(theme.id)) enableStyle(theme.style);
-        else disableStyle(theme.style);
+    const enabled = new Set(enabledThemes());
+    const hidden = tryState?.hidden ?? [];
+    for (const el of document.querySelectorAll(`style[id^="${STYLE_PREFIX}"]`)) {
+        const id = el.id.slice(STYLE_PREFIX.length);
+        if (id !== TRY_ID && (!enabled.has(id) || hidden.includes(id))) el.remove();
+    }
+    const missing: string[] = [];
+    for (const id of enabled) {
+        const cached = installedTheme(id);
+        if (!cached) missing.push(id);
+        else if (!hidden.includes(id)) setStyle(id, cached.css);
     }
     applyVars();
+    if (missing.length) void installMissing(missing);
 }
 
-export function setThemeEnabled(id: string, on: boolean) {
-    const theme = getTheme(id);
-    if (!theme) return;
-    let list = (bycordSettings.store.themes ?? []).filter(x => x !== id);
+let installingMissing = false;
+/** Temas ligados sem CSS guardado (ex.: vindos de uma versão antiga do Bycord): busca no catálogo. */
+async function installMissing(ids: string[]) {
+    if (installingMissing) return;
+    installingMissing = true;
+    try {
+        const catalog = await loadCatalog();
+        for (const id of ids) {
+            const theme = catalog.themes.find(th => th.id === id);
+            if (!theme) continue;
+            try {
+                await install(theme);
+            } catch (e) {
+                logger.warn(`Não consegui baixar o tema ${id}`, e);
+            }
+        }
+    } catch (e) {
+        logger.warn("Não consegui buscar o catálogo para os temas ligados", e);
+    } finally {
+        installingMissing = false;
+    }
+    if (ids.some(id => installedTheme(id))) applyThemes();
+}
+
+async function install(theme: CatalogTheme) {
+    const css = await fetchCss(theme);
+    const entry: InstalledTheme = {
+        id: theme.id, name: theme.name, version: theme.version, hash: theme.hash,
+        palette: !!theme.palette, options: theme.options ?? [], accent: theme.accent, css,
+    };
+    bycordSettings.store.themeCache = { ...bycordSettings.store.themeCache, [theme.id]: entry };
+}
+
+/** Atualiza o CSS dos temas ligados quando o catálogo publica uma versão nova. */
+export async function updateInstalledThemes() {
+    const ids = enabledThemes();
+    if (!ids.length) return;
+    const catalog = await loadCatalog(true);
+    let changed = false;
+    for (const id of ids) {
+        const theme = catalog.themes.find(th => th.id === id);
+        const cached = installedTheme(id);
+        if (!theme || (cached && cached.hash === theme.hash)) continue;
+        try {
+            await install(theme);
+            changed = true;
+            logger.info(`Tema ${theme.name} atualizado para a versão ${theme.version}`);
+        } catch (e) {
+            logger.warn(`Não consegui atualizar o tema ${id}`, e);
+        }
+    }
+    if (changed) applyThemes();
+}
+
+/** Liga ou desliga um tema. Ligar baixa o CSS se ainda não estiver guardado. */
+export async function setThemeEnabled(id: string, on: boolean, theme?: CatalogTheme) {
+    let list = enabledThemes().filter(x => x !== id);
     if (on) {
+        if (!installedTheme(id)) {
+            const meta = theme ?? (await loadCatalog()).themes.find(th => th.id === id);
+            if (!meta) throw new Error(`o tema ${id} não está no catálogo`);
+            await install(meta);
+        }
         // Só um tema de paleta por vez.
-        if (theme.palette) list = list.filter(x => !getTheme(x)?.palette);
+        if (installedTheme(id)?.palette) list = list.filter(x => !installedTheme(x)?.palette);
         list.push(id);
     }
     bycordSettings.store.themes = list;
+    // O que não está ligado não precisa ficar guardado.
+    const cache = { ...bycordSettings.store.themeCache };
+    for (const key of Object.keys(cache)) if (!list.includes(key)) delete cache[key];
+    bycordSettings.store.themeCache = cache;
+    if (tryState?.id === id) stopTry();
     applyThemes();
 }
 
-export function setThemeVar(name: "wallpaper" | "accent", value: string) {
+export function setThemeVar(name: ThemeOption, value: string) {
     bycordSettings.store.themeVars = { ...bycordSettings.store.themeVars, [name]: value };
     applyVars();
 }
 
 export function disableAllThemes() {
-    for (const theme of THEMES) disableStyle(theme.style);
+    stopTry();
+    for (const el of document.querySelectorAll(`style[id^="${STYLE_PREFIX}"]`)) el.remove();
     document.documentElement.style.removeProperty("--bycord-wallpaper");
     document.documentElement.style.removeProperty("--bycord-accent");
+}
+
+/* ---------------- Experimentar ---------------- */
+
+interface TryState {
+    id: string;
+    endsAt: number;
+    timer: ReturnType<typeof setTimeout>;
+    /** Temas de paleta ligados que ficam de lado enquanto experimenta outro de paleta. */
+    hidden: string[];
+}
+let tryState: TryState | null = null;
+const tryListeners = new Set<() => void>();
+const notifyTry = () => tryListeners.forEach(l => l());
+
+export const getTryState = () => tryState && { id: tryState.id, endsAt: tryState.endsAt };
+export function onTryChange(listener: () => void) {
+    tryListeners.add(listener);
+    return () => void tryListeners.delete(listener);
+}
+
+/** Aplica o tema por alguns segundos, sem salvar. */
+export async function tryTheme(theme: CatalogTheme, seconds = TRY_SECONDS) {
+    const css = installedTheme(theme.id)?.css ?? await fetchCss(theme);
+    stopTry();
+    const hidden = theme.palette ? enabledThemes().filter(id => id !== theme.id && installedTheme(id)?.palette) : [];
+    tryState = { id: theme.id, endsAt: Date.now() + seconds * 1000, timer: setTimeout(stopTry, seconds * 1000), hidden };
+    applyThemes();
+    setStyle(TRY_ID, css);
+    notifyTry();
+}
+
+export function stopTry() {
+    if (!tryState) return;
+    clearTimeout(tryState.timer);
+    tryState = null;
+    setStyle(TRY_ID, null);
+    applyThemes();
+    notifyTry();
 }

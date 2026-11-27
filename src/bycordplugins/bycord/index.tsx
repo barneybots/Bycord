@@ -14,7 +14,7 @@ import { t } from "@bycord/i18n";
 import { openOnboarding } from "@bycord/onboarding/Onboarding";
 import { confirmBoot, safeMode } from "@bycord/safeMode";
 import { bycordSettings } from "@bycord/settings";
-import { applyThemes, disableAllThemes } from "@bycord/themes";
+import { applyThemes, disableAllThemes, updateInstalledThemes } from "@bycord/themes";
 import { BycordDevs } from "@utils/constants";
 import definePlugin from "@utils/types";
 import { SettingsRouter } from "@webpack/common";
@@ -64,6 +64,8 @@ function checkBrokenPlugins() {
     });
 }
 
+let updateTimer: ReturnType<typeof setTimeout> | undefined;
+
 export default definePlugin({
     name: "Bycord",
     description: "Recursos do Bycord: Central de Plugins, temas, modo de segurança e primeira abertura.",
@@ -74,10 +76,15 @@ export default definePlugin({
 
     start() {
         if (safeMode.active) disableAllThemes();
-        else applyThemes();
+        else {
+            applyThemes();
+            // Temas ligados: confere no catálogo se saiu versão nova (depois que o Discord já abriu).
+            updateTimer = setTimeout(() => updateInstalledThemes().catch(() => { }), 15_000);
+        }
     },
 
     stop() {
+        clearTimeout(updateTimer);
         disableAllThemes();
     },
 

@@ -46,6 +46,7 @@ const commonOptions = {
         IS_USERSCRIPT: false,
         IS_EQUIBOP: false,
         IS_COMPANION_TEST: false, // Bycord: do Equicord
+        BYCORD_SITE: process.env.BYCORD_SITE || "https://eqp.wtf/bycord/",
         IS_STANDALONE,
         IS_DEV,
         IS_REPORTER,

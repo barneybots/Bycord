@@ -9,14 +9,14 @@ import "./onboarding.css";
 
 import { t, useLang } from "@bycord/i18n";
 import { bycordSettings } from "@bycord/settings";
-import { setThemeEnabled, THEMES } from "@bycord/themes";
-import { ThemePreview } from "@bycord/themes/ThemeGallery";
+import { assetUrl, enabledThemes, installedTheme, setThemeEnabled } from "@bycord/themes";
+import { useCatalog } from "@bycord/themes/ThemeGallery";
 import { BYTO_IMAGE } from "@bycord/ui/byto";
 import { BIcon } from "@bycord/ui/icons";
 import ErrorBoundary from "@components/ErrorBoundary";
 import { classes } from "@utils/misc";
 import { RenderModalProps } from "@vencord/discord-types";
-import { Modal, openModal, SettingsRouter, useState } from "@webpack/common";
+import { Modal, openModal, SettingsRouter, showToast, useState } from "@webpack/common";
 
 const STEPS = 4;
 
@@ -24,7 +24,11 @@ function Onboarding({ onClose, transitionState }: RenderModalProps) {
     useLang();
     const { language, themes } = bycordSettings.use(["language", "themes"]);
     const [step, setStep] = useState(0);
-    const paletteOn = THEMES.find(th => th.palette && themes?.includes(th.id))?.id ?? null;
+    // Temas de paleta vêm do catálogo (eqp.wtf/bycord). Sem internet, o passo mostra só "Nenhum".
+    const [catalogState] = useCatalog();
+    const paletteThemes = catalogState.status === "ok" ? catalogState.catalog.themes.filter(th => th.palette) : [];
+    const paletteOn = (themes ?? []).find(id => installedTheme(id)?.palette) ?? null;
+    const [picking, setPicking] = useState<string | null>(null);
 
     const finish = (openHub: boolean) => {
         bycordSettings.store.onboardingDone = true;
@@ -34,9 +38,16 @@ function Onboarding({ onClose, transitionState }: RenderModalProps) {
         }
     };
 
-    const pickTheme = (id: string | null) => {
-        for (const th of THEMES) if (th.palette && th.id !== id && themes?.includes(th.id)) setThemeEnabled(th.id, false);
-        if (id) setThemeEnabled(id, true);
+    const pickTheme = async (id: string | null) => {
+        setPicking(id ?? "none");
+        try {
+            if (id) await setThemeEnabled(id, true, paletteThemes.find(th => th.id === id));
+            else for (const on of enabledThemes()) if (installedTheme(on)?.palette) await setThemeEnabled(on, false);
+        } catch (e) {
+            showToast({ text: t("themes.fail", { error: e instanceof Error ? e.message : String(e) }), variant: "critical" });
+        } finally {
+            setPicking(null);
+        }
     };
 
     return (
@@ -83,10 +94,10 @@ function Onboarding({ onClose, transitionState }: RenderModalProps) {
                                 <div className="by-tour-theme-none"><BIcon name="x" /></div>
                                 <span>{t("tour.theme.none")}</span>
                             </button>
-                            {THEMES.filter(th => th.palette).map(th => (
-                                <button key={th.id} className={classes("by-tour-theme", paletteOn === th.id && "by-tour-option-on")} onClick={() => pickTheme(th.id)} aria-pressed={paletteOn === th.id}>
-                                    <ErrorBoundary noop><ThemePreview theme={th} /></ErrorBoundary>
-                                    <span>{th.name}</span>
+                            {paletteThemes.map(th => (
+                                <button key={th.id} className={classes("by-tour-theme", paletteOn === th.id && "by-tour-option-on")} onClick={() => pickTheme(th.id)} aria-pressed={paletteOn === th.id} disabled={picking != null}>
+                                    <img className="by-tour-theme-shot" src={assetUrl(th.mini)} alt="" width={480} height={300} loading="lazy" />
+                                    <span>{picking === th.id ? t("themes.downloading") : th.name}</span>
                                 </button>
                             ))}
                         </div>

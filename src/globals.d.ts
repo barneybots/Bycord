@@ -45,6 +45,8 @@ declare global {
     /** Bycord: sempre false; existe para os plugins vindos do Equicord. */
     export var IS_EQUIBOP: boolean;
     export var IS_COMPANION_TEST: boolean;
+    /** Bycord: endereço do site (catálogo de temas e poses do mascote), com / no fim. */
+    export var BYCORD_SITE: string;
     export var VERSION: string;
     export var BUILD_TIMESTAMP: number;
     export var DESKTOP_MONACO_EDITOR_URL: string;

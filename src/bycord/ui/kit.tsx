@@ -26,7 +26,7 @@ export type MascotPose = "acenando" | "dormindo" | "caixa" | "trofeu" | "pensand
 export function Mascot({ pose, size = 112, className }: { pose: MascotPose; size?: number; className?: string; }) {
     const [failed, setFailed] = useState(false);
     if (failed) return null;
-    const src = pose === "acenando" ? BYTO_IMAGE : `https://eqp.wtf/bycord/assets/img/byto-${pose}.webp`;
+    const src = pose === "acenando" ? BYTO_IMAGE : `${BYCORD_SITE}assets/img/byto-${pose}.webp`;
     return (
         <img
             className={classes("by-mascot", className)}
