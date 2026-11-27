@@ -69,7 +69,6 @@ O logo e o mascote são gerados com o Codex CLI (arte original) e ficam em `docs
 - [ ] Ícone e mascote aplicados no tray, na aba Bycord e no README
 
 ### 0.3: plugins do Bycord
-- [ ] **Presença EQP** (EQPCallPresence) trazido do Equicord local para `bycordplugins`
 - [ ] Tema "Bycord Graphite" embutido (QuickCSS/tema padrão opcional)
 - [ ] Integração com o eqp.wtf (ex.: botão ou badge do perfil eqp.wtf no perfil do Discord)
 - [ ] Aba "Sobre o Bycord" com mascote, versão, créditos e links (lowrender.xyz, eqp.wtf)
@@ -89,7 +88,7 @@ Para cada plugin trazido:
 - [ ] Fazer a lista inicial (Barney escolhe a partir de uma lista curta que eu preparo)
 
 ### 0.5: instalador e página de download
-- [ ] Instalador próprio: fork do instalador oficial do Vencord (Go), com a marca Bycord e apontando para os releases do Bycord
+- [ ] **Bycord Installer**, um instalador próprio com visual completo (detalhes abaixo)
 - [ ] Página de download no lowrender.xyz ou no eqp.wtf (decidir), com passo a passo e aviso dos Termos
 - [ ] Aviso do SmartScreen explicado (sem certificado de assinatura, como no CodingParty)
 
@@ -97,6 +96,54 @@ Para cada plugin trazido:
 - [ ] README em PT e EN: o que é, instalação, créditos ao Vencord, aviso dos Termos do Discord
 - [ ] Servidor ou canal de suporte do Bycord
 - [ ] Post e vídeo de lançamento
+
+---
+
+## 3.1 Bycord Installer (proposta de 26/11/2026)
+
+Um instalador com interface bonita, na identidade do Bycord, que deixa a pessoa escolher entre instalar **só o Bycord pronto** ou **o repositório inteiro** no PC.
+
+### Tecnologia
+- **Go + Wails**: o "motor" em Go e a interface em HTML/CSS/React, desenhada pela WebView2 que já vem no Windows. O `.exe` fica pequeno (~10–15 MB) e quem usa não precisa ter Node instalado.
+- A parte que mexe no Discord é adaptada do instalador oficial do Vencord ([Vencord/Installer](https://github.com/Vencord/Installer), em Go e GPL), mantendo os créditos:
+  - achar as instalações do Discord;
+  - trocar o `app.asar` por um que carrega o Bycord e guardar o original como `_app.asar`;
+  - desfazer tudo isso ao desinstalar.
+- Repositório separado: `barneybots/Bycord-Installer` (ainda não criado no GitHub), em `D:\Projetos\Bycord-Installer`. Assim o merge semanal com o Vencord não é afetado.
+
+### Os dois modos
+| | **Rápido** (recomendado) | **Completo** (desenvolvedor) |
+|---|---|---|
+| O que baixa | Só os arquivos prontos do release `devbuild` | O repositório inteiro (`git clone`) |
+| Onde fica | `%APPDATA%\Bycord\dist` | Pasta que a pessoa escolher (ex.: `Documentos\Bycord`) |
+| Precisa de | Nada | Git, Node e pnpm. O instalador confere e mostra o que falta |
+| Como atualiza | Atualizador do Bycord baixa do release | Atualizador do Bycord faz `git pull` e recompila |
+| Para quem | Quem só quer usar | Quem quer mexer no código ou usar `userplugins` |
+
+O Bycord já tem os dois atualizadores, herdados do Vencord: a build do release usa o de download, e a build feita a partir do repositório usa o do git. O instalador só escolhe qual caminho seguir.
+
+### Telas
+1. **Boas-vindas:** logo, o Byto, aviso dos Termos do Discord e um botão "Começar".
+2. **Escolher o Discord:** o instalador mostra o que achou (Stable, PTB, Canary, Development) e o estado de cada um: *limpo*, *com Bycord*, *com outro mod (Vencord/Equicord)*. O Phoenix aparece como *não suportado*.
+3. **Escolher o modo:** dois cards grandes, Rápido × Completo. No Completo, aparecem a escolha de pasta e a checagem de Git/Node/pnpm.
+4. **Instalando:** barra de progresso por etapa, com um "ver detalhes" que mostra o log, como num terminal.
+5. **Pronto:** "Abrir o Discord" e o Byto comemorando.
+6. **Gerenciar** (quando já está instalado): reparar (útil quando o Discord atualiza e o patch some), trocar de modo, atualizar e desinstalar.
+
+### Cuidados
+- O Discord precisa estar fechado para aplicar o patch. O instalador pede para fechar e reabre no fim.
+- Se o Discord já tem Vencord ou Equicord, avisar e só substituir com confirmação, porque os dois usam o mesmo `_app.asar`.
+- Nunca mexer no Discord Phoenix.
+- Sem certificado de assinatura: o Windows mostra o aviso do SmartScreen, e a página de download explica isso.
+- O instalador se atualiza sozinho pelos releases do `Bycord-Installer`.
+
+### Etapas
+1. ✅ Esqueleto Wails com a marca e as 6 telas navegáveis. A instalação ainda é só demonstração (27/11/2026, commit `c11ed7c`).
+2. ✅ Detectar as instalações do Discord e o estado de cada uma, e checar Git/Node/pnpm. Só lê o sistema. O patch do Equicord aponta para `...\Equicord\dist\desktop\patcher.js`; o do Vencord/Bycord, para `dist\patcher.js`.
+3. Modo Rápido: baixar o `devbuild`, aplicar o patch e desinstalar.
+4. Modo Completo: checar Git/Node/pnpm, clonar, `pnpm install`, `pnpm build` e aplicar o patch.
+5. Tela Gerenciar (reparar, trocar modo, atualizar).
+6. Release no GitHub e link na página de download.
 
 ---
 
