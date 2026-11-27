@@ -11,6 +11,7 @@ import { isPluginEnabled } from "@api/PluginManager";
 import { Settings } from "@api/Settings";
 import { getPluginIssues, getPluginsWithIssues } from "@bycord/health";
 import { t } from "@bycord/i18n";
+import { checkNewPlugins, openNewPluginsModal } from "@bycord/newPlugins";
 import { openOnboarding } from "@bycord/onboarding/Onboarding";
 import { confirmBoot, safeMode } from "@bycord/safeMode";
 import { bycordSettings } from "@bycord/settings";
@@ -107,6 +108,13 @@ export default definePlugin({
             setTimeout(checkBrokenPlugins, 20_000);
 
             if (!bycordSettings.store.onboardingDone) setTimeout(openOnboarding, 4_000);
+
+            // Plugins que chegaram com uma atualização: mostra a janela (não junto com a primeira abertura).
+            setTimeout(() => {
+                checkNewPlugins()
+                    .then(fresh => { if (fresh.length && bycordSettings.store.onboardingDone) openNewPluginsModal(fresh); })
+                    .catch(() => { });
+            }, 6_000);
         },
     },
 });

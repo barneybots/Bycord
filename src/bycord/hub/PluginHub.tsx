@@ -10,6 +10,7 @@ import { isPluginEnabled } from "@api/PluginManager";
 import { useSettings } from "@api/Settings";
 import { getPluginIssues } from "@bycord/health";
 import { pluginDescription, t, tn, useLang } from "@bycord/i18n";
+import { isNewPlugin, listablePlugins, takeHubShow, useNewPlugins } from "@bycord/newPlugins";
 import { exitSafeMode, safeMode } from "@bycord/safeMode";
 import { bycordSettings } from "@bycord/settings";
 import { BIcon, IconName } from "@bycord/ui/icons";
@@ -31,11 +32,12 @@ import { PluginPanel } from "./PluginPanel";
 import { togglePlugin } from "./toggle";
 import { useHealth } from "./useHealth";
 
-type Show = "all" | "enabled" | "disabled" | "favorites" | "issues";
+type Show = "all" | "new" | "enabled" | "disabled" | "favorites" | "issues";
 type Source = "vencord" | "equicord" | "bycord" | "user";
 
 const SHOW: { id: Show; label: Parameters<typeof t>[0]; icon: IconName; }[] = [
     { id: "all", label: "filter.all", icon: "apps" },
+    { id: "new", label: "filter.new", icon: "sparkles" },
     { id: "enabled", label: "filter.enabled", icon: "power" },
     { id: "disabled", label: "filter.disabled", icon: "powerOff" },
     { id: "favorites", label: "filter.favorites", icon: "star" },
@@ -48,13 +50,6 @@ const SOURCES: { id: Source; label: string; }[] = [
     { id: "bycord", label: "Bycord" },
     { id: "user", label: "Userplugins" },
 ];
-
-/** Plugins que aparecem na Central: sem os escondidos, os obrigatórios e as APIs internas sem ajustes. */
-function listablePlugins(): Plugin[] {
-    return Object.values(Plugins)
-        .filter(p => !p.hidden && !p.required && !(p.name.endsWith("API") && !p.settings))
-        .sort((a, b) => a.name.localeCompare(b.name));
-}
 
 function SafeModeBanner() {
     const last = bycordSettings.store.lastEnabledPlugin;
@@ -102,6 +97,7 @@ function PluginCard({ plugin, on, locked, layout, selected, pendingRestart, onOp
     const category = mainCategoryOf(plugin);
     const hasIssues = getPluginIssues(plugin.name).length > 0;
     const hasSettings = !!plugin.settings && Object.keys(plugin.settings.def).length > 0;
+    const isNew = isNewPlugin(plugin.name);
 
     return (
         <div
@@ -115,6 +111,7 @@ function PluginCard({ plugin, on, locked, layout, selected, pendingRestart, onOp
                         {plugin.name}
                     </button>
                     <SourceBadge source={PluginMeta[plugin.name]?.source} />
+                    {isNew && <span className="by-chip by-chip-new">{t("badge.new")}</span>}
                 </div>
                 <p className="by-card-desc">{pluginDescription(plugin.name, plugin.description, lang)}</p>
                 {(hasIssues || hasSettings || pendingRestart || locked) && (
@@ -146,9 +143,10 @@ export function PluginHub({ onClassic }: { onClassic: () => void; }) {
     const settings = useSettings();
     const hubLayout: "grid" | "list" = bycordSettings.use(["hubLayout"]).hubLayout === "list" ? "list" : "grid";
     useHealth();
+    useNewPlugins();
 
     const [query, setQuery] = useState("");
-    const [show, setShow] = useState<Show>("all");
+    const [show, setShow] = useState<Show>(() => takeHubShow() ?? "all");
     const [category, setCategory] = useState<string | null>(null);
     const [source, setSource] = useState<Source | null>(null);
     const [sort, setSort] = useState<"az" | "enabled">("az");
@@ -224,6 +222,7 @@ export function PluginHub({ onClassic }: { onClassic: () => void; }) {
             case "disabled": return !isPluginEnabled(p.name);
             case "favorites": return !!settings.plugins[p.name]?.isFavorite;
             case "issues": return getPluginIssues(p.name).length > 0;
+            case "new": return isNewPlugin(p.name);
             default: return true;
         }
     };
@@ -273,7 +272,7 @@ export function PluginHub({ onClassic }: { onClassic: () => void; }) {
             <div className="by-hub-body">
                 <nav className="by-hub-nav" aria-label={t("filter.show")}>
                     <span className="by-nav-label">{t("filter.show")}</span>
-                    {SHOW.map(s => (
+                    {SHOW.filter(s => s.id !== "new" || countShow("new") > 0 || show === "new").map(s => (
                         <button
                             key={s.id}
                             className={classes("by-nav-item", show === s.id && "by-nav-item-on", s.id === "issues" && countShow("issues") > 0 && "by-nav-item-danger")}

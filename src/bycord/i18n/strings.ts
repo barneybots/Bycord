@@ -40,6 +40,7 @@ export const strings = {
     "filter.disabled": { pt: "Desligados", en: "Off" },
     "filter.favorites": { pt: "Favoritos", en: "Favorites" },
     "filter.issues": { pt: "Com problema", en: "Having issues" },
+    "filter.new": { pt: "Novos", en: "New" },
     "filter.categories": { pt: "Categorias", en: "Categories" },
     "filter.source": { pt: "Origem", en: "Source" },
 
@@ -55,6 +56,7 @@ export const strings = {
     "cat.other": { pt: "Outros", en: "Other" },
 
     "badge.required": { pt: "Obrigatório", en: "Required" },
+    "badge.new": { pt: "Novo", en: "New" },
     "badge.settings": { pt: "Tem ajustes", en: "Has settings" },
     "badge.restart": { pt: "Reiniciar", en: "Restart" },
     "badge.broken": { pt: "Com problema nesta versão", en: "Issue on this version" },
@@ -463,4 +465,11 @@ export const strings = {
     "bk.file": { pt: "Backup em arquivo", en: "File backup" },
     "bk.cloud": { pt: "Nuvem", en: "Cloud" },
     "bk.cloud.desc": { pt: "Sincroniza as configurações entre os seus PCs. Usa o servidor da equipe do Vencord (api.vencord.dev), não um servidor da eqp.", en: "Syncs your settings between your PCs. It uses the Vencord team's server (api.vencord.dev), not an eqp server." },
+    "np.title.one": { pt: "Plugin novo no Bycord", en: "New plugin in Bycord" },
+    "np.title.many": { pt: "{n} plugins novos no Bycord", en: "{n} new plugins in Bycord" },
+    "np.text.one": { pt: "Chegou um plugin com a última atualização. Ele vem desligado: ligue aqui se quiser. Na Central ele fica marcado como Novo por duas semanas.", en: "A plugin arrived with the latest update. It comes turned off: turn it on here if you like. In the Hub it stays marked as New for two weeks." },
+    "np.text.many": { pt: "Chegaram {n} plugins com a última atualização. Eles vêm desligados: ligue aqui os que quiser. Na Central eles ficam marcados como Novo por duas semanas.", en: "{n} plugins arrived with the latest update. They come turned off: turn on the ones you like here. In the Hub they stay marked as New for two weeks." },
+    "np.restart": { pt: "Reinicie o Discord para terminar de ligar: {names}.", en: "Restart Discord to finish turning on: {names}." },
+    "np.close": { pt: "Pronto", en: "Done" },
+    "np.openHub": { pt: "Ver na Central", en: "Open in the Hub" },
 } satisfies Record<string, { pt: string; en: string; }>;

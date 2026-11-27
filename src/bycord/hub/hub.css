@@ -568,6 +568,11 @@
     background: color-mix(in srgb, var(--by-danger) 14%, transparent);
 }
 
+.by-chip-new {
+    color: var(--by-accent-text);
+    background: color-mix(in srgb, var(--by-accent) 18%, transparent);
+}
+
 .by-chip-warning {
     color: var(--by-warning);
     background: color-mix(in srgb, var(--by-warning) 14%, transparent);
