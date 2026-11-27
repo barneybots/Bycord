@@ -7,6 +7,7 @@
 // Acréscimos do Equicord para constants.ts. Gerado por scripts/syncEquicord.mjs: não edite à mão.
 /* eslint-disable */
 
+import { proxyLazy } from "@utils/lazy";
 import { CONTRIB_ROLE_ID, DONOR_ROLE_ID, Dev, Devs, KNOWN_ISSUES_CHANNEL_ID, SUPPORT_CHANNEL_ID } from "./constants";
 
 
@@ -41,19 +42,19 @@ export const VC_SUPPORT_CHANNEL_IDS = [VC_SUPPORT_CHANNEL_ID, VESKTOP_SUPPORT_CH
 
 export const GUILD_IDS = [GUILD_ID, VC_GUILD_ID];
 
-export const SUPPORT_CHANNEL_IDS = [SUPPORT_CHANNEL_ID, VC_SUPPORT_CHANNEL_ID];
+export const SUPPORT_CHANNEL_IDS = proxyLazy(() => [SUPPORT_CHANNEL_ID, VC_SUPPORT_CHANNEL_ID]);
 
-export const DONOR_ROLE_IDS = [DONOR_ROLE_ID, VC_DONOR_ROLE_ID];
+export const DONOR_ROLE_IDS = proxyLazy(() => [DONOR_ROLE_ID, VC_DONOR_ROLE_ID]);
 
-export const CONTRIB_ROLE_IDS = [CONTRIB_ROLE_ID, VENCORD_CONTRIB_ROLE_ID, VC_CONTRIB_ROLE_ID];
+export const CONTRIB_ROLE_IDS = proxyLazy(() => [CONTRIB_ROLE_ID, VENCORD_CONTRIB_ROLE_ID, VC_CONTRIB_ROLE_ID]);
 
-export const KNOWN_ISSUES_CHANNEL_IDS = [KNOWN_ISSUES_CHANNEL_ID, VC_KNOWN_ISSUES_CHANNEL_ID];
+export const KNOWN_ISSUES_CHANNEL_IDS = proxyLazy(() => [KNOWN_ISSUES_CHANNEL_ID, VC_KNOWN_ISSUES_CHANNEL_ID]);
 
 // iife so #__PURE__ works correctly
-export const VencordDevsById = /* #__PURE__*/ (() =>
+export const VencordDevsById = /* #__PURE__*/ proxyLazy(() => (() =>
     Object.freeze(Object.fromEntries(
         Object.entries(Devs)
             .filter(d => d[1].id !== 0n)
             .map(([_, v]) => [v.id, v] as const)
     ))
-)() as Record<string, Dev>;
+)() as Record<string, Dev>);

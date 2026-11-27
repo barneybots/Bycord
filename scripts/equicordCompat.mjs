@@ -67,6 +67,30 @@ function usedIdentifiers(node) {
     return out;
 }
 
+// Identificadores usados JÁ no carregamento do módulo: fora de funções e fora de tipos.
+function eagerIdentifiers(stmt) {
+    const out = new Set();
+    const visit = n => {
+        if (n !== stmt && ts.isTypeNode(n)) return;
+        // Funções só rodam depois, a não ser que sejam chamadas na hora: (() => ...)()
+        if (n !== stmt && ts.isFunctionLike(n)) {
+            let top = n;
+            while (ts.isParenthesizedExpression(top.parent)) top = top.parent;
+            if (!(ts.isCallExpression(top.parent) && top.parent.expression === top)) return;
+        }
+        if (ts.isIdentifier(n)) {
+            const p = n.parent;
+            const isPropName = (ts.isPropertyAccessExpression(p) && p.name === n) || (ts.isPropertyAssignment(p) && p.name === n);
+            if (!isPropName) out.add(n.text);
+        }
+        ts.forEachChild(n, visit);
+    };
+    // Numa declaração de função, só os valores padrão dos parâmetros rodam cedo; o corpo não.
+    if (ts.isFunctionDeclaration(stmt) || ts.isInterfaceDeclaration(stmt) || ts.isTypeAliasDeclaration(stmt)) return out;
+    ts.forEachChild(stmt, visit);
+    return out;
+}
+
 // "Icons.tsx" → "Icons.equicord.tsx"; "components.d.ts" → "components.equicord.d.ts"
 // Nomes criados dentro de um trecho (parâmetros, variáveis locais): não são dependências de fora.
 function localNames(stmt) {
@@ -99,6 +123,42 @@ function generateOne(cacheRoot, root, file, names) {
 
     const declOf = new Map();
     for (const stmt of eq.statements) for (const n of declaredNames(stmt)) declOf.set(n, stmt);
+
+    // O companheiro carrega ANTES do arquivo do Vencord (o `export *` dele é resolvido primeiro). Então um trecho
+    // que usa, já no carregamento, um valor do arquivo do Vencord (const/let/classe/enum; funções já existem)
+    // acharia undefined e derrubaria o Bycord inteiro. Esses trechos (e o que depende deles) ficam de fora.
+    const vcValues = new Set();
+    for (const stmt of vc.statements) {
+        if (ts.isFunctionDeclaration(stmt) || ts.isInterfaceDeclaration(stmt) || ts.isTypeAliasDeclaration(stmt)) continue;
+        declaredNames(stmt).forEach(n => vcValues.add(n));
+    }
+    const unsafe = new Set();
+    // Só conta o que seria copiado: nomes que o Vencord também exporta vêm do arquivo dele, não do Equicord.
+    const copiable = stmt => ts.isExpressionStatement(stmt) || declaredNames(stmt).some(n => !vcExports.has(n));
+    // Objetos e listas (`export const X = Object.freeze(...)`, `[A, B]`) dá para salvar: viram proxyLazy(() => ...),
+    // que só calcula o valor no primeiro uso, quando o arquivo do Vencord já carregou.
+    const lazyWrap = new Set();
+    const wrappable = init => {
+        while (init && (ts.isParenthesizedExpression(init) || ts.isAsExpression(init) || ts.isSatisfiesExpression(init))) init = init.expression;
+        return !!init && (ts.isArrayLiteralExpression(init) || ts.isObjectLiteralExpression(init) || ts.isCallExpression(init));
+    };
+    for (const stmt of eq.statements) {
+        if (!copiable(stmt) || ![...eagerIdentifiers(stmt)].some(id => vcValues.has(id) && vcExports.has(id))) continue;
+        if (ts.isVariableStatement(stmt) && stmt.declarationList.declarations.every(d => wrappable(d.initializer))) lazyWrap.add(stmt);
+        else unsafe.add(stmt);
+    }
+    for (let grew = true; grew;) {
+        grew = false;
+        const unsafeNames = new Set([...unsafe].flatMap(declaredNames).filter(n => !vcExports.has(n)));
+        for (const stmt of eq.statements) {
+            if (unsafe.has(stmt) || !declaredNames(stmt).length) continue;
+            if ([...usedIdentifiers(stmt)].some(id => unsafeNames.has(id) && !localNames(stmt).has(id))) { unsafe.add(stmt); grew = true; }
+        }
+    }
+    const unsafeNames = new Set([...unsafe].flatMap(declaredNames));
+    const skippedUnsafe = wanted.filter(n => unsafeNames.has(n));
+    if (skippedUnsafe.length) console.warn(`${file}: fora por usar valores do Vencord no carregamento: ${skippedUnsafe.join(", ")}`);
+    wanted.splice(0, wanted.length, ...wanted.filter(n => !unsafeNames.has(n)));
 
     // `export { X } from "..."`: só repassa.
     const reexported = [];
@@ -152,7 +212,7 @@ function generateOne(cacheRoot, root, file, names) {
 
     // `export let X; waitFor(..., m => X = m)`: leva junto o código solto que preenche os nomes copiados.
     const copiedNames = new Set([...include.keys()].flatMap(declaredNames));
-    const loose = eq.statements.filter(s => ts.isExpressionStatement(s) && [...usedIdentifiers(s)].some(id => copiedNames.has(id)));
+    const loose = eq.statements.filter(s => ts.isExpressionStatement(s) && !unsafe.has(s) && [...usedIdentifiers(s)].some(id => copiedNames.has(id)));
     for (const s of loose) {
         for (const id of usedIdentifiers(s)) if (vcExports.has(id) && !copiedNames.has(id)) fromBase.add(id);
     }
@@ -178,6 +238,7 @@ function generateOne(cacheRoot, root, file, names) {
         }
         if (parts.length) imports.push(`import ${typeOnly}${parts.join(", ")} from ${spec};`);
     }
+    if (body.some(s => lazyWrap.has(s)) && !used.has("proxyLazy")) imports.push("import { proxyLazy } from \"@utils/lazy\";");
     const baseName = "./" + basename(file, extname(file)).replace(/\.d$/, "");
     const baseImports = [...fromBase].filter(n => used.has(n)).sort();
     if (baseImports.length) imports.push(`import { ${baseImports.join(", ")} } from "${baseName}";`);
@@ -185,6 +246,13 @@ function generateOne(cacheRoot, root, file, names) {
     const order = new Map(eq.statements.map((s, i) => [s, i]));
     const code = body.sort((a, b) => order.get(a) - order.get(b)).map(stmt => {
         let text = stmt.getText(eq);
+        if (lazyWrap.has(stmt)) {
+            const start = stmt.getStart(eq);
+            for (const d of [...stmt.declarationList.declarations].reverse()) {
+                const a = d.initializer.getStart(eq) - start, b = d.initializer.getEnd() - start;
+                text = text.slice(0, a) + `proxyLazy(() => ${text.slice(a, b)})` + text.slice(b);
+            }
+        }
         const keep = include.get(stmt);
         const exported = keep && [...keep].length > 0;
         if (hasExport(stmt) && !exported) text = text.replace(/^export\s+(default\s+)?/, "");

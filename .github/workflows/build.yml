@@ -42,6 +42,10 @@ jobs:
             - name: Build
               run: pnpm build --standalone
 
+            # Bycord: confere que o renderer carrega (um erro aqui faria o Bycord não abrir para ninguém)
+            - name: Smoke test
+              run: pnpm test:renderer
+
             - name: Generate plugin list
               run: pnpm generatePluginJson dist/plugins.json dist/plugin-readmes.json
 

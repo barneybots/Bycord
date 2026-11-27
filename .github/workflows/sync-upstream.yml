@@ -59,6 +59,7 @@ jobs:
                   pnpm test:ts
                   pnpm lint
                   pnpm build --standalone
+                  pnpm test:renderer
 
             - name: Open pull request
               env:
