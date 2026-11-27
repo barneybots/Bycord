@@ -39,6 +39,8 @@ import { FluxDispatcher } from "@webpack/common";
 import { patches } from "@webpack/patcher";
 
 import Plugins from "~plugins";
+
+import { addNeededEquicordApis, equicordKeysToBind, startEquicordFields, stopEquicordFields } from "./PluginManager.equicord";
 export { Plugins as plugins };
 const logger = new Logger("PluginManager", "#a6d189");
 
@@ -57,6 +59,11 @@ export function isPluginEnabled(p: string) {
         Plugins[p]?.isDependency ||
         Settings.plugins[p]?.enabled
     ) ?? false;
+}
+
+/** Do Equicord: o plugin é obrigatório (não dá para desligar). */
+export function isPluginRequired(p: string) {
+    return Plugins[p]?.required ?? false;
 }
 
 export function isSettingHidden(settings: DefinedSettings, setting: PluginSettingDef) {
@@ -266,6 +273,8 @@ export const startPlugin = traceFunction("startPlugin", function startPlugin(p: 
     if (renderMessageAccessory) addMessageAccessory(name, renderMessageAccessory);
     if (messagePopoverButton) addMessagePopoverButton(name, messagePopoverButton.render, messagePopoverButton.icon);
 
+    startEquicordFields(p); // Bycord: campos de plugin do Equicord
+
     return true;
 }, p => `startPlugin ${p.name}`);
 
@@ -327,6 +336,8 @@ export const stopPlugin = traceFunction("stopPlugin", function stopPlugin(p: Plu
     if (renderMessageAccessory) removeMessageAccessory(name);
     if (messagePopoverButton) removeMessagePopoverButton(name);
 
+    stopEquicordFields(p); // Bycord: campos de plugin do Equicord
+
     return true;
 }, p => `stopPlugin ${p.name}`);
 
@@ -372,9 +383,10 @@ export const initPluginManager = onlyOnce(function init() {
         if (p.renderMessageDecoration) neededApiPlugins.add("MessageDecorationsAPI");
         if (p.messagePopoverButton) neededApiPlugins.add("MessagePopoverAPI");
         if (p.userProfileBadge) neededApiPlugins.add("BadgeAPI");
+        addNeededEquicordApis(p, neededApiPlugins); // Bycord: campos de plugin do Equicord
 
-        for (const key of pluginKeysToBind) {
-            p[key] &&= p[key].bind(p) as any;
+        for (const key of [...pluginKeysToBind, ...equicordKeysToBind]) {
+            p[key] &&= (p[key] as Function).bind(p) as any;
         }
     }
 

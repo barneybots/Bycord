@@ -17,7 +17,7 @@ import { execFileSync } from "child_process";
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "fs";
 import { join } from "path";
 
-import { generateCompat } from "./equicordCompat.mjs";
+import { generateCompat, generateCsp } from "./equicordCompat.mjs";
 
 const ROOT = join(import.meta.dirname, "..");
 const CACHE = join(ROOT, ".cache", "equicord");
@@ -148,6 +148,7 @@ for (const path of list.core ?? []) {
 }
 const compatMissing = generateCompat(CACHE, ROOT, list);
 if (compatMissing.length) console.warn("Não achei no Equicord: " + compatMissing.join(", "));
+console.log(`${generateCsp(CACHE, ROOT)} domínios do Equicord liberados no CSP.`);
 writeEquicordDevs(join(CACHE, "src", "utils", "constants.ts"), commit);
 
 const available = readdirSync(srcDir).filter(e => !e.startsWith("_")).map(baseName);

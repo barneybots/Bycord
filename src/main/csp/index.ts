@@ -7,6 +7,10 @@
 import { NativeSettings } from "@main/settings";
 import { session } from "electron";
 
+import { addEquicordCsp } from "./equicord";
+
+export { isHostAllowed } from "./manager"; // Bycord: do Equicord
+
 type PolicyMap = Record<string, string[]>;
 
 export const ConnectSrc = ["connect-src"];
@@ -15,6 +19,7 @@ export const CssSrc = ["style-src", "font-src"];
 export const ImageAndMediaSrc = [...ImageSrc, "media-src"];
 export const ImageAndCssSrc = [...ImageSrc, ...CssSrc];
 export const ImageScriptsAndCssSrc = [...ImageAndCssSrc, "script-src", "worker-src"];
+export const ImageMediaAndCssSrc = [...ImageAndMediaSrc, ...CssSrc]; // Bycord: do Equicord
 
 // Plugins can whitelist their own domains by importing this object in their native.ts
 // script and just adding to it. But generally, you should just edit this file instead
@@ -74,6 +79,9 @@ export const CspPolicies: PolicyMap = {
     "*.tenor.co": ImageAndMediaSrc,
     "*.giphy.com": ImageAndMediaSrc,
 };
+
+// Bycord: domínios que os plugins do Equicord usam (gerado por scripts/syncEquicord.mjs)
+addEquicordCsp(CspPolicies);
 
 const findHeader = (headers: PolicyMap, headerName: Lowercase<string>) => {
     return Object.keys(headers).find(h => h.toLowerCase() === headerName);

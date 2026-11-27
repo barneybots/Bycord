@@ -22,6 +22,10 @@ export const GuildActions = findByPropsLazy("setServerMute", "setServerDeaf");
 
 export const ChannelActions = findByPropsLazy("selectChannel", "selectVoiceChannel");
 
+export const DraftActions = findByPropsLazy("saveDraft", "changeDraft");
+
+export const PinActions = findByPropsLazy("pinMessage", "unpinMessage");
+
 export const ColorUtils = mapMangledModuleLazy("Invalid hex color format", {
     rgbToHex: filters.byCode(".toString(16).slice(1)"),
     hexToRgba: filters.byCode("`rgba(${"),
@@ -33,10 +37,26 @@ export const ColorUtils = mapMangledModuleLazy("Invalid hex color format", {
     generatePalette: filters.byCode("360/("),
 });
 
+export const ImageUtils = mapMangledModuleLazy("Input data is not a valid image.", {
+    extractColors: filters.byCode('"number"==typeof'),
+    fileToDataURL: filters.byCode("Result must be a string"),
+    dataURLToFile: filters.byCode("new File(["),
+    fitDimensions: filters.byCode("minWidth:", "minHeight:"),
+    loadImage: filters.byCode('addEventListener("load"'),
+    isAnimatedPNG: filters.byCode("File is not a PNG"),
+    base64Size: filters.byCode("Input data is not a valid image."),
+});
+
 export const ReadStateUtils = mapMangledModuleLazy('type:"ENABLE_AUTOMATIC_ACK",', {
     ackChannel: filters.byCode(".isForumLikeChannel(")
 });
 
+export const fetchApplicationsRPC = findByCodeLazy('"Invalid Origin"', ".application");
+
 export const CloudUploader = findLazy(m => m.prototype?.trackUploadFinished) as typeof t.CloudUpload;
 
+export const URLUtils: t.URLUtils = findByPropsLazy("URL_REGEX", "makeUrl", "isDiscordUrl");
+
 export const Humanize: t.Humanize = findByPropsLazy("filesize", "relativeTime", "ordinal");
+
+export const EmojiUtils: t.EmojiUtils = findByPropsLazy("getEmojiColors", "getURL");

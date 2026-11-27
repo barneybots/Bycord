@@ -10,3 +10,6 @@ export * from "./modules";
 export * from "./stores";
 export * from "./toasts";
 export * from "./utils";
+
+// Bycord: acréscimos do Equicord (gerado por scripts/syncEquicord.mjs)
+export * from "./components.equicord";

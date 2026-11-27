@@ -48,3 +48,6 @@ export const enum VideoQualityMode {
     AUTO = 1,
     FULL = 2,
 }
+
+// Bycord: acréscimos do Equicord (gerado por scripts/syncEquicord.mjs)
+export * from "./voice.equicord";

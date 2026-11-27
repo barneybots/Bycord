@@ -135,3 +135,6 @@ export function addMessageClickListener(listener: MessageClickListener) {
 export function removeMessageClickListener(listener: MessageClickListener) {
     return listeners.delete(listener);
 }
+
+// Bycord: acréscimos do Equicord (gerado por scripts/syncEquicord.mjs)
+export * from "./MessageEvents.equicord";

@@ -136,6 +136,7 @@ window.VencordNative = {
         },
         set: async (s: Settings) => localStorage.setItem("VencordSettings", JSON.stringify(s)),
         openFolder: async () => Promise.reject("settings:openFolder is not supported on web"),
+        getSettingsDir: async () => "LocalStorage", // Bycord: do Equicord
     },
 
     pluginHelpers: {} as any,

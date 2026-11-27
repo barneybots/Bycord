@@ -55,6 +55,8 @@ export default {
 
     settings: {
         get: () => sendSync<Settings>(IpcEvents.GET_SETTINGS),
+        /** Bycord: do Equicord, a pasta de configurações (%APPDATA%\Bycord\settings). */
+        getSettingsDir: () => invoke<string>(IpcEvents.GET_SETTINGS_DIR),
         set: (settings: Settings, pathToNotify?: string) => invoke<void>(IpcEvents.SET_SETTINGS, settings, pathToNotify),
 
         openFolder: () => invoke<void>(IpcEvents.OPEN_SETTINGS_FOLDER),
@@ -97,7 +99,7 @@ export default {
          */
         isDomainAllowed: (url: string, directives: string[]) => invoke<boolean>(IpcEvents.CSP_IS_DOMAIN_ALLOWED, url, directives),
         removeOverride: (url: string) => invoke<boolean>(IpcEvents.CSP_REMOVE_OVERRIDE, url),
-        requestAddOverride: (url: string, directives: string[], callerName: string) =>
+        requestAddOverride: (url: string | string[], directives: string[], callerName: string) =>
             invoke<CspRequestResult>(IpcEvents.CSP_REQUEST_ADD_OVERRIDE, url, directives, callerName),
     },
 

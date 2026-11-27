@@ -30,3 +30,13 @@
 .vc-card-defaultPadding {
     padding: 1em;
 }
+
+/* Bycord: variantes do Equicord */
+.vc-card-brand {
+    background-color: var(--brand-500);
+    border: 1px solid var(--brand-500);
+}
+
+.vc-card-outline {
+    background-color: transparent;
+}

@@ -1044,6 +1044,14 @@
             "hidePopoverButton": "Ocultar o botão de ocultar no popover da mensagem."
         }
     },
+    "HideServers": {
+        "description": "Esconde servidores da lista e do troca-rápida pelo menu do botão direito",
+        "settings": {
+            "showIndicator": "Mostrar no fim da lista um menu para voltar a exibir os servidores escondidos",
+            "guildsList": "Remover servidores escondidos",
+            "resetHidden": "Tirar todos os servidores da lista de escondidos"
+        }
+    },
     "HomeTyping": {
         "description": "Troca o botão de início por um indicador de digitação se alguém nas suas DMs estiver digitando"
     },
@@ -1174,6 +1182,13 @@
     },
     "KeepCurrentChannel": {
         "description": "Tenta navegar de volta para o canal em que você estava antes de trocar de conta ou carregar o Discord."
+    },
+    "KeyboardNavigation": {
+        "description": "Deixa você navegar pelo Discord com o teclado.",
+        "settings": {
+            "hotkey": "O atalho que abre a paleta de comandos.",
+            "allowMouseControl": "Deixar o mouse controlar a paleta de comandos."
+        }
     },
     "KeyboardSounds": {
         "description": "Adiciona efeitos sonoros do OperaGX ou do osu! ao digitar no teclado.",

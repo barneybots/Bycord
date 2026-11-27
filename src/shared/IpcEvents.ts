@@ -24,6 +24,7 @@ export const enum IpcEvents {
     SET_QUICK_CSS = "VencordSetQuickCss",
     QUICK_CSS_UPDATE = "VencordQuickCssUpdate",
 
+    GET_SETTINGS_DIR = "VencordGetSettingsDir", // Bycord: do Equicord
     GET_SETTINGS = "VencordGetSettings",
     SET_SETTINGS = "VencordSetSettings",
 

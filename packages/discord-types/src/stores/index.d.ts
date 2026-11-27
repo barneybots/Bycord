@@ -92,7 +92,38 @@ export type useStateFromStores = <T>(
 ) => T;
 
 // Bycord: acréscimos do Equicord (gerado por scripts/syncEquicord.mjs)
+export * from "./ActiveThreadsStore";
+export * from "./AuthSessionsStore";
 export * from "./BasicGuildStore";
+export * from "./CategoryCollapseStore";
+export * from "./ChannelAffinitiesStore";
+export * from "./ChannelMemberCountStore";
+export * from "./ChannelPinsStore";
+export * from "./ChannelStatusStore";
+export * from "./ContextMenuStore";
+export * from "./ExpandedGuildFolderStore";
+export * from "./FavoriteStore";
+export * from "./FriendRequestsStore";
+export * from "./FriendRowStore";
+export * from "./GameStore";
+export * from "./GuildAvailabilityStore";
 export * from "./GuildProfileStore";
+export * from "./IdleStore";
+export * from "./IncomingCallStore";
+export * from "./KeybindsStore";
+export * from "./LayerStore";
+export * from "./MessageReactionsStore";
+export * from "./NoteStore";
 export * from "./QuestStore";
+export * from "./RecentMentionsStore";
+export * from "./SortedVoiceStateStore";
 export * from "./SoundpackStore";
+export { SpatialAudioAbsorption, SpatialAudioOptions, SpatialAudioState, SpatialAudioStore, SpatialAudioSurface } from "./SpatialAudioStore";
+export * from "./SpeakingStore";
+export * from "./StageInstanceStore";
+export * from "./StickersPersistedStore";
+export * from "./ThreadMembersStore";
+export * from "./ThreadMessageStore";
+export * from "./TopEmojiStore";
+export * from "./UnsyncedUserSettingsStore";
+export * from "./VoiceChannelEffectsStore";

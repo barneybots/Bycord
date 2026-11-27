@@ -45,6 +45,7 @@ const commonOptions = {
         IS_EXTENSION: false,
         IS_USERSCRIPT: false,
         IS_EQUIBOP: false,
+        IS_COMPANION_TEST: false, // Bycord: do Equicord
         IS_STANDALONE,
         IS_DEV,
         IS_REPORTER,

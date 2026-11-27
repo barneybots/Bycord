@@ -13,18 +13,20 @@ import { ComponentPropsWithRef } from "react";
 const cl = classNameFactory("vc-card-");
 
 export interface CardProps extends ComponentPropsWithRef<"div"> {
-    variant?: "normal" | "warning" | "danger" | "info" | "success";
+    /** Bycord: "primary", "brand" e `outline` vêm do Equicord ("primary" é o mesmo que "normal"). */
+    variant?: "normal" | "primary" | "warning" | "danger" | "info" | "success" | "brand";
+    outline?: boolean;
     /** Add a default padding of 1em to the card. This is implied if no className prop is passed */
     defaultPadding?: boolean;
 }
 
-export function Card({ variant = "normal", defaultPadding, children, className, ...restProps }: CardProps) {
+export function Card({ variant = "normal", outline = false, defaultPadding, children, className, ...restProps }: CardProps) {
     const addDefaultPadding = defaultPadding != null
         ? defaultPadding
         : !className;
 
     return (
-        <div className={classes(cl("base", variant, addDefaultPadding && "defaultPadding"), className)} {...restProps}>
+        <div className={classes(cl("base", variant === "primary" ? "normal" : variant, outline && "outline", addDefaultPadding && "defaultPadding"), className)} {...restProps}>
             {children}
         </div>
     );

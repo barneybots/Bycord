@@ -39,3 +39,6 @@ export function Link(props: React.PropsWithChildren<Props>) {
         </a>
     );
 }
+
+// Bycord: acréscimos do Equicord (gerado por scripts/syncEquicord.mjs)
+export * from "./Link.equicord";

@@ -33,9 +33,7 @@ function validate(url: string, directives: string[]) {
     return true;
 }
 
-function getMessage(url: string, directives: string[], callerName: string) {
-    const domain = new URL(url).host;
-
+function getMessage(domain: string, directives: string[], callerName: string) {
     const message = `${callerName} wants to allow connections to ${domain}`;
 
     let detail =
@@ -68,19 +66,22 @@ function getMessage(url: string, directives: string[], callerName: string) {
     return { message, detail };
 }
 
-async function addCspRule(_: IpcMainInvokeEvent, url: string, directives: string[], callerName: string): Promise<CspRequestResult> {
-    if (!validate(url, directives)) {
+// Bycord: como no Equicord, aceita um endereço ou uma lista (um pedido só para vários domínios).
+async function addCspRule(_: IpcMainInvokeEvent, url: string | string[], directives: string[], callerName: string): Promise<CspRequestResult> {
+    const urls = [url].flat();
+    if (!urls.length || urls.some(u => !validate(u, directives))) {
         return "invalid";
     }
 
-    const domain = new URL(url).host;
-
-    if (domain in NativeSettings.store.customCspRules) {
+    const domains = [...new Set(urls.map(u => new URL(u).host))].filter(d => !(d in NativeSettings.store.customCspRules));
+    if (!domains.length) {
         return "conflict";
     }
 
+    const domain = domains.join(", ");
+
     const { checkboxChecked, response } = await dialog.showMessageBox({
-        ...getMessage(url, directives, callerName),
+        ...getMessage(domain, directives, callerName),
         type: callerName ? "info" : "warning",
         title: "Bycord Host Permissions",
         buttons: ["Cancel", "Allow"],
@@ -98,7 +99,7 @@ async function addCspRule(_: IpcMainInvokeEvent, url: string, directives: string
         return "unchecked";
     }
 
-    NativeSettings.store.customCspRules[domain] = directives;
+    for (const d of domains) NativeSettings.store.customCspRules[d] = directives;
     return "ok";
 }
 
@@ -111,15 +112,15 @@ function removeCspRule(_: IpcMainInvokeEvent, domain: string) {
     return false;
 }
 
+// Bycord: como no Equicord, também entende regras com curinga ("*.exemplo.com", "localhost:*").
+export function isHostAllowed(host: string, directives: string[]) {
+    return [...Object.entries(CspPolicies), ...Object.entries(NativeSettings.store.customCspRules)].some(([source, allowed]) =>
+        (source === host || source.startsWith("*.") && host.endsWith(source.slice(1)) || source.endsWith(":*") && host.startsWith(source.slice(0, -1)))
+        && directives.every(d => allowed.includes(d))
+    );
+}
+
 function isDomainAllowed(_: IpcMainInvokeEvent, url: string, directives: string[]) {
-    try {
-        const domain = new URL(url).host;
-
-        const ruleForDomain = CspPolicies[domain] ?? NativeSettings.store.customCspRules[domain];
-        if (!ruleForDomain) return false;
-
-        return directives.every(d => ruleForDomain.includes(d));
-    } catch (e) {
-        return false;
-    }
+    const domain = URL.parse(url)?.host;
+    return !!domain && isHostAllowed(domain, directives);
 }

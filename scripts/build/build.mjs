@@ -35,6 +35,7 @@ const defines = stringifyValues({
     IS_USERSCRIPT: false,
     // Bycord: plugins vindos do Equicord perguntam se estão no Equibop (o app de desktop do Equicord).
     IS_EQUIBOP: false,
+    IS_COMPANION_TEST: false, // Bycord: do Equicord (só existe para os testes deles)
     VERSION,
     BUILD_TIMESTAMP,
     DESKTOP_MONACO_EDITOR_URL: await getMonacoEditorCdnUrl(),

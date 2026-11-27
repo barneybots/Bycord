@@ -69,3 +69,6 @@ export {
     /** @deprecated Migrate to new Modals */
     openModalLazy
 };
+
+// Bycord: acréscimos do Equicord (gerado por scripts/syncEquicord.mjs)
+export * from "./modal.equicord";

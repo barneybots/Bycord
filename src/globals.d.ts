@@ -44,6 +44,7 @@ declare global {
     export var IS_VESKTOP: boolean;
     /** Bycord: sempre false; existe para os plugins vindos do Equicord. */
     export var IS_EQUIBOP: boolean;
+    export var IS_COMPANION_TEST: boolean;
     export var VERSION: string;
     export var BUILD_TIMESTAMP: number;
     export var DESKTOP_MONACO_EDITOR_URL: string;

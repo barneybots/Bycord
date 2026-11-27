@@ -28,6 +28,8 @@
             "@utils/*": ["./src/utils/*"],
             "@plugins/*": ["./src/plugins/*"],
             "@bycordplugins/*": ["./src/bycordplugins/*"],
+            // Plugins feitos para o Equicord importam assim; no Bycord eles moram em bycordplugins (ou em userplugins).
+            "@equicordplugins/*": ["./src/bycordplugins/*", "./src/userplugins/*"],
             "@bycord/*": ["./src/bycord/*"],
             "@shared/*": ["./src/shared/*"],
             "@webpack/common": ["./src/webpack/common"],

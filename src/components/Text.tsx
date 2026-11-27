@@ -75,3 +75,6 @@ export function Text<T extends TextTag = "div">(props: TextProps<T>): ReactNode 
         </Tag>
     );
 }
+
+// Bycord: acréscimos do Equicord (gerado por scripts/syncEquicord.mjs)
+export * from "./Text.equicord";

@@ -8,6 +8,6 @@
 /* eslint-disable */
 
 
-export { ServerListItem, type ServerListItemBadgeProps } from "@components/ServerListItem";
+export { ServerListItem, type ServerListItemBadgeProps, type ServerListItemIconProps, type ServerListItemProps } from "@components/ServerListItem";
 
 
