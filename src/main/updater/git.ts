@@ -17,6 +17,7 @@
 */
 
 import { execFile as cpExecFile } from "child_process";
+import { existsSync } from "fs";
 import { join } from "path";
 import { promisify } from "util";
 
@@ -37,6 +38,17 @@ function git(...args: string[]) {
 
     if (isFlatpak) return execFile("flatpak-spawn", ["--host", "git", ...args], opts);
     else return execFile("git", args, opts);
+}
+
+// Bycord: pacotes npm dos plugins pessoais (scripts/userDeps.mjs). "prepare" antes do git pull tira da raiz o
+// que um "pnpm add -w" mudou (senão o pull trava); "install --root" depois instala tudo de novo.
+// Num clone antigo, sem o script, não faz nada.
+function userDeps(...args: string[]) {
+    if (!existsSync(join(VENCORD_SRC_DIR, "scripts", "userDeps.mjs"))) return;
+    const opts = { cwd: VENCORD_SRC_DIR, env: toolsEnv() };
+
+    if (isFlatpak) return execFile("flatpak-spawn", ["--host", "node", "scripts/userDeps.mjs", ...args], opts);
+    else return execFile("node", ["scripts/userDeps.mjs", ...args], opts);
 }
 
 async function getRepo() {
@@ -67,11 +79,13 @@ async function calculateGitChanges() {
 }
 
 async function pull() {
+    await userDeps("prepare");
     const res = await git("pull");
     return res.stdout.includes("Fast-forward");
 }
 
 async function build() {
+    await userDeps("install", "--root");
     const opts = { cwd: VENCORD_SRC_DIR, env: toolsEnv() };
 
     const command = isFlatpak ? "flatpak-spawn" : "node";

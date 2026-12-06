@@ -186,6 +186,9 @@ export const globPlugins = kind => ({
                     const fileName = file.name;
                     if (fileName.startsWith("_") || fileName.startsWith(".")) continue;
                     if (fileName === "index.ts") continue;
+                    // Bycord: src/userplugins pode ter package.json, pnpm-lock.yaml e node_modules dos pacotes
+                    // dos plugins pessoais (scripts/userDeps.mjs); só pastas e arquivos de código são plugins.
+                    if (userPlugin && (fileName === "node_modules" || (!file.isDirectory() && !/\.[jt]sx?$/.test(fileName)))) continue;
 
                     const target = getPluginTarget(fileName);
 

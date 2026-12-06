@@ -129,6 +129,7 @@ function pluginEntries() {
         for (const entry of readdirSync(full, { withFileTypes: true })) {
             const { name } = entry;
             if (name.startsWith("_") || name.startsWith(".") || name === "index.ts" || name.endsWith(".json")) continue;
+            if (name === "node_modules" || (!entry.isDirectory() && !/\.[jt]sx?$/.test(name))) continue;
             const target = name.replace(/\.tsx?$/, "").split(".")[1];
             if (target && TARGET_OFF.has(target)) continue;
             const file = entry.isDirectory()
