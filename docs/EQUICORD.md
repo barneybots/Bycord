@@ -20,6 +20,8 @@ Todo dia, o workflow `.github/workflows/sync-upstream.yml` faz isso sozinho no G
 
 Nada vai para os usuários até alguém aceitar o pull request.
 
+O `"name": "bycord"` do `package.json` fica na linha colada na `"version"` do Vencord, e o git trataria toda versão nova do Vencord como conflito. Por isso o workflow liga o driver `scripts/mergePackageJson.mjs` (via `.gitattributes`), que faz o merge com o nome do Vencord e depois devolve o nosso. Quando o merge dá conflito de verdade, o robô não falha: ele abre uma issue "Sync com o Vencord travado" com a lista dos arquivos, atualiza a lista nos dias seguintes e fecha a issue sozinho quando o merge volta a passar. Para resolver no PC: `git fetch upstream && git merge upstream/main`, resolver os arquivos, `pnpm test` e push na `main`.
+
 ## O que o script faz
 
 Tudo é configurado em `src/bycordplugins/_equicord.json`:
@@ -90,6 +92,5 @@ O `compat` cuida da maioria. Estas são as poucas mudanças manuais, para lembra
 - `src/components/Card.tsx` e `Card.css`: as variantes `primary`, `brand` e `outline`.
 - `src/plugins/_api/serverList.ts`: o patch do Equicord que exporta o item sem servidor (para o `ServerListItem`).
 - Patches que convivem com as APIs do Equicord: `accountPanelServerProfile` e `gameActivityToggle` (UserAreaAPI), `reviewDB` (ProfileCollectionsAPI).
-- `superReactionTweaks`: comparação de intenção do seletor de emoji que mudou no Discord.
 - `scripts/build/build.mjs`, `buildWeb.mjs` e `src/globals.d.ts`: o define `IS_COMPANION_TEST: false`.
 - `src/api/SettingsSync/offline.ts` (baseado no do Equicord) e `tabs/sync/BackupAndRestoreTab.tsx`: backup junta em vez de substituir, leva os dados dos plugins (DataStore) e aceita backups do Vencord e do Equicord, completos ou parciais. A nuvem continua sem os dados dos plugins (`syncDataStore` é `false` por padrão).

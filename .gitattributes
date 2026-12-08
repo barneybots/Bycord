@@ -1,1 +1,4 @@
 * text=auto eol=lf
+
+# Bycord: merge do package.json no sync com o Vencord (scripts/mergePackageJson.mjs, ligado no sync-upstream.yml)
+/package.json merge=bycord-package
