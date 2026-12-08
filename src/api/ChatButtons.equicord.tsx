@@ -7,6 +7,7 @@
 // Acréscimos do Equicord para ChatButtons.tsx. Gerado por scripts/syncEquicord.mjs: não edite à mão.
 /* eslint-disable */
 
+import ErrorBoundary from "@components/ErrorBoundary";
 import { ReactNode } from "react";
 
 
@@ -35,5 +36,5 @@ export function _wrapButtons(buttons: ReactNode) {
     for (const { wrapper } of sorted) {
         wrapped = wrapper(wrapped);
     }
-    return wrapped;
+    return <ErrorBoundary fallback={() => <>{buttons}</>}>{wrapped}</ErrorBoundary>;
 }

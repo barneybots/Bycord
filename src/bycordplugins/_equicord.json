@@ -388,8 +388,8 @@
         }
     ],
     "equicord": {
-        "commit": "8d63e969",
-        "version": "1.15.18.2"
+        "commit": "d4e64e00",
+        "version": "1.15.21.0"
     },
     "folders": {
         "advancedPermissions": "advancedPermissions",

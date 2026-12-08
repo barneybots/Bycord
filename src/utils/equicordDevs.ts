@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-// Autores dos plugins vindos do Equicord (https://github.com/Equicord/Equicord, commit 8d63e969).
+// Autores dos plugins vindos do Equicord (https://github.com/Equicord/Equicord, commit d4e64e00).
 // Gerado por scripts/syncEquicord.mjs: não edite à mão.
 
 import type { Dev } from "./constants";
@@ -637,7 +637,15 @@ export const EquicordDevs = /* #__PURE__*/ Object.freeze({
     ShaunLWM: {
         name: "sprxsheep",
         id: 130964561900732416n,
-    }
+    },
+    Rockykln: {
+        name: "Rockykln",
+        id: 722068753617125466n
+    },
+    greyxp1: {
+        name: "greyxp1",
+        id: 1233920168196046892n
+    },
 } satisfies Record<string, Dev>);
 
 export const EquicordDevsById = /* #__PURE__*/ (() =>
